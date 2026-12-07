@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jenboro — Contact &amp; Booking (desktop)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&amp;family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#0A0A0A}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+.d{font-family:'Archivo','Noto Sans Ethiopic',system-ui,sans-serif;font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:.88}
+.s{font-family:'Instrument Serif','Noto Sans Ethiopic',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.015em;line-height:.95}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+.field{transition:border-color .3s}
+.field:focus{outline:none;border-color:#C9A24A!important}
+.chip{transition:background .3s,color .3s,border-color .3s}
+.btn{transition:background .35s,color .35s,border-color .35s}
+.btn-gold:hover{background:#FFFFFF!important;color:#0A0A0A!important}
+.btn-line:hover{background:#FFFFFF!important;color:#0A0A0A!important;border-color:#FFFFFF!important}
+.big .ar{transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.big:hover .ar{transform:rotate(45deg)}
+.bar{transition:width .6s cubic-bezier(.7,0,.2,1)}
+@keyframes up{from{transform:translateY(108%)}to{transform:none}}
+.mask{display:block;overflow:hidden;padding-bottom:.05em}
+.mask>span{display:block;animation:up 1s cubic-bezier(.7,0,.2,1) both}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+.pop{animation:pop .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes draw{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
+.draw{stroke-dasharray:40;animation:draw .6s .3s ease both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="background:#0A0A0A;color:#FFFFFF;font-family:'Inter','Noto Sans Ethiopic',system-ui,sans-serif;-webkit-font-smoothing:antialiased">
+<dc-import name="DesktopNav" active="contact" hint-size="100%,88px"></dc-import>
+<div aria-hidden="true" style="height:88px"></div>
+
+<section style="max-width:1280px;margin:0 auto;padding:90px clamp(20px,4vw,48px) 56px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:40px">
+<div style="display:flex;flex-direction:column;gap:24px">
+<span class="lbl" style="color:#C9A24A">Contact &amp; Booking</span>
+<h1 style="display:flex;flex-direction:column;gap:6px">
+<span class="mask d" style="font-size:clamp(64px,7.6vw,120px)"><span>Book a</span></span>
+<span class="mask s" style="font-size:clamp(76px,9vw,142px)"><span style="animation-delay:.12s">visit.</span></span>
+</h1>
+</div>
+<p style="font-size:17px;line-height:1.6;color:#BDBDBD;max-width:400px">Four quick answers — about 30 seconds. We confirm by phone or Telegram within [1 hour].</p>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px) 110px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr));gap:32px;align-items:start">
+
+<div>
+<sc-if value="{{notSent}}" hint-placeholder-val="{{true}}">
+<form onSubmit="{{submit}}" style="display:flex;flex-direction:column;gap:26px;padding:36px;border:1px solid rgba(255,255,255,.16)">
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between"><span class="lbl" style="font-size:11px;color:#8A8A8A">Your booking</span><span class="lbl" style="font-size:11px;color:#C9A24A">{{done}} / 4</span></div>
+<div aria-hidden="true" style="height:2px;background:rgba(255,255,255,.14)"><div class="bar" style="height:2px;background:#C9A24A;width:{{pct}}"></div></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<label for="bd-name" class="lbl" style="font-size:11px;color:#BDBDBD">01 · Name</label>
+<input id="bd-name" class="field" type="text" autocomplete="name" placeholder="Your name" onInput="{{setName}}" style="height:56px;box-sizing:border-box;padding:0 16px;border:1px solid rgba(255,255,255,.24);background:#141414;color:#FFFFFF;font-family:'Inter',sans-serif;font-size:16px">
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<label for="bd-phone" class="lbl" style="font-size:11px;color:#BDBDBD">02 · Phone</label>
+<div style="display:flex"><span style="height:56px;display:flex;align-items:center;padding:0 14px;border:1px solid rgba(255,255,255,.24);border-right:0;background:#141414;font-size:16px;color:#8A8A8A">+251</span>
+<input id="bd-phone" class="field" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="9__ ___ ___" onInput="{{setPhone}}" style="flex:1;min-width:0;height:56px;box-sizing:border-box;padding:0 16px;border:1px solid rgba(255,255,255,.24);background:#141414;color:#FFFFFF;font-family:'Inter',sans-serif;font-size:16px"></div>
+</div>
+</div>
+<fieldset style="margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:10px">
+<legend class="lbl" style="padding:0;margin-bottom:10px;font-size:11px;color:#BDBDBD">03 · Service</legend>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{services}}" as="o" hint-placeholder-count="6">
+<button type="button" class="chip" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="height:46px;padding:0 18px;border:1px solid {{o.border}};border-radius:999px;cursor:pointer;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;background:{{o.bg}};color:{{o.fg}}">{{o.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+<fieldset style="margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:10px">
+<legend class="lbl" style="padding:0;margin-bottom:10px;font-size:11px;color:#BDBDBD">04 · When</legend>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<sc-for list="{{days}}" as="o" hint-placeholder-count="3">
+<button type="button" class="chip" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="height:48px;border:1px solid {{o.border}};cursor:pointer;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;background:{{o.bg}};color:{{o.fg}}">{{o.label}}</button>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<sc-for list="{{times}}" as="o" hint-placeholder-count="3">
+<button type="button" class="chip" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid {{o.border}};cursor:pointer;font-family:'Inter',sans-serif;background:{{o.bg}};color:{{o.fg}}"><span style="font-size:14px;font-weight:600">{{o.label}}</span><span style="font-size:11px;opacity:.7">{{o.sub}}</span></button>
+</sc-for>
+</div>
+</fieldset>
+<button type="submit" class="btn btn-gold" style="height:60px;display:flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;background:#C9A24A;color:#0A0A0A;font-family:'Inter',sans-serif;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Request booking
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></button>
+<p style="font-size:13px;color:#8A8A8A;text-align:center">No payment now. We only use your number to confirm.</p>
+</form>
+</sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
+<div role="status" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding:72px 36px;background:#FFFFFF;color:#0A0A0A">
+<span class="pop" aria-hidden="true" style="width:84px;height:84px;border-radius:50%;background:#0A0A0A;display:flex;align-items:center;justify-content:center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C9A24A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="draw" d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>
+<h2 class="s" style="font-size:60px">Request sent.</h2>
+<p style="font-size:16px;line-height:1.6;color:#4A4A4A">{{summary}} We will call or message you within [1 hour].</p>
+<button type="button" onClick="{{reset}}" style="height:50px;padding:0 24px;border:1px solid #0A0A0A;border-radius:999px;background:transparent;cursor:pointer;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;color:#0A0A0A">Book something else</button>
+</div>
+</sc-if>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:12px">
+<a class="btn big" href="tel:+251900000000" style="height:96px;display:flex;align-items:center;gap:20px;padding:0 28px;background:#FFFFFF;color:#0A0A0A">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h3l1.6 4.2-2 1.4a11 11 0 0 0 5.7 5.7l1.4-2 4.2 1.6v3a2 2 0 0 1-2.1 2A16 16 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1z"></path></svg>
+<span style="display:flex;flex-direction:column;gap:4px"><span class="d" style="font-size:26px;letter-spacing:0">Call</span><span style="font-size:14px;color:#4A4A4A">[+251 9__ ___ ___]</span></span>
+<svg class="ar" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:auto"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+<a class="btn btn-line big" href="https://t.me/" style="height:96px;display:flex;align-items:center;gap:20px;padding:0 28px;border:1px solid rgba(255,255,255,.3)">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11.2l6.3 2.3L11.6 20l3.3-4.2L19.5 19z"></path><path d="m9.3 13.5 7.4-5.7"></path></svg>
+<span style="display:flex;flex-direction:column;gap:4px"><span class="d" style="font-size:26px;letter-spacing:0">Telegram</span><span style="font-size:14px;opacity:.7">[@jenboro]</span></span>
+<svg class="ar" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:auto"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+<a class="btn btn-line big" href="https://wa.me/" style="height:96px;display:flex;align-items:center;gap:20px;padding:0 28px;border:1px solid rgba(255,255,255,.3)">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.5 5.3 16A8.5 8.5 0 1 1 8.4 19z"></path><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"></path></svg>
+<span style="display:flex;flex-direction:column;gap:4px"><span class="d" style="font-size:26px;letter-spacing:0">WhatsApp</span><span style="font-size:14px;opacity:.7">[+251 9__ ___ ___]</span></span>
+<svg class="ar" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:auto"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+
+<div style="margin-top:12px;display:flex;flex-direction:column;gap:16px;padding:28px;background:#FFFFFF;color:#0A0A0A">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px"><p style="font-size:17px;line-height:1.5;font-weight:500">[Street, building, floor]<br>[Neighbourhood], Addis Ababa</p><a href="ContactDesktop.dc.html" style="flex:none;height:46px;display:flex;align-items:center;padding:0 20px;background:#0A0A0A;color:#FFFFFF;border-radius:999px;font-size:14px;font-weight:600">Directions</a></div>
+<div style="position:relative;height:240px;overflow:hidden;border-radius:20px;background:linear-gradient(#E4E4E1 1px, rgba(0,0,0,0) 1px) 0 0/40px 40px, linear-gradient(90deg, #E4E4E1 1px, rgba(0,0,0,0) 1px) 0 0/40px 40px, #F2F2F0">
+<span aria-hidden="true" style="position:absolute;left:-10%;top:60%;width:120%;height:14px;background:#FFFFFF;transform:rotate(-8deg)"></span>
+<span aria-hidden="true" style="position:absolute;left:42%;top:-10%;width:11px;height:120%;background:#FFFFFF;transform:rotate(14deg)"></span>
+<span aria-hidden="true" style="position:absolute;left:46%;top:42%;width:24px;height:24px;border-radius:50%;background:#0A0A0A;box-shadow:0 0 0 9px rgba(201,162,74,.35),0 0 0 20px rgba(201,162,74,.14)"></span>
+<span class="lbl" style="position:absolute;left:16px;bottom:16px;font-size:9px;color:#6B6B6B">Map embed · B&amp;W style</span>
+</div>
+<dl style="display:flex;flex-direction:column;border-top:1px solid #0A0A0A">
+<div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #E2E2DF;font-size:14px"><dt style="font-weight:600">Gym</dt><dd style="color:#4A4A4A">Mon–Sat [6 AM – 10 PM] · Sun [8 AM – 2 PM]</dd></div>
+<div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #E2E2DF;font-size:14px"><dt style="font-weight:600">Spa &amp; Bath</dt><dd style="color:#4A4A4A">Daily [9 AM – 9 PM]</dd></div>
+<div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0;font-size:14px"><dt style="font-weight:600">Students</dt><dd style="color:#4A4A4A">4 PM – 10 PM</dd></div>
+</dl>
+</div>
+</div>
+</section>
+
+<dc-import name="DesktopFooter" hint-size="100%,600px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2060}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var s = this.state || {};
+    var self = this;
+    var svc = s.svc || '';
+    var day = s.day || '';
+    var time = s.time || '';
+    var filled = (s.name ? 1 : 0) + (s.phone ? 1 : 0) + (svc ? 1 : 0) + (day && time ? 1 : 0);
+    var pick = function (key, val) { return function () { var o = {}; o[key] = val; self.setState(o); }; };
+    var mk = function (key, cur) {
+      return function (o) {
+        var on = o.v === cur;
+        return { label: o.l, sub: o.s || '', on: on, bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#0A0A0A' : '#FFFFFF', border: on ? '#FFFFFF' : 'rgba(255,255,255,.24)', pick: pick(key, o.v) };
+      };
+    };
+    return {
+      done: filled,
+      pct: (filled * 25) + '%',
+      setName: function (e) { self.setState({ name: (e.target.value || '').trim() }); },
+      setPhone: function (e) { self.setState({ phone: (e.target.value || '').trim() }); },
+      services: [
+        { v: 'Gym tour', l: 'Gym tour' }, { v: 'Boxing', l: 'Boxing' }, { v: 'Taekwondo', l: 'Taekwondo' },
+        { v: 'Dance', l: 'Dance' }, { v: 'Moroccan bath', l: 'Moroccan bath' }, { v: 'Massage', l: 'Massage' }
+      ].map(mk('svc', svc)),
+      days: [{ v: 'Today', l: 'Today' }, { v: 'Tomorrow', l: 'Tomorrow' }, { v: 'This week', l: 'This week' }].map(mk('day', day)),
+      times: [{ v: 'morning', l: 'Morning', s: '6 – 12' }, { v: 'afternoon', l: 'Afternoon', s: '12 – 4' }, { v: 'evening', l: 'Evening', s: '4 – 10' }].map(mk('time', time)),
+      submit: function (e) { if (e && e.preventDefault) e.preventDefault(); self.setState({ sent: true }); },
+      reset: function () { self.setState({ sent: false, svc: '', day: '', time: '', name: '', phone: '' }); },
+      sent: !!s.sent,
+      notSent: !s.sent,
+      summary: (svc || 'Your visit') + (day ? ', ' + day.toLowerCase() : '') + (time ? ' ' + time : '') + '.'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jenboro — Gym &amp; Classes (mobile)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&amp;family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#0A0A0A}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+.d{font-family:'Archivo','Noto Sans Ethiopic',system-ui,sans-serif;font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:.88}
+.s{font-family:'Instrument Serif','Noto Sans Ethiopic',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.015em;line-height:.95}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+.row-x{scrollbar-width:none}
+.row-x::-webkit-scrollbar{display:none}
+.btn{transition:background .35s,color .35s,border-color .35s}
+.btn-gold:hover{background:#FFFFFF!important;color:#0A0A0A!important}
+.btn-ink:hover{background:#C9A24A!important;color:#0A0A0A!important;border-color:#C9A24A!important}
+.btn-line:hover{background:#FFFFFF!important;color:#0A0A0A!important}
+@keyframes up{from{transform:translateY(108%)}to{transform:none}}
+.mask{display:block;overflow:hidden;padding-bottom:.05em}
+.mask>span{display:block;animation:up .8s cubic-bezier(.7,0,.2,1) both}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq{display:flex;width:max-content;animation:mq 22s linear infinite}
+@keyframes slideIn{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+@supports (animation-timeline: view()){
+.rv{animation:slideIn linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width:390px;min-height:5750px;box-sizing:border-box;padding-bottom:96px;background:#0A0A0A;color:#FFFFFF;font-family:'Inter','Noto Sans Ethiopic',system-ui,sans-serif;-webkit-font-smoothing:antialiased">
+
+<dc-import name="MobileHeader" active="gym" hint-size="390px,64px"></dc-import>
+
+<!-- HERO -->
+<section style="position:relative;height:560px;overflow:hidden;box-sizing:border-box;padding:24px 20px 28px;display:flex;flex-direction:column;justify-content:flex-end;gap:18px">
+<div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(70% 45% at 60% 30%, #3E3E3E 0%, #171717 60%, #0A0A0A 100%), repeating-linear-gradient(115deg, rgba(255,255,255,.035) 0 1px, rgba(0,0,0,0) 1px 26px)"></div>
+<span class="lbl" style="position:absolute;top:22px;left:20px;font-size:9px;color:#8A8A8A">Video loop · squat rack, slow motion · B&amp;W</span>
+<span aria-hidden="true" style="position:absolute;top:22px;right:20px;width:1px;height:140px;background:#C9A24A"></span>
+<span class="lbl" style="position:relative;color:#C9A24A">Gym &amp; Classes</span>
+<h1 style="position:relative;display:flex;flex-direction:column;gap:4px">
+<span class="mask d" style="font-size:62px"><span>Built for</span></span>
+<span class="mask s" style="font-size:72px"><span style="animation-delay:.1s">the work.</span></span>
+</h1>
+<p style="position:relative;font-size:15px;line-height:1.6;color:#BDBDBD">A full strength floor, a boxing corner and a studio for taekwondo and dance. Walk in, warm up, get coached.</p>
+<nav aria-label="On this page" style="position:relative;display:flex;gap:8px">
+<a class="btn btn-line" href="#facilities" style="height:44px;display:flex;align-items:center;padding:0 16px;border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:13px;font-weight:600">Facilities</a>
+<a class="btn btn-line" href="#classes" style="height:44px;display:flex;align-items:center;padding:0 16px;border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:13px;font-weight:600">Classes</a>
+<a class="btn btn-line" href="#trainers" style="height:44px;display:flex;align-items:center;padding:0 16px;border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:13px;font-weight:600">Trainers</a>
+</nav>
+</section>
+
+<div aria-hidden="true" style="overflow:hidden;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)">
+<div class="mq" style="padding:18px 0">
+<sc-for list="{{mq}}" as="w" hint-placeholder-count="8">
+<span class="d" style="display:flex;align-items:center;gap:22px;padding-right:22px;font-size:30px;white-space:nowrap">{{w}}<span style="width:8px;height:8px;background:#C9A24A;transform:rotate(45deg)"></span></span>
+</sc-for>
+</div>
+</div>
+
+<!-- FACILITIES -->
+<section id="facilities" style="background:#FFFFFF;color:#0A0A0A;padding:56px 20px;display:flex;flex-direction:column;gap:24px">
+<span class="lbl" style="color:#6B6B6B">(01) Facilities</span>
+<h2 class="d rv" style="font-size:40px;margin-top:-8px">Everything<br>in one place.</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px">
+<sc-for list="{{facilities}}" as="f" hint-placeholder-count="4">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="position:relative;height:180px;background:{{f.img}}"><span class="lbl" style="position:absolute;left:8px;bottom:8px;font-size:8px;color:#FFFFFF">Photo</span></div>
+<h3 class="d" style="font-size:16px;letter-spacing:0">{{f.name}}</h3>
+<p style="font-size:13px;line-height:1.45;color:#4A4A4A">{{f.text}}</p>
+</div>
+</sc-for>
+</div>
+<ul style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:18px;border-top:1px solid #0A0A0A;font-size:14px">
+<li style="display:flex;align-items:center;gap:10px"><span style="width:14px;height:1px;background:#8A6D22"></span>Lockers</li>
+<li style="display:flex;align-items:center;gap:10px"><span style="width:14px;height:1px;background:#8A6D22"></span>Hot showers</li>
+<li style="display:flex;align-items:center;gap:10px"><span style="width:14px;height:1px;background:#8A6D22"></span>Changing rooms</li>
+<li style="display:flex;align-items:center;gap:10px"><span style="width:14px;height:1px;background:#8A6D22"></span>Parking [confirm]</li>
+</ul>
+</section>
+
+<!-- EQUIPMENT -->
+<section style="padding:56px 20px;display:flex;flex-direction:column;gap:20px">
+<span class="lbl" style="color:#8A8A8A">(02) Equipment</span>
+<h2 class="d rv" style="font-size:34px;margin-top:-6px">On the floor</h2>
+<ul style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{equipment}}" as="e" hint-placeholder-count="12">
+<li style="height:40px;display:flex;align-items:center;padding:0 16px;border:1px solid rgba(255,255,255,.22);border-radius:999px;font-size:13px;font-weight:500">{{e}}</li>
+</sc-for>
+</ul>
+<p style="font-size:12px;color:#8A8A8A">[Confirm the real list with the gym manager.]</p>
+</section>
+
+<!-- CLASSES -->
+<section id="classes" style="padding:8px 20px 56px;display:flex;flex-direction:column;gap:18px">
+<span class="lbl" style="color:#8A8A8A">(03) Classes</span>
+<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:-6px">
+<h2 class="d rv" style="font-size:40px">Four ways<br>to train.</h2>
+<a href="Schedule.dc.html" style="min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:600;color:#C9A24A">Schedule</a>
+</div>
+<sc-for list="{{classes}}" as="c" hint-placeholder-count="4">
+<article class="rv" style="display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.16)">
+<div style="position:relative;height:200px;background:{{c.img}}">
+<span class="lbl" style="position:absolute;left:14px;top:14px;height:26px;display:inline-flex;align-items:center;padding:0 10px;background:#C9A24A;color:#0A0A0A;font-size:9px;font-weight:700">{{c.level}}</span>
+<span class="s" style="position:absolute;right:16px;bottom:6px;font-size:72px;color:rgba(255,255,255,.9)">{{c.n}}</span>
+<span class="lbl" style="position:absolute;left:14px;bottom:14px;font-size:8px;color:#BDBDBD">{{c.photo}}</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;padding:20px">
+<div style="display:flex;align-items:baseline;justify-content:space-between"><h3 class="d" style="font-size:32px">{{c.name}}</h3><span lang="am" style="font-size:13px;color:#8A8A8A">{{c.am}}</span></div>
+<p style="font-size:15px;line-height:1.55;color:#BDBDBD">{{c.text}}</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<span style="height:30px;display:inline-flex;align-items:center;padding:0 12px;border:1px solid rgba(255,255,255,.22);border-radius:999px;font-size:12px">{{c.when}}</span>
+<span style="height:30px;display:inline-flex;align-items:center;padding:0 12px;border:1px solid rgba(255,255,255,.22);border-radius:999px;font-size:12px">{{c.len}}</span>
+<span style="height:30px;display:inline-flex;align-items:center;padding:0 12px;border:1px solid rgba(255,255,255,.22);border-radius:999px;font-size:12px">Coach [name]</span>
+</div>
+<a class="btn btn-gold" href="Contact.dc.html" style="height:50px;display:flex;align-items:center;justify-content:center;gap:10px;background:#C9A24A;color:#0A0A0A;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Book {{c.name}}
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+</div>
+</article>
+</sc-for>
+</section>
+
+<!-- TRAINERS -->
+<section id="trainers" style="background:#FFFFFF;color:#0A0A0A;padding:56px 0">
+<div style="padding:0 20px 24px;display:flex;flex-direction:column;gap:14px">
+<span class="lbl" style="color:#6B6B6B">(04) Trainers</span>
+<h2 class="s rv" style="font-size:52px">The people in<br>your corner.</h2>
+</div>
+<div class="row-x" style="display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px;scroll-padding-left:20px">
+<sc-for list="{{trainers}}" as="t" hint-placeholder-count="4">
+<article style="flex:0 0 220px;scroll-snap-align:start;display:flex;flex-direction:column;gap:12px">
+<div style="position:relative;height:280px;overflow:hidden;background:linear-gradient(180deg, #E8E8E5 0%, #CFCFCB 100%)">
+<svg width="150" height="170" viewBox="0 0 120 140" aria-hidden="true" style="position:absolute;left:35px;bottom:0"><circle cx="60" cy="44" r="27" fill="#B5B5B1"></circle><path d="M8 140c0-34 23-58 52-58s52 24 52 58z" fill="#B5B5B1"></path></svg>
+<span class="lbl" style="position:absolute;left:10px;top:10px;font-size:8px;color:#4A4A4A">Portrait · B&amp;W</span>
+<span class="s" style="position:absolute;right:10px;top:4px;font-size:40px;color:#8A6D22">{{t.n}}</span>
+</div>
+<h3 class="d" style="font-size:18px;letter-spacing:0">{{t.name}}</h3>
+<span style="font-size:14px;font-weight:600;margin-top:-6px">{{t.role}}</span>
+<span style="font-size:13px;color:#4A4A4A;margin-top:-6px">{{t.meta}}</span>
+</article>
+</sc-for>
+</div>
+</section>
+
+<!-- CTA -->
+<section style="padding:56px 20px">
+<div style="padding:30px 22px;border:1px solid #C9A24A;display:flex;flex-direction:column;gap:16px">
+<h2 class="d" style="font-size:34px">Not sure<br>where to start?</h2>
+<p style="font-size:15px;line-height:1.6;color:#BDBDBD">Book a visit. A coach shows you around and plans your first week with you.</p>
+<a class="btn btn-gold" href="Contact.dc.html" style="height:56px;display:flex;align-items:center;justify-content:center;background:#C9A24A;color:#0A0A0A;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Book a visit</a>
+<a class="btn btn-line" href="Packages.dc.html" style="height:52px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:14px;font-weight:600">See gym packages</a>
+</div>
+</section>
+
+<dc-import name="MobileFooter" hint-size="390px,640px"></dc-import>
+<dc-import name="StickyBar" hint-size="390px,88px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":5750}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var dk = function (x, y) { return 'radial-gradient(80% 70% at ' + x + '% ' + y + '%, #4A4A4A 0%, #1C1C1C 62%, #0F0F0F 100%)'; };
+    var lt = function (x, y) { return 'radial-gradient(80% 70% at ' + x + '% ' + y + '%, #5A5A5A 0%, #2A2A2A 70%, #161616 100%)'; };
+    return {
+      mq: ['Strength', 'Boxing', 'Taekwondo', 'Dance', 'Strength', 'Boxing', 'Taekwondo', 'Dance'],
+      facilities: [
+        { name: 'Strength floor', text: 'Racks, benches and free weights', img: lt(30, 30) },
+        { name: 'Cardio zone', text: 'Treadmills, bikes and rowers', img: lt(70, 40) },
+        { name: 'Boxing corner', text: 'Heavy bags and pad-work space', img: lt(40, 70) },
+        { name: 'Studio', text: 'Mats and mirrors for taekwondo and dance', img: lt(60, 30) }
+      ],
+      equipment: ['Squat racks', 'Bench press', 'Dumbbells', 'Barbells & plates', 'Cable machines', 'Leg press', 'Treadmills', 'Bikes', 'Rowers', 'Heavy bags', 'Kick shields', 'Floor mats'],
+      classes: [
+        { n: '01', name: 'Boxing', am: 'ቦክስ', level: 'All levels', text: 'Pads, bags and footwork. Burns hard and builds real confidence.', when: 'Mon · Wed · Fri · 6 PM', len: '60 min', photo: 'Photo · pad work', img: dk(30, 40) },
+        { n: '02', name: 'Taekwondo', am: 'ቴኳንዶ', level: 'Beginner to advanced', text: 'Kicks, forms and discipline — taught step by step, belt by belt.', when: 'Tue · Thu · Sat · 5 PM', len: '75 min', photo: 'Photo · high kick', img: dk(70, 40) },
+        { n: '03', name: 'Dance', am: 'ዳንስ', level: 'No experience needed', text: 'High-energy cardio to music you know. Sweat, laugh, repeat.', when: 'Tue · Fri · 7 PM', len: '50 min', photo: 'Video · dance class', img: dk(50, 50) },
+        { n: '04', name: 'Strength', am: 'ጂም', level: 'Coached', text: 'Learn the big lifts safely, then follow a plan that grows with you.', when: 'Open floor, all day', len: 'Coach on the floor', photo: 'Photo · squat rack', img: dk(40, 30) }
+      ],
+      trainers: [
+        { n: '01', name: '[Coach name]', role: 'Head boxing coach', meta: '[8] years coaching' },
+        { n: '02', name: '[Coach name]', role: 'Taekwondo instructor', meta: '[Black belt, 3rd dan]' },
+        { n: '03', name: '[Coach name]', role: 'Dance instructor', meta: '[Afrobeat · Ethiopian · cardio]' },
+        { n: '04', name: '[Coach name]', role: 'Strength coach', meta: '[Lifting technique · fat loss]' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

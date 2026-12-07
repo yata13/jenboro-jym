@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jenboro — mobile header</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;family=Noto+Sans+Ethiopic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+@keyframes menuIn{from{clip-path:circle(0% at 92% 4%)}to{clip-path:circle(150% at 92% 4%)}}
+@keyframes linkUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.menu{animation:menuIn .7s cubic-bezier(.7,0,.2,1) both}
+.mlink{animation:linkUp .6s cubic-bezier(.2,.8,.2,1) both}
+.mlink:hover{color:#C9A24A}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<header style="position:sticky;top:0;z-index:40;width:100%;max-width:390px;height:64px;box-sizing:border-box;padding:0 8px 0 18px;display:flex;align-items:center;justify-content:space-between;background:rgba(5,7,12,.92);border-bottom:1px solid rgba(255,255,255,.06);font-family:'Poppins','Noto Sans Ethiopic',system-ui,sans-serif;color:#FFFFFF">
+<a href="HomeMobile.dc.html" aria-label="Jenboro Gym and Spa, home" style="display:flex;align-items:center;gap:8px">
+<svg width="26" height="30" viewBox="0 0 300 340" aria-hidden="true"><defs><radialGradient id="kbM" cx="35%" cy="35%" r="75%"><stop offset="0" stop-color="#F7E3A8"></stop><stop offset=".45" stop-color="#C9A24A"></stop><stop offset="1" stop-color="#6E5418"></stop></radialGradient></defs><path d="M88 128 C 88 30, 212 30, 212 128" fill="none" stroke="#C9A24A" stroke-width="38" stroke-linecap="round"></path><circle cx="150" cy="215" r="110" fill="url(#kbM)"></circle></svg>
+<span style="display:flex;flex-direction:column;line-height:1"><span style="font-size:16px;font-weight:800;letter-spacing:.14em">JENBORO</span><span style="font-size:7px;font-weight:600;letter-spacing:.42em;color:#C9A24A;margin-top:4px">GYM &amp; SPA</span></span>
+</a>
+<div style="display:flex;align-items:center;gap:4px">
+<div role="group" aria-label="Language" style="display:flex;padding:2px;border:1px solid rgba(255,255,255,.18);border-radius:999px">
+<button type="button" onClick="{{setEn}}" aria-pressed="{{isEn}}" style="height:40px;min-width:44px;padding:0 8px;border:0;border-radius:999px;cursor:pointer;font-family:'Poppins',sans-serif;font-size:12px;font-weight:600;background:{{enBg}};color:{{enFg}}">EN</button>
+<button type="button" lang="am" onClick="{{setAm}}" aria-pressed="{{isAm}}" style="height:40px;min-width:44px;padding:0 8px;border:0;border-radius:999px;cursor:pointer;font-family:'Noto Sans Ethiopic',sans-serif;font-size:13px;font-weight:700;background:{{amBg}};color:{{amFg}}">አማ</button>
+</div>
+<button type="button" onClick="{{openMenu}}" aria-label="Open menu" aria-expanded="{{open}}" style="width:48px;height:48px;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:6px;padding-right:12px;border:0;background:transparent;cursor:pointer">
+<span aria-hidden="true" style="width:22px;height:2px;border-radius:2px;background:#FFFFFF"></span>
+<span aria-hidden="true" style="width:14px;height:2px;border-radius:2px;background:#C9A24A"></span>
+</button>
+</div>
+
+<sc-if value="{{open}}" hint-placeholder-val="{{false}}">
+<div class="menu" role="dialog" aria-modal="true" aria-label="Menu" style="position:fixed;inset:0;z-index:60;background:radial-gradient(80% 50% at 90% 0%, rgba(30,80,230,.45) 0%, rgba(5,7,12,0) 70%), #05070C;display:flex;flex-direction:column;padding:0 8px 28px 18px;overflow-y:auto">
+<div style="height:64px;flex:none;display:flex;align-items:center;justify-content:space-between">
+<span style="font-size:16px;font-weight:800;letter-spacing:.14em">JENBORO</span>
+<button type="button" onClick="{{closeMenu}}" aria-label="Close menu" style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:#FFFFFF;cursor:pointer">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+</button>
+</div>
+<nav aria-label="Main" style="display:flex;flex-direction:column;margin-top:24px;padding-right:10px">
+<sc-for list="{{pages}}" as="p" hint-placeholder-count="7">
+<a class="mlink" href="{{p.href}}" style="display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06);color:{{p.color}};animation-delay:{{p.delay}}">
+<span style="width:28px;font-size:12px;font-weight:600;color:#6B7487">{{p.num}}</span>
+<span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:24px;font-weight:600">{{p.primary}}</span><span style="font-size:12px;color:#8A94A8">{{p.secondary}}</span></span>
+</a>
+</sc-for>
+</nav>
+<div style="margin-top:auto;padding-top:28px;padding-right:10px;display:flex;flex-direction:column;gap:14px">
+<a href="Contact.dc.html" style="height:56px;display:flex;align-items:center;justify-content:center;background:#C9A24A;color:#05070C;border-radius:999px;font-size:15px;font-weight:700">Book a Visit</a>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<a href="https://t.me/" style="height:50px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.2);border-radius:999px;font-size:14px;font-weight:600">Telegram</a>
+<a href="tel:+251900000000" style="height:50px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.2);border-radius:999px;font-size:14px;font-weight:600">Call</a>
+</div>
+</div>
+</div>
+</sc-if>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","am"],"default":"en"},"active":{"editor":"enum","options":["home","gym","spa","packages","schedule","gallery","contact"],"default":"home"},"onLang":{"editor":null},"$preview":{"width":390,"height":64}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var s = this.state || {};
+    var self = this;
+    var lang = this.props.lang || s.lang || 'en';
+    var am = lang === 'am';
+    var pick = function (l) {
+      return function () {
+        if (typeof self.props.onLang === 'function') self.props.onLang(l);
+        else self.setState({ lang: l });
+      };
+    };
+    var active = this.props.active || 'home';
+    var list = [
+      { key: 'home', en: 'Home', am: 'መነሻ', href: 'HomeMobile.dc.html' },
+      { key: 'gym', en: 'Gym & Classes', am: 'ጂም እና ክፍሎች', href: 'Gym.dc.html' },
+      { key: 'spa', en: 'Spa & Bath', am: 'ስፓ እና ሞሮኮ ባዝ', href: 'Spa.dc.html' },
+      { key: 'packages', en: 'Packages', am: 'ፓኬጆች እና ዋጋ', href: 'Packages.dc.html' },
+      { key: 'schedule', en: 'Schedule', am: 'ሳምንታዊ ፕሮግራም', href: 'Schedule.dc.html' },
+      { key: 'gallery', en: 'Gallery', am: 'ጋለሪ', href: 'Gallery.dc.html' },
+      { key: 'contact', en: 'Contact', am: 'ያግኙን', href: 'Contact.dc.html' }
+    ];
+    return {
+      isEn: !am, isAm: am,
+      setEn: pick('en'), setAm: pick('am'),
+      enBg: am ? 'transparent' : '#C9A24A', enFg: am ? '#FFFFFF' : '#05070C',
+      amBg: am ? '#C9A24A' : 'transparent', amFg: am ? '#05070C' : '#FFFFFF',
+      open: !!s.open,
+      openMenu: function () { self.setState({ open: true }); },
+      closeMenu: function () { self.setState({ open: false }); },
+      pages: list.map(function (p, i) {
+        return { href: p.href, num: '0' + (i + 1), primary: am ? p.am : p.en, secondary: am ? p.en : p.am,
+          color: p.key === active ? '#C9A24A' : '#FFFFFF', delay: (0.2 + i * 0.05).toFixed(2) + 's' };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

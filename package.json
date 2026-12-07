@@ -1,0 +1,18 @@
+{
+  "name": "jenboro-gym-spa-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jenboro Gym & Spa website, built from the Claude Design files in design/",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "node tools/serve.mjs"
+  },
+  "devDependencies": {
+    "htmlparser2": "^9.1.0",
+    "postcss": "^8.5.34",
+    "postcss-selector-parser": "^7.2.1",
+    "preact": "^10.29.8",
+    "preact-render-to-string": "^6.8.3"
+  }
+}

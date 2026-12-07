@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jenboro — Gallery (mobile)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&amp;family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#0A0A0A}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+.d{font-family:'Archivo','Noto Sans Ethiopic',system-ui,sans-serif;font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:.88}
+.s{font-family:'Instrument Serif','Noto Sans Ethiopic',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.015em;line-height:.95}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+.knob{transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.tile{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tile:hover{transform:scale(.97)}
+@keyframes tileIn{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+.tin{animation:tileIn .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes boxIn{from{clip-path:inset(50% 0 50% 0)}to{clip-path:inset(0 0 0 0)}}
+.box{animation:boxIn .6s cubic-bezier(.7,0,.2,1) both}
+@keyframes up{from{transform:translateY(108%)}to{transform:none}}
+.mask{display:block;overflow:hidden;padding-bottom:.05em}
+.mask>span{display:block;animation:up .9s cubic-bezier(.7,0,.2,1) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width:390px;min-height:2700px;box-sizing:border-box;padding-bottom:96px;background:#0A0A0A;color:#FFFFFF;font-family:'Inter','Noto Sans Ethiopic',system-ui,sans-serif;-webkit-font-smoothing:antialiased">
+
+<dc-import name="MobileHeader" active="gallery" hint-size="390px,64px"></dc-import>
+
+<section style="padding:40px 20px 20px;display:flex;flex-direction:column;gap:14px">
+<span class="lbl" style="color:#C9A24A">Gallery</span>
+<h1 style="display:flex;flex-direction:column;gap:2px">
+<span class="mask d" style="font-size:66px"><span>Inside</span></span>
+<span class="mask s" style="font-size:76px"><span style="animation-delay:.1s">Jenboro.</span></span>
+</h1>
+<p style="font-size:14px;color:#8A8A8A">Tap any photo or video to open it.</p>
+</section>
+
+<div style="position:sticky;top:64px;z-index:5;padding:10px 20px 14px;background:#0A0A0A">
+<div role="group" aria-label="Filter" style="position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;border:1px solid rgba(255,255,255,.24);border-radius:999px">
+<span class="knob" aria-hidden="true" style="position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / 3);border-radius:999px;background:#FFFFFF;transform:{{knob}}"></span>
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="3">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="position:relative;height:46px;border:0;background:transparent;cursor:pointer;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;transition:color .4s;color:{{f.fg}}">{{f.label}} <span style="opacity:.6">{{f.count}}</span></button>
+</sc-for>
+</div>
+</div>
+
+<section style="padding:8px 20px 40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start">
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{colA}}" as="t" hint-placeholder-count="4">
+<button type="button" class="tile tin" onClick="{{t.open}}" aria-label="{{t.aria}}" style="position:relative;width:100%;height:{{t.h}};padding:0;border:0;cursor:pointer;overflow:hidden;border-radius:{{t.radius}};background:{{t.bg}};animation-delay:{{t.delay}}">
+<sc-if value="{{t.video}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="position:absolute;top:10px;right:10px;height:24px;display:flex;align-items:center;gap:5px;padding:0 8px;border-radius:999px;background:rgba(10,10,10,.65);color:#FFFFFF;font-family:'Inter',sans-serif;font-size:11px;font-weight:600"><svg width="10" height="10" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="#FFFFFF"></path></svg>{{t.dur}}</span></sc-if>
+<span class="lbl" style="position:absolute;left:10px;bottom:10px;font-family:'Inter',sans-serif;font-size:8px;text-align:left;color:{{t.fg}}">{{t.label}}</span>
+</button>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{colB}}" as="t" hint-placeholder-count="4">
+<button type="button" class="tile tin" onClick="{{t.open}}" aria-label="{{t.aria}}" style="position:relative;width:100%;height:{{t.h}};padding:0;border:0;cursor:pointer;overflow:hidden;border-radius:{{t.radius}};background:{{t.bg}};animation-delay:{{t.delay}}">
+<sc-if value="{{t.video}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="position:absolute;top:10px;right:10px;height:24px;display:flex;align-items:center;gap:5px;padding:0 8px;border-radius:999px;background:rgba(10,10,10,.65);color:#FFFFFF;font-family:'Inter',sans-serif;font-size:11px;font-weight:600"><svg width="10" height="10" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="#FFFFFF"></path></svg>{{t.dur}}</span></sc-if>
+<span class="lbl" style="position:absolute;left:10px;bottom:10px;font-family:'Inter',sans-serif;font-size:8px;text-align:left;color:{{t.fg}}">{{t.label}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section style="padding:0 20px 48px">
+<div style="display:flex;flex-direction:column;gap:14px;padding:26px 22px;background:#FFFFFF;color:#0A0A0A">
+<span class="lbl" style="color:#6B6B6B">More every week</span>
+<h2 class="d" style="font-size:34px">Follow us on <span class="s" style="text-transform:none;font-size:1.15em">TikTok.</span></h2>
+<a href="HomeMobile.dc.html" style="height:54px;display:flex;align-items:center;justify-content:center;gap:10px;background:#0A0A0A;color:#FFFFFF;border-radius:999px;font-size:15px;font-weight:600">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.5v11a3.75 3.75 0 1 1-3.75-3.75"></path><path d="M14.5 3.5c.4 2.6 2.4 4.6 5 5"></path></svg>[@jenboro]</a>
+</div>
+</section>
+
+<sc-if value="{{hasOpen}}" hint-placeholder-val="{{false}}">
+<div class="box" role="dialog" aria-modal="true" aria-label="{{open.aria}}" style="position:fixed;inset:0;z-index:70;background:#0A0A0A;display:flex;flex-direction:column;padding:16px 16px 24px">
+<div style="display:flex;align-items:center;justify-content:space-between;height:48px">
+<span class="lbl" style="font-size:10px;color:#8A8A8A">{{open.pos}}</span>
+<button type="button" onClick="{{close}}" aria-label="Close" style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:#FFFFFF;cursor:pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+</div>
+<div style="position:relative;flex:1;min-height:0;margin-top:8px;border-radius:{{open.radius}};background:{{open.bg}};display:flex;align-items:center;justify-content:center">
+<sc-if value="{{open.video}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="width:76px;height:76px;border-radius:50%;border:1px solid rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="#FFFFFF"></path></svg></span></sc-if>
+</div>
+<p class="s" style="font-size:32px;margin-top:18px">{{open.title}}</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px">
+<button type="button" onClick="{{prev}}" style="height:50px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:transparent;color:#FFFFFF;cursor:pointer;font-family:'Inter',sans-serif;font-size:14px;font-weight:600">Previous</button>
+<button type="button" onClick="{{next}}" style="height:50px;border:0;border-radius:999px;background:#FFFFFF;color:#0A0A0A;cursor:pointer;font-family:'Inter',sans-serif;font-size:14px;font-weight:600">Next</button>
+</div>
+</div>
+</sc-if>
+
+<dc-import name="MobileFooter" hint-size="390px,640px"></dc-import>
+<dc-import name="StickyBar" hint-size="390px,88px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var s = this.state || {};
+    var self = this;
+    var filter = s.filter || 'all';
+    var dk = function (x, y) { return 'radial-gradient(85% 70% at ' + x + '% ' + y + '%, #4A4A4A 0%, #1C1C1C 65%, #0F0F0F 100%)'; };
+    var lt = function (x, y) { return 'radial-gradient(85% 70% at ' + x + '% ' + y + '%, #E6E6E3 0%, #B5B5B1 65%, #8E8E8A 100%)'; };
+    var all = [
+      { type: 'gym', title: 'Heavy bag, late session', video: true, dur: '0:12', h: 300, bg: dk(40, 30) },
+      { type: 'spa', title: 'The hammam, first light', video: false, h: 240, bg: lt(50, 70), arch: true },
+      { type: 'gym', title: 'Squat rack', video: false, h: 200, bg: dk(60, 40) },
+      { type: 'spa', title: 'Black soap and kessa glove', video: false, h: 180, bg: lt(30, 40) },
+      { type: 'gym', title: 'Taekwondo, high kick', video: true, dur: '0:08', h: 260, bg: dk(50, 60) },
+      { type: 'spa', title: 'Steam rising', video: true, dur: '0:10', h: 300, bg: lt(60, 30), arch: true },
+      { type: 'gym', title: 'Dance class, Friday', video: true, dur: '0:15', h: 220, bg: dk(30, 50) },
+      { type: 'spa', title: 'Massage room', video: false, h: 220, bg: lt(50, 50) },
+      { type: 'gym', title: 'Strength floor, wide', video: false, h: 180, bg: dk(70, 30) },
+      { type: 'spa', title: 'Tea and rest', video: false, h: 260, bg: lt(40, 60), arch: true }
+    ];
+    var list = all.filter(function (t) { return filter === 'all' || t.type === filter; });
+    var openIdx = typeof s.open === 'number' ? s.open : -1;
+    var tiles = list.map(function (t, i) {
+      var spa = t.type === 'spa';
+      return { h: t.h + 'px', bg: t.bg, video: t.video, dur: t.dur || '', fg: spa ? '#0A0A0A' : '#FFFFFF',
+        radius: t.arch ? '999px 999px 0 0' : (spa ? '22px' : '0'),
+        label: (t.video ? 'Video · ' : 'Photo · ') + t.title, aria: 'Open ' + (t.video ? 'video' : 'photo') + ': ' + t.title,
+        delay: (i * 0.05).toFixed(2) + 's', title: t.title, pos: (i + 1) + ' / ' + list.length,
+        open: function () { self.setState({ open: i }); } };
+    });
+    var counts = { all: all.length, gym: all.filter(function (t) { return t.type === 'gym'; }).length, spa: all.filter(function (t) { return t.type === 'spa'; }).length };
+    var keys = ['all', 'gym', 'spa'];
+    var cur = openIdx >= 0 && openIdx < tiles.length ? tiles[openIdx] : null;
+    return {
+      knob: 'translateX(' + (keys.indexOf(filter) * 100) + '%)',
+      filters: [['all', 'All'], ['gym', 'Gym'], ['spa', 'Spa']].map(function (f) {
+        var on = f[0] === filter;
+        return { label: f[1], count: counts[f[0]], on: on, fg: on ? '#0A0A0A' : '#FFFFFF', pick: function () { self.setState({ filter: f[0], open: -1 }); } };
+      }),
+      colA: tiles.filter(function (t, i) { return i % 2 === 0; }),
+      colB: tiles.filter(function (t, i) { return i % 2 === 1; }),
+      hasOpen: !!cur,
+      open: cur || { aria: '', pos: '', radius: '0', bg: '#000', video: false, title: '' },
+      close: function () { self.setState({ open: -1 }); },
+      prev: function () { self.setState({ open: (openIdx - 1 + tiles.length) % tiles.length }); },
+      next: function () { self.setState({ open: (openIdx + 1) % tiles.length }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

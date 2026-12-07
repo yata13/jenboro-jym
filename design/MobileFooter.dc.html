@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jenboro — mobile footer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Ethiopic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+a:hover{color:#C9A24A}
+.d{font-family:'Archivo','Noto Sans Ethiopic',system-ui,sans-serif;font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.04em;line-height:.8}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+</style>
+</helmet>
+<footer style="width:100%;max-width:390px;box-sizing:border-box;padding:48px 0 0;background:#0A0A0A;color:#BDBDBD;font-family:'Inter','Noto Sans Ethiopic',system-ui,sans-serif;border-top:1px solid rgba(255,255,255,.14);overflow:hidden">
+<div style="padding:0 20px;display:flex;flex-direction:column;gap:28px">
+<p style="margin:0;font-size:22px;line-height:1.3;font-weight:500;letter-spacing:-.02em;color:#FFFFFF">Train hard. Recover deep.<br><span style="color:#8A8A8A">Gym, classes, spa and Moroccan bath under one roof.</span></p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;font-size:14px;line-height:1.5">
+<div style="display:flex;flex-direction:column;gap:6px"><span class="lbl" style="color:#C9A24A">Visit</span><span>[Street, building]</span><span>[Neighbourhood], Addis</span><a href="tel:+251900000000" style="color:#FFFFFF">[+251 9__ ___ ___]</a></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span class="lbl" style="color:#C9A24A">Hours</span><span>Gym · [6 AM – 10 PM]</span><span>Spa · [9 AM – 9 PM]</span><span>Students · 4 – 10 PM</span></div>
+</div>
+<nav aria-label="Footer" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;font-size:15px;font-weight:500;color:#FFFFFF;border-top:1px solid rgba(255,255,255,.14)">
+<a href="Gym.dc.html" style="min-height:44px;display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.08)">Gym &amp; Classes</a>
+<a href="Spa.dc.html" style="min-height:44px;display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.08)">Spa &amp; Bath</a>
+<a href="Packages.dc.html" style="min-height:44px;display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.08)">Packages</a>
+<a href="Schedule.dc.html" style="min-height:44px;display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.08)">Schedule</a>
+<a href="HomeMobile.dc.html" style="min-height:44px;display:flex;align-items:center">TikTok</a>
+<a href="HomeMobile.dc.html" style="min-height:44px;display:flex;align-items:center">Instagram · Telegram</a>
+</nav>
+</div>
+<div aria-hidden="true" class="d" style="margin-top:36px;font-size:70px;text-align:center;color:#FFFFFF;white-space:nowrap">Jenboro</div>
+<div style="margin-top:14px;padding:16px 20px 20px;display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#8A8A8A">
+<span>© 2026 Jenboro Gym &amp; Spa</span><span>by Sefed Studio</span>
+</div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

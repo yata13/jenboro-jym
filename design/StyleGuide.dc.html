@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jenboro — mini style guide</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&amp;family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#0A0A0A}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+.d{font-family:'Archivo','Noto Sans Ethiopic',system-ui,sans-serif;font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:.88}
+.s{font-family:'Instrument Serif','Noto Sans Ethiopic',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.015em;line-height:.95}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+.btn{transition:background .35s,color .35s,border-color .35s}
+.btn-gold:hover{background:#FFFFFF!important;color:#0A0A0A!important}
+.btn-line:hover{background:#FFFFFF!important;color:#0A0A0A!important}
+.btn-ink:hover{background:#C9A24A!important;color:#0A0A0A!important;border-color:#C9A24A!important}
+.ul{position:relative}
+.ul:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.7,0,.2,1)}
+.ul:hover:after{transform:scaleX(1);transform-origin:left}
+.arr{transition:transform .5s cubic-bezier(.7,0,.2,1),background .4s,color .4s}
+.arr:hover{transform:rotate(-45deg);background:#FFFFFF;color:#0A0A0A}
+@keyframes up{0%,15%{transform:translateY(108%)}45%,85%{transform:none}100%{transform:translateY(-108%)}}
+.mask{display:block;overflow:hidden}
+.mask>span{display:block;animation:up 3.2s cubic-bezier(.7,0,.2,1) infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq{display:flex;width:max-content;animation:mq 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin 16s linear infinite}
+@keyframes steam{0%{transform:translate3d(0,50px,0) scale(.9);opacity:0}35%{opacity:.75}100%{transform:translate3d(0,-150px,0) scale(1.4);opacity:0}}
+.steam{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 68%);animation:steam 6s ease-in-out infinite}
+@keyframes slideIn{0%,10%{opacity:0;transform:translateX(-40px)}30%,90%{opacity:1;transform:none}100%{opacity:0}}
+.slide{animation:slideIn 2.6s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes split{0%,20%{flex-grow:1}45%,60%{flex-grow:1.8}80%,100%{flex-grow:.5}}
+.half{flex:1 1 0;animation:split 5s cubic-bezier(.7,0,.2,1) infinite alternate}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width:1440px;min-height:4050px;box-sizing:border-box;padding:88px 80px 96px;background:#0A0A0A;color:#FFFFFF;font-family:'Inter','Noto Sans Ethiopic',system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;gap:96px">
+
+<!-- TITLE -->
+<header style="display:flex;align-items:flex-end;justify-content:space-between;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.14)">
+<div style="display:flex;flex-direction:column;gap:18px">
+<span class="lbl" style="color:#C9A24A">Jenboro Gym &amp; Spa · Style guide v2</span>
+<h1 class="d" style="font-size:112px">Black. White.</h1>
+<p class="s" style="font-size:96px;color:#C9A24A">A little gold.</p>
+</div>
+<p style="max-width:380px;font-size:16px;line-height:1.6;color:#BDBDBD">Modern luxury: big confident type, lots of black space, white for the calm spa side, gold only as a highlight — never as a background block.</p>
+</header>
+
+<!-- COLORS -->
+<section style="display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;align-items:baseline;gap:20px"><span class="lbl" style="color:#8A8A8A">01</span><h2 class="d" style="font-size:48px">Colour</h2></div>
+<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px">
+<sc-for list="{{swatches}}" as="c" hint-placeholder-count="6">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="height:180px;background:{{c.hex}};border:1px solid rgba(255,255,255,.16);display:flex;align-items:flex-end;padding:14px;box-sizing:border-box"><span style="font-size:13px;font-weight:600;color:{{c.on}}">Aa {{c.ratio}}</span></div>
+<span style="font-size:15px;font-weight:600">{{c.name}}</span>
+<span style="font-size:13px;color:#8A8A8A;font-variant-numeric:tabular-nums">{{c.hex}}</span>
+<span style="font-size:13px;line-height:1.5;color:#BDBDBD">{{c.use}}</span>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;height:44px;border:1px solid rgba(255,255,255,.16)">
+<div style="flex:60;background:#0A0A0A;display:flex;align-items:center;padding-left:16px;font-size:13px;font-weight:600">Black 60%</div>
+<div style="flex:30;background:#FFFFFF;color:#0A0A0A;display:flex;align-items:center;padding-left:16px;font-size:13px;font-weight:600">White 30%</div>
+<div style="flex:10;background:#C9A24A;color:#0A0A0A;display:flex;align-items:center;padding-left:12px;font-size:13px;font-weight:600">Gold 10%</div>
+</div>
+<span style="font-size:13px;color:#8A8A8A">Gold text on white must use Gold Deep #8A6D22 (4.9:1). Gold #C9A24A is for black backgrounds, lines, badges and the main button.</span>
+</div>
+</section>
+
+<!-- TYPE -->
+<section style="display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;align-items:baseline;gap:20px"><span class="lbl" style="color:#8A8A8A">02</span><h2 class="d" style="font-size:48px">Type</h2></div>
+<div style="display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:48px">
+<ul style="display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.14)">
+<li style="display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.14)"><span style="display:flex;flex-direction:column;gap:4px"><span style="font-size:14px;font-weight:600">Display XL</span><span style="font-size:12px;color:#8A8A8A">Archivo Expanded 800 · 148 / .88 · caps</span></span><span class="d" style="font-size:96px">Train hard.</span></li>
+<li style="display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.14)"><span style="display:flex;flex-direction:column;gap:4px"><span style="font-size:14px;font-weight:600">Accent serif</span><span style="font-size:12px;color:#8A8A8A">Instrument Serif Italic · 184 / .95</span></span><span class="s" style="font-size:104px">Recover deep.</span></li>
+<li style="display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.14)"><span style="display:flex;flex-direction:column;gap:4px"><span style="font-size:14px;font-weight:600">H2</span><span style="font-size:12px;color:#8A8A8A">Archivo Expanded 800 · 96 → 46 mobile</span></span><span class="d" style="font-size:56px">Pick your pace.</span></li>
+<li style="display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.14)"><span style="display:flex;flex-direction:column;gap:4px"><span style="font-size:14px;font-weight:600">Lead</span><span style="font-size:12px;color:#8A8A8A">Inter 500 · 50 / 1.14 · −2.8%</span></span><span style="font-size:34px;font-weight:500;line-height:1.14;letter-spacing:-.028em">One address for the hard work and the deep rest.</span></li>
+<li style="display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.14)"><span style="display:flex;flex-direction:column;gap:4px"><span style="font-size:14px;font-weight:600">Body</span><span style="font-size:12px;color:#8A8A8A">Inter 400 · 16–18 / 1.6</span></span><span style="font-size:17px;line-height:1.6;color:#BDBDBD">Moroccan bath, black-soap scrub and a slow massage — one quiet hour that resets the week.</span></li>
+<li style="display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.14)"><span style="display:flex;flex-direction:column;gap:4px"><span style="font-size:14px;font-weight:600">Label</span><span style="font-size:12px;color:#8A8A8A">Inter 600 · 11–12 · +22% · caps</span></span><span class="lbl" style="color:#C9A24A">(04) Membership · Most popular</span></li>
+</ul>
+<div style="display:flex;flex-direction:column;gap:16px">
+<div lang="am" style="display:flex;flex-direction:column;gap:14px;padding:28px;background:#FFFFFF;color:#0A0A0A">
+<span class="lbl" style="color:#6B6B6B;font-family:'Inter',sans-serif">Amharic · Noto Sans Ethiopic</span>
+<span style="font-size:48px;font-weight:800;line-height:1.15">ጠንክረው ይሰልጥኑ።</span>
+<span style="font-size:40px;font-weight:400;line-height:1.2">በጥልቀት ዘና ይበሉ።</span>
+<span style="font-size:17px;line-height:1.7;color:#4A4A4A">የሞሮኮ ባዝ፣ ስክራብ እና ማሳጅ — ሳምንትዎን የሚያድስ አንድ ጸጥ ያለ ሰዓት።</span>
+<span style="font-size:12px;line-height:1.5;color:#6B6B6B;font-family:'Inter',sans-serif">Rules: no caps tracking on Amharic, line-height 1.15+ on headlines, 1.7 on body. Size Amharic headlines ~75% of the English size.</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<div style="padding:20px;border:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;gap:8px"><span class="d" style="font-size:40px">Aa</span><span style="font-size:13px;color:#BDBDBD">Archivo · wdth 125 · for power</span></div>
+<div style="padding:20px;border:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;gap:8px"><span class="s" style="font-size:52px">Aa</span><span style="font-size:13px;color:#BDBDBD">Instrument Serif · for calm</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- BUTTONS -->
+<section style="display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;align-items:baseline;gap:20px"><span class="lbl" style="color:#8A8A8A">03</span><h2 class="d" style="font-size:48px">Buttons</h2><span style="font-size:14px;color:#8A8A8A">Hover them. Min height 44, main actions 54–58.</span></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<div style="padding:40px;border:1px solid rgba(255,255,255,.16);display:flex;flex-wrap:wrap;align-items:center;gap:20px">
+<a class="btn btn-gold" href="Contact.dc.html" style="height:56px;display:inline-flex;align-items:center;gap:12px;padding:0 28px;background:#C9A24A;color:#0A0A0A;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Book a visit<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a class="btn btn-line" href="Packages.dc.html" style="height:56px;display:inline-flex;align-items:center;padding:0 26px;border:1px solid rgba(255,255,255,.35);border-radius:999px;font-size:14px;font-weight:600">See packages</a>
+<a class="arr" href="Gym.dc.html" aria-label="Open" style="width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a class="ul" href="Packages.dc.html" style="font-size:15px;font-weight:600">Text link</a>
+<span style="width:100%;font-size:13px;color:#8A8A8A">On black: gold = the one main action (square, caps). Everything else is a white line pill.</span>
+</div>
+<div style="padding:40px;background:#FFFFFF;color:#0A0A0A;display:flex;flex-wrap:wrap;align-items:center;gap:20px">
+<a class="btn btn-ink" href="Contact.dc.html" style="height:56px;display:inline-flex;align-items:center;padding:0 28px;background:#0A0A0A;color:#FFFFFF;border:1px solid #0A0A0A;border-radius:999px;font-size:15px;font-weight:600">Book the ritual</a>
+<a class="btn btn-ink" href="Spa.dc.html" style="height:56px;display:inline-flex;align-items:center;padding:0 26px;border:1px solid #0A0A0A;border-radius:999px;font-size:15px;font-weight:600">Book this</a>
+<a class="ul" href="Spa.dc.html" style="font-size:15px;font-weight:600">See the menu</a>
+<span style="width:100%;font-size:13px;color:#4A4A4A">On white (spa): soft black pills, sentence case. Hover turns them gold.</span>
+</div>
+</div>
+</section>
+
+<!-- CARDS -->
+<section style="display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;align-items:baseline;gap:20px"><span class="lbl" style="color:#8A8A8A">04</span><h2 class="d" style="font-size:48px">Cards</h2></div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start">
+
+<article style="position:relative;display:flex;flex-direction:column;gap:18px;padding:28px;background:#FFFFFF;color:#0A0A0A">
+<span class="lbl" style="position:absolute;top:0;right:20px;transform:translateY(-50%);height:26px;display:inline-flex;align-items:center;padding:0 12px;background:#C9A24A;color:#0A0A0A;font-size:10px;font-weight:700">Most popular</span>
+<span class="lbl" style="font-size:10px;color:#4A4A4A">Pricing · featured</span>
+<h3 class="d" style="font-size:28px">3 Months</h3>
+<p style="display:flex;align-items:baseline;gap:8px;padding-bottom:16px;border-bottom:1px solid #E2E2DF"><span style="font-family:'Archivo',sans-serif;font-stretch:110%;font-size:34px;font-weight:700;letter-spacing:-.03em">[ETB ____]</span><span style="font-size:13px;color:#4A4A4A">/ 3 mo</span></p>
+<ul style="display:flex;flex-direction:column;gap:10px;font-size:14px"><li style="display:flex;align-items:center;gap:10px"><span style="width:14px;height:1px;background:#8A6D22"></span>Everything in Monthly</li><li style="display:flex;align-items:center;gap:10px"><span style="width:14px;height:1px;background:#8A6D22"></span>Freeze up to [7] days</li></ul>
+<span style="height:50px;display:flex;align-items:center;justify-content:center;background:#0A0A0A;color:#FFFFFF;font-size:12px;font-weight:700;letter-spacing:.12em">CHOOSE</span>
+</article>
+
+<article style="display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.16)">
+<div style="position:relative;height:170px;background:radial-gradient(80% 70% at 30% 40%, #4A4A4A 0%, #1C1C1C 62%, #0F0F0F 100%)"><span class="lbl" style="position:absolute;left:12px;top:12px;height:24px;display:inline-flex;align-items:center;padding:0 8px;background:#C9A24A;color:#0A0A0A;font-size:9px;font-weight:700">All levels</span><span class="s" style="position:absolute;right:14px;bottom:4px;font-size:60px">01</span></div>
+<div style="display:flex;flex-direction:column;gap:10px;padding:18px"><span class="lbl" style="font-size:10px;color:#8A8A8A">Class card</span><h3 class="d" style="font-size:28px">Boxing</h3><p style="font-size:14px;line-height:1.5;color:#BDBDBD">Pads, bags and footwork.</p><span style="height:30px;align-self:flex-start;display:inline-flex;align-items:center;padding:0 12px;border:1px solid rgba(255,255,255,.22);border-radius:999px;font-size:12px">Mon · Wed · Fri · 6 PM</span></div>
+</article>
+
+<div style="display:flex;flex-direction:column;gap:16px">
+<a href="Gallery.dc.html" style="position:relative;align-self:center;width:200px;height:356px;overflow:hidden;border-radius:20px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;box-sizing:border-box;background:radial-gradient(80% 60% at 50% 35%, #4A4A4A 0%, #1A1A1A 70%, #0F0F0F 100%);transform:rotate(-4deg);box-shadow:0 30px 50px -30px rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.12)">
+<span aria-hidden="true" style="position:absolute;top:44%;left:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:1px solid rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="#FFFFFF"></path></svg></span>
+<span class="lbl" style="font-size:9px;color:#C9A24A">Vertical video card</span><span style="font-size:15px;font-weight:600;margin-top:6px">The gym in 60 seconds</span>
+</a>
+</div>
+
+<figure style="margin:0;display:flex;flex-direction:column;gap:18px;padding:28px;border:1px solid rgba(255,255,255,.16)">
+<span class="lbl" style="font-size:10px;color:#8A8A8A">Testimonial</span>
+<span class="s" aria-hidden="true" style="font-size:96px;line-height:.5;height:34px;color:#C9A24A">“</span>
+<blockquote class="s" style="margin:0;font-size:30px;line-height:1.1">[Real member quote, one or two lines.]</blockquote>
+<figcaption style="display:flex;align-items:center;gap:10px"><span style="width:40px;height:40px;border-radius:50%;background:#2A2A2A"></span><span style="display:flex;flex-direction:column"><span style="font-weight:600;font-size:14px">[Member name]</span><span style="font-size:12px;color:#8A8A8A">[Gym member · 6 months]</span></span></figcaption>
+</figure>
+
+<div style="grid-column:span 2;display:flex;flex-direction:column;gap:6px;padding:28px;background:#FFFFFF;color:#0A0A0A">
+<span class="lbl" style="font-size:10px;color:#6B6B6B">Treatment row</span>
+<div style="display:flex;align-items:baseline;gap:10px;margin-top:8px"><h3 class="s" style="font-size:32px">Moroccan Bath Ritual</h3><span style="flex:1;border-bottom:1px dotted #B5B5B1;transform:translateY(-6px)"></span><span style="font-size:15px;font-weight:600">[ETB ____]</span></div>
+<div style="display:flex;gap:8px;align-items:center"><span class="lbl" style="font-size:10px">75 min</span><span class="lbl" style="font-size:9px;height:22px;display:inline-flex;align-items:center;padding:0 8px;background:#0A0A0A;color:#C9A24A">Signature</span></div>
+<p style="font-size:14px;line-height:1.55;color:#4A4A4A">Steam, black-soap scrub with kessa glove, full massage, then tea and rest.</p>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="position:relative;height:250px;overflow:hidden;background:linear-gradient(180deg, #E8E8E5 0%, #CFCFCB 100%)">
+<svg width="150" height="170" viewBox="0 0 120 140" aria-hidden="true" style="position:absolute;left:50%;margin-left:-75px;bottom:0"><circle cx="60" cy="44" r="27" fill="#B5B5B1"></circle><path d="M8 140c0-34 23-58 52-58s52 24 52 58z" fill="#B5B5B1"></path></svg>
+<span class="s" style="position:absolute;right:10px;top:4px;font-size:40px;color:#8A6D22">01</span>
+</div>
+<span class="lbl" style="font-size:10px;color:#8A8A8A">Trainer card</span>
+<h3 class="d" style="font-size:18px;letter-spacing:0">[Coach name]</h3>
+<span style="font-size:14px;color:#BDBDBD;margin-top:-6px">Head boxing coach</span>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<span class="lbl" style="font-size:10px;color:#8A8A8A">Timetable row</span>
+<div style="display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px 0;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)">
+<div style="display:flex;flex-direction:column;gap:6px"><span class="d" style="font-size:24px">18:00</span><span class="lbl" style="font-size:9px;color:#8A8A8A">60 min</span></div>
+<div style="display:flex;flex-direction:column;gap:4px"><span class="d" style="font-size:17px;letter-spacing:0">Boxing</span><span style="font-size:12px;color:#BDBDBD">Coach [name]</span><span class="lbl" style="font-size:9px;color:#C9A24A">Student Pass OK</span></div>
+<span style="height:40px;display:flex;align-items:center;padding:0 14px;border:1px solid rgba(255,255,255,.35);border-radius:999px;font-size:13px;font-weight:600">Book</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- MOTION -->
+<section style="display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;align-items:baseline;gap:20px"><span class="lbl" style="color:#8A8A8A">05</span><h2 class="d" style="font-size:48px">Motion</h2><span style="font-size:14px;color:#8A8A8A">CSS only — light on cheap phones. All motion stops when the phone asks for reduced motion.</span></div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+
+<div style="display:flex;flex-direction:column;gap:12px"><div style="height:200px;border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center"><span class="mask d" style="font-size:44px"><span>Train.</span></span></div><span style="font-size:15px;font-weight:600">Mask reveal</span><span style="font-size:13px;line-height:1.5;color:#8A8A8A">Headlines rise out of a mask · 1.1s · cubic-bezier(.7,0,.2,1)</span></div>
+
+<div style="display:flex;flex-direction:column;gap:12px"><div style="height:200px;border:1px solid rgba(255,255,255,.16);overflow:hidden;display:flex;align-items:center"><div class="mq"><sc-for list="{{mq}}" as="w" hint-placeholder-count="8"><span class="d" style="display:flex;align-items:center;gap:16px;padding-right:16px;font-size:30px;white-space:nowrap">{{w}}<span style="width:8px;height:8px;background:#C9A24A;transform:rotate(45deg)"></span></span></sc-for></div></div><span style="font-size:15px;font-weight:600">Marquee band</span><span style="font-size:13px;line-height:1.5;color:#8A8A8A">Endless service names · 30s linear · second row reverses</span></div>
+
+<div style="display:flex;flex-direction:column;gap:12px"><div style="height:200px;border:1px solid rgba(255,255,255,.16);display:flex;overflow:hidden;position:relative"><div class="half" style="background:#0A0A0A"></div><div class="half" style="background:#FFFFFF;animation-direction:alternate-reverse"></div><span class="d" style="position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:40px;color:#FFFFFF;mix-blend-mode:difference">Jenboro</span></div><span style="font-size:15px;font-weight:600">Split + invert</span><span style="font-size:13px;line-height:1.5;color:#8A8A8A">Hover a side, it grows · text flips black/white over the seam (mix-blend difference)</span></div>
+
+<div style="display:flex;flex-direction:column;gap:12px"><div style="height:200px;border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center"><span style="position:relative;width:132px;height:132px;border-radius:50%;border:1px solid #C9A24A;display:flex;align-items:center;justify-content:center"><svg class="spin" width="132" height="132" viewBox="0 0 148 148" aria-hidden="true" style="position:absolute;inset:0"><defs><path id="ringSG" d="M74 74 m-56 0 a56 56 0 1 1 112 0 a56 56 0 1 1 -112 0"></path></defs><text fill="#C9A24A" style="font-family:'Inter',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:4.2px"><textPath href="#ringSG">TRAIN HARD · RECOVER DEEP · JENBORO · </textPath></text></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></span></div><span style="font-size:15px;font-weight:600">Spinning badge</span><span style="font-size:13px;line-height:1.5;color:#8A8A8A">Scroll cue in the hero · 16s linear</span></div>
+
+<div style="display:flex;flex-direction:column;gap:12px"><div style="height:200px;border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;padding:0 24px"><span class="slide d" style="font-size:36px">Boxing →</span></div><span style="font-size:15px;font-weight:600">Gym slide-in</span><span style="font-size:13px;line-height:1.5;color:#8A8A8A">Fast, sharp · 0.4–0.5s · used on gym cards and class rows</span></div>
+
+<div style="display:flex;flex-direction:column;gap:12px"><div style="height:200px;background:#FFFFFF;display:flex;align-items:flex-end;justify-content:center"><div style="position:relative;width:140px;height:170px;overflow:hidden;border-radius:999px 999px 0 0;background:radial-gradient(80% 70% at 50% 80%, #CFCFCB 0%, #A9A9A5 55%, #7C7C78 100%)"><span class="steam" style="width:110px;height:110px;left:0;bottom:-40px"></span><span class="steam" style="width:100px;height:100px;left:50px;bottom:-30px;animation-delay:3s"></span></div></div><span style="font-size:15px;font-weight:600">Spa steam + slow fade</span><span style="font-size:13px;line-height:1.5;color:#8A8A8A">Soft rising light · 1.6–1.8s fades with a little blur · arch = Moroccan shape</span></div>
+
+<div style="display:flex;flex-direction:column;gap:12px"><div style="height:200px;border:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px"><span class="d" style="font-size:72px;color:transparent;-webkit-text-stroke:1.5px #FFFFFF;font-variant-numeric:tabular-nums">{{n1}}–{{n2}}</span><span class="lbl" style="font-size:10px;color:#8A8A8A">Ages</span></div><span style="font-size:15px;font-weight:600">Number counter</span><span style="font-size:13px;line-height:1.5;color:#8A8A8A">Counts up when it scrolls into view · 1.2s ease-out</span></div>
+
+<div style="display:flex;flex-direction:column;gap:12px"><div style="height:200px;background:#FFFFFF;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:0 20px"><svg width="100%" height="26" aria-hidden="true" style="display:block"><defs><pattern id="zelSG" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M13 0 26 13 13 26 0 13Z M4.5 4.5H21.5V21.5H4.5Z" fill="none" stroke="#0A0A0A" stroke-width=".8" opacity=".25"></path><circle cx="13" cy="13" r="1.8" fill="#C9A24A"></circle></pattern></defs><rect width="100%" height="26" fill="url(#zelSG)"></rect></svg><span style="font-size:12px;color:#4A4A4A;text-align:center">Zellige line pattern — divider on spa pages only</span></div><span style="font-size:15px;font-weight:600">Moroccan detail</span><span style="font-size:13px;line-height:1.5;color:#8A8A8A">Thin black lines, one gold dot per tile — subtle, never loud</span></div>
+</div>
+</section>
+
+<footer style="display:flex;justify-content:space-between;gap:24px;padding-top:28px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;color:#8A8A8A">
+<span>Photos and videos: shoot in colour, show in black &amp; white (CSS grayscale) — keeps the luxury look even with phone footage.</span>
+<span>Sefed Studio · 2026</span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4050}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    var self = this;
+    if (typeof setInterval !== 'function') return;
+    var run = function () {
+      var t0 = null;
+      var tick = function (t) {
+        if (t0 === null) t0 = t;
+        var p = Math.min(1, (t - t0) / 1200);
+        self.setState({ k: 1 - Math.pow(1 - p, 3) });
+        if (p < 1 && typeof requestAnimationFrame === 'function') requestAnimationFrame(tick);
+      };
+      self.setState({ k: 0 });
+      if (typeof requestAnimationFrame === 'function') requestAnimationFrame(tick);
+    };
+    this.timer = setInterval(run, 4000);
+  }
+  componentWillUnmount() { if (this.timer) clearInterval(this.timer); }
+  renderVals() {
+    var s = this.state || {};
+    var k = typeof s.k === 'number' ? s.k : 1;
+    return {
+      n1: Math.round(16 * k),
+      n2: Math.round(20 * k),
+      mq: ['Gym', 'Boxing', 'Spa', 'Bath', 'Gym', 'Boxing', 'Spa', 'Bath'],
+      swatches: [
+        { name: 'Black', hex: '#0A0A0A', on: '#FFFFFF', ratio: '19.8:1', use: 'Main background. Gym side. Text on white.' },
+        { name: 'White', hex: '#FFFFFF', on: '#0A0A0A', ratio: '19.8:1', use: 'Spa side, calm sections, text on black.' },
+        { name: 'Gold', hex: '#C9A24A', on: '#0A0A0A', ratio: '8.2:1', use: 'Main button, badges, thin lines. Max 10%.' },
+        { name: 'Gold Deep', hex: '#8A6D22', on: '#FFFFFF', ratio: '4.9:1', use: 'Gold text or numbers on white only.' },
+        { name: 'Grey 500', hex: '#8A8A8A', on: '#0A0A0A', ratio: '5.7:1', use: 'Labels and muted text on black.' },
+        { name: 'Grey 700', hex: '#4A4A4A', on: '#FFFFFF', ratio: '8.9:1', use: 'Muted text on white.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

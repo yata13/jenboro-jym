@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jenboro — Weekly Schedule (mobile)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&amp;family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#0A0A0A}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+.d{font-family:'Archivo','Noto Sans Ethiopic',system-ui,sans-serif;font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:.88}
+.s{font-family:'Instrument Serif','Noto Sans Ethiopic',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.015em;line-height:.95}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+.row-x{scrollbar-width:none}
+.row-x::-webkit-scrollbar{display:none}
+.btn{transition:background .35s,color .35s,border-color .35s}
+.btn-gold:hover{background:#FFFFFF!important;color:#0A0A0A!important}
+.btn-line:hover{background:#FFFFFF!important;color:#0A0A0A!important}
+.chip{transition:background .3s,color .3s,border-color .3s}
+@keyframes rowIn{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+.slot{animation:rowIn .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{transform:translateY(108%)}to{transform:none}}
+.mask{display:block;overflow:hidden;padding-bottom:.05em}
+.mask>span{display:block;animation:up .9s cubic-bezier(.7,0,.2,1) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width:390px;min-height:2100px;box-sizing:border-box;padding-bottom:96px;background:#0A0A0A;color:#FFFFFF;font-family:'Inter','Noto Sans Ethiopic',system-ui,sans-serif;-webkit-font-smoothing:antialiased">
+
+<dc-import name="MobileHeader" active="schedule" hint-size="390px,64px"></dc-import>
+
+<section style="padding:40px 20px 20px;display:flex;flex-direction:column;gap:16px">
+<span class="lbl" style="color:#C9A24A">Weekly Schedule</span>
+<h1 style="display:flex;flex-direction:column;gap:2px">
+<span class="mask d" style="font-size:66px"><span>This</span></span>
+<span class="mask s" style="font-size:76px"><span style="animation-delay:.1s">week.</span></span>
+</h1>
+<p style="font-size:15px;line-height:1.6;color:#BDBDBD">Pick a day, then a class. Tap Book to hold your spot. [Sample times — replace with the real timetable.]</p>
+</section>
+
+<div style="position:sticky;top:64px;z-index:5;background:#0A0A0A;padding:8px 0 0;border-bottom:1px solid rgba(255,255,255,.14)">
+<div role="group" aria-label="Day" class="row-x" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:0 20px 12px">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+<button type="button" class="chip" onClick="{{d.pick}}" aria-pressed="{{d.on}}" style="height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid {{d.border}};cursor:pointer;font-family:'Inter',sans-serif;background:{{d.bg}};color:{{d.fg}}">
+<span style="font-size:11px;font-weight:700;letter-spacing:.1em">{{d.short}}</span>
+<span style="width:5px;height:5px;border-radius:50%;background:{{d.dot}}"></span>
+</button>
+</sc-for>
+</div>
+<div role="group" aria-label="Class type" class="row-x" style="display:flex;gap:6px;overflow-x:auto;padding:0 20px 12px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="5">
+<button type="button" class="chip" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="flex:none;height:40px;padding:0 16px;border:1px solid {{f.border}};border-radius:999px;cursor:pointer;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;background:{{f.bg}};color:{{f.fg}}">{{f.label}}</button>
+</sc-for>
+</div>
+</div>
+
+<section style="padding:20px 20px 40px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:baseline;justify-content:space-between">
+<h2 class="s" style="font-size:40px">{{dayName}}</h2>
+<span class="lbl" style="font-size:10px;color:#8A8A8A">{{countText}}</span>
+</div>
+<sc-if value="{{hasSlots}}" hint-placeholder-val="{{true}}">
+<ol style="display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.14)">
+<sc-for list="{{slots}}" as="x" hint-placeholder-count="3">
+<li class="slot" style="display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:center;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.14);animation-delay:{{x.delay}}">
+<div style="display:flex;flex-direction:column;gap:6px"><span class="d" style="font-size:24px;letter-spacing:-.02em">{{x.time}}</span><span class="lbl" style="font-size:9px;color:#8A8A8A">{{x.len}}</span></div>
+<div style="display:flex;flex-direction:column;gap:5px;min-width:0">
+<span class="d" style="font-size:18px;letter-spacing:0">{{x.name}}</span>
+<span style="font-size:13px;color:#BDBDBD">{{x.coach}} · {{x.room}}</span>
+<sc-if value="{{x.student}}" hint-placeholder-val="{{false}}"><span class="lbl" style="font-size:9px;color:#C9A24A">Student Pass OK</span></sc-if>
+</div>
+<a class="btn btn-line" href="Contact.dc.html" style="height:44px;display:flex;align-items:center;padding:0 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;font-size:13px;font-weight:600">Book</a>
+</li>
+</sc-for>
+</ol>
+</sc-if>
+<sc-if value="{{noSlots}}" hint-placeholder-val="{{false}}">
+<div style="padding:28px 20px;border:1px dashed rgba(255,255,255,.3);display:flex;flex-direction:column;gap:10px;text-align:center">
+<span class="s" style="font-size:32px">{{emptyTitle}}</span>
+<span style="font-size:14px;line-height:1.55;color:#BDBDBD">{{emptyText}}</span>
+</div>
+</sc-if>
+</section>
+
+<section style="padding:0 20px 40px">
+<div style="display:flex;flex-direction:column;gap:14px;padding:22px;border:1px solid #C9A24A">
+<span class="lbl" style="color:#C9A24A">Student hours</span>
+<p class="d" style="font-size:40px">4–10 <span style="color:#C9A24A">PM</span></p>
+<p style="font-size:14px;line-height:1.55;color:#BDBDBD">Student Pass holders (ages 16–20) can join any evening class marked “Student Pass OK”.</p>
+</div>
+</section>
+
+<section style="background:#FFFFFF;color:#0A0A0A;padding:44px 20px;display:flex;flex-direction:column;gap:14px">
+<h2 class="s" style="font-size:44px">Can’t find a time?</h2>
+<p style="font-size:15px;line-height:1.6;color:#4A4A4A">The gym floor is open all day. Message us for a private session with a coach.</p>
+<a class="btn" href="Contact.dc.html" style="height:56px;display:flex;align-items:center;justify-content:center;background:#0A0A0A;color:#FFFFFF;border-radius:999px;font-size:15px;font-weight:600">Book a visit</a>
+</section>
+
+<dc-import name="MobileFooter" hint-size="390px,640px"></dc-import>
+<dc-import name="StickyBar" hint-size="390px,88px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var s = this.state || {};
+    var self = this;
+    var day = typeof s.day === 'number' ? s.day : 0;
+    var filter = s.filter || 'all';
+    var names = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    var shorts = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
+    var S = function (time, h, type, name, len, room) { return { time: time, h: h, type: type, name: name, len: len, room: room }; };
+    var week = [
+      [S('07:00', 7, 'gym', 'Strength', '60 min', 'Strength floor'), S('18:00', 18, 'boxing', 'Boxing', '60 min', 'Boxing corner'), S('19:15', 19, 'gym', 'Strength', '60 min', 'Strength floor')],
+      [S('07:00', 7, 'gym', 'Strength', '60 min', 'Strength floor'), S('17:00', 17, 'taekwondo', 'Taekwondo', '75 min', 'Studio'), S('19:00', 19, 'dance', 'Dance', '50 min', 'Studio')],
+      [S('07:00', 7, 'gym', 'Strength', '60 min', 'Strength floor'), S('18:00', 18, 'boxing', 'Boxing', '60 min', 'Boxing corner'), S('19:15', 19, 'gym', 'Strength', '60 min', 'Strength floor')],
+      [S('07:00', 7, 'gym', 'Strength', '60 min', 'Strength floor'), S('17:00', 17, 'taekwondo', 'Taekwondo', '75 min', 'Studio')],
+      [S('07:00', 7, 'gym', 'Strength', '60 min', 'Strength floor'), S('18:00', 18, 'boxing', 'Boxing', '60 min', 'Boxing corner'), S('19:00', 19, 'dance', 'Dance', '50 min', 'Studio')],
+      [S('09:00', 9, 'gym', 'Strength', '60 min', 'Strength floor'), S('17:00', 17, 'taekwondo', 'Taekwondo', '75 min', 'Studio')],
+      []
+    ];
+    var list = week[day].filter(function (x) { return filter === 'all' || x.type === filter; });
+    var label = { all: 'All', gym: 'Gym', boxing: 'Boxing', taekwondo: 'Taekwondo', dance: 'Dance' };
+    return {
+      days: shorts.map(function (d, i) {
+        var on = i === day;
+        return { short: d, on: on, bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#0A0A0A' : '#FFFFFF', border: on ? '#FFFFFF' : 'rgba(255,255,255,.18)',
+          dot: week[i].length ? (on ? '#8A6D22' : '#C9A24A') : 'transparent', pick: function () { self.setState({ day: i }); } };
+      }),
+      filters: ['all', 'gym', 'boxing', 'taekwondo', 'dance'].map(function (k) {
+        var on = k === filter;
+        return { label: label[k], on: on, bg: on ? '#C9A24A' : 'transparent', fg: on ? '#0A0A0A' : '#FFFFFF', border: on ? '#C9A24A' : 'rgba(255,255,255,.28)', pick: function () { self.setState({ filter: k }); } };
+      }),
+      dayName: names[day],
+      countText: list.length + (list.length === 1 ? ' class' : ' classes'),
+      hasSlots: list.length > 0,
+      noSlots: list.length === 0,
+      emptyTitle: week[day].length ? 'No ' + label[filter] + ' today.' : 'Rest day.',
+      emptyText: week[day].length ? 'Try another day, or switch the filter to All.' : 'No classes on Sunday. The gym floor is open [8 AM – 2 PM].',
+      slots: list.map(function (x, i) {
+        return { time: x.time, len: x.len, name: x.name, room: x.room, coach: 'Coach [name]', student: x.h >= 16, delay: (i * 0.07).toFixed(2) + 's' };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

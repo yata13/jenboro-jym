@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jenboro Gym &amp; Spa — Home (desktop)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#05070C}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul,ol,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+.btn{transition:transform .3s ease,box-shadow .3s ease,background .3s ease,color .3s ease,border-color .3s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold:hover{box-shadow:0 14px 34px -12px rgba(201,162,74,.75)}
+.btn-line:hover{background:#C9A24A!important;color:#05070C!important;border-color:#C9A24A!important}
+.badge:hover{border-color:#C9A24A!important}
+.nl{transition:color .3s}
+.nl:hover{color:#C9A24A}
+.lift{transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .4s}
+.lift:hover{transform:translateY(-8px);border-color:#C9A24A!important}
+.step .num{transition:background .35s,color .35s}
+.step:hover .num{background:#C9A24A;color:#05070C}
+.tcard{transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .4s}
+.tcard:hover{transform:translateY(-8px);border-color:#C9A24A!important}
+.tcard .tphoto,.ph .phi{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.tcard:hover .tphoto,.ph:hover .phi{transform:scale(1.06)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-20px) rotate(3deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pulse{0%{transform:scale(.8);opacity:.7}100%{transform:scale(2.4);opacity:0}}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes steam{0%{transform:translate3d(0,60px,0) scale(.9);opacity:0}35%{opacity:.55}100%{transform:translate3d(0,-220px,0) scale(1.5);opacity:0}}
+.float{animation:float 5s ease-in-out infinite}
+.bob{animation:bob 6s ease-in-out infinite}
+.spin{animation:spin 40s linear infinite}
+.mq{display:flex;width:max-content;animation:mq 26s linear infinite}
+.mq-rev{animation-direction:reverse;animation-duration:34s}
+.pulse{animation:pulse 2.2s ease-out infinite}
+.in{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+.steam{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75) 0%,rgba(255,255,255,0) 68%);animation:steam 10s ease-in-out infinite;pointer-events:none}
+@supports (animation-timeline: view()){
+.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+}
+.still *{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:960px){.navlinks{display:none!important}.hide-sm{display:none!important}}
+</style>
+</helmet>
+<div class="{{rootClass}}" style="background:#05070C;color:#FFFFFF;font-family:'Poppins','Noto Sans Ethiopic',system-ui,sans-serif;-webkit-font-smoothing:antialiased">
+
+<!-- NAV -->
+<header style="position:sticky;top:0;z-index:40;background:rgba(5,7,12,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)">
+<div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px);height:84px;display:flex;align-items:center;gap:32px">
+<a href="#top" aria-label="Jenboro Gym and Spa, home" style="display:flex;align-items:center;gap:10px">
+<svg width="34" height="38" viewBox="0 0 300 340" aria-hidden="true"><defs><radialGradient id="kbS" cx="35%" cy="35%" r="75%"><stop offset="0" stop-color="#F7E3A8"></stop><stop offset=".45" stop-color="#C9A24A"></stop><stop offset="1" stop-color="#6E5418"></stop></radialGradient></defs><path d="M88 128 C 88 30, 212 30, 212 128" fill="none" stroke="#C9A24A" stroke-width="38" stroke-linecap="round"></path><circle cx="150" cy="215" r="110" fill="url(#kbS)"></circle></svg>
+<span style="display:flex;flex-direction:column;line-height:1"><span style="font-size:20px;font-weight:800;letter-spacing:.14em">JENBORO</span><span style="font-size:9px;font-weight:600;letter-spacing:.42em;color:#C9A24A;margin-top:4px">GYM &amp; SPA</span></span>
+</a>
+<nav class="navlinks" aria-label="Main" style="display:flex;gap:30px;margin-left:auto;font-size:14px;font-weight:500;color:#C7CEDB">
+<sc-if value="{{isEn}}" hint-placeholder-val="{{true}}">
+<a class="nl" href="GymDesktop.dc.html">Gym &amp; Classes</a>
+<a class="nl" href="SpaDesktop.dc.html">Spa &amp; Bath</a>
+<a class="nl" href="PackagesDesktop.dc.html">Packages</a>
+<a class="nl" href="ScheduleDesktop.dc.html">Schedule</a>
+<a class="nl" href="ContactDesktop.dc.html">Contact</a>
+</sc-if>
+<sc-if value="{{isAm}}" hint-placeholder-val="{{false}}">
+<a class="nl" lang="am" href="GymDesktop.dc.html" style="font-size:15px">ጂም እና ክፍሎች</a>
+<a class="nl" lang="am" href="SpaDesktop.dc.html" style="font-size:15px">ስፓ እና ባዝ</a>
+<a class="nl" lang="am" href="PackagesDesktop.dc.html" style="font-size:15px">ፓኬጆች</a>
+<a class="nl" lang="am" href="ScheduleDesktop.dc.html" style="font-size:15px">ፕሮግራም</a>
+<a class="nl" lang="am" href="ContactDesktop.dc.html" style="font-size:15px">ያግኙን</a>
+</sc-if>
+</nav>
+<div role="group" aria-label="Language" style="display:flex;gap:2px;padding:3px;border:1px solid rgba(255,255,255,.18);border-radius:999px">
+<button type="button" onClick="{{setEn}}" aria-pressed="{{isEn}}" style="height:34px;min-width:44px;border:0;border-radius:999px;cursor:pointer;font-family:'Poppins',sans-serif;font-size:12px;font-weight:600;background:{{enBg}};color:{{enFg}}">EN</button>
+<button type="button" lang="am" onClick="{{setAm}}" aria-pressed="{{isAm}}" style="height:34px;min-width:44px;border:0;border-radius:999px;cursor:pointer;font-family:'Noto Sans Ethiopic',sans-serif;font-size:13px;font-weight:700;background:{{amBg}};color:{{amFg}}">አማ</button>
+</div>
+<a class="btn btn-line" href="ContactDesktop.dc.html" style="height:44px;display:flex;align-items:center;padding:0 24px;border:1.5px solid #C9A24A;border-radius:999px;color:#C9A24A;font-size:14px;font-weight:600">{{navBook}}</a>
+</div>
+</header>
+
+<!-- HERO -->
+<section id="top" style="position:relative;overflow:hidden;background:radial-gradient(55% 70% at 80% 45%, {{blueGlow}} 0%, rgba(5,7,12,0) 62%), linear-gradient(180deg, #05070C 0%, #081022 100%)">
+<div style="max-width:1280px;margin:0 auto;padding:56px clamp(20px,4vw,48px) 72px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr));gap:40px;align-items:center">
+<div class="in" style="display:flex;flex-direction:column;gap:26px">
+<span style="align-self:flex-start;display:flex;align-items:center;gap:10px;height:36px;padding:0 16px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.04);font-size:13px;color:#C7CEDB">
+<span style="position:relative;width:8px;height:8px"><span class="pulse" style="position:absolute;inset:0;border-radius:50%;background:#C9A24A"></span><span style="position:absolute;inset:0;border-radius:50%;background:#C9A24A"></span></span>Gym · Spa · Moroccan Bath — Addis Ababa</span>
+<sc-if value="{{isEn}}" hint-placeholder-val="{{true}}">
+<h1 style="font-size:clamp(46px,5.4vw,82px);font-weight:800;line-height:1.02;letter-spacing:-.01em;text-transform:uppercase">Train hard.<br><span style="color:#C9A24A">Recover deep.</span></h1>
+<p style="font-size:17px;line-height:1.7;color:#AAB3C5;max-width:470px">Strength, boxing, taekwondo and dance — then a Moroccan bath that resets your whole week. One place, built for both.</p>
+</sc-if>
+<sc-if value="{{isAm}}" hint-placeholder-val="{{false}}">
+<h1 lang="am" style="font-size:clamp(40px,4.4vw,66px);font-weight:800;line-height:1.2">ጠንክረው ይሰልጥኑ።<br><span style="color:#C9A24A">በጥልቀት ዘና ይበሉ።</span></h1>
+<p lang="am" style="font-size:18px;line-height:1.8;color:#AAB3C5;max-width:470px">ጂም፣ ቦክስ፣ ቴኳንዶ እና ዳንስ — ከዚያ ሳምንትዎን የሚያድስ የሞሮኮ ባዝ።</p>
+</sc-if>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+<a class="btn btn-gold" href="ContactDesktop.dc.html" style="height:58px;display:flex;align-items:center;gap:10px;padding:0 30px;background:#C9A24A;color:#05070C;border-radius:999px;font-size:15px;font-weight:700">{{ctaBook}}
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a class="btn badge" href="https://t.me/" style="height:58px;display:flex;align-items:center;gap:12px;padding:0 20px;background:#000000;border:1px solid rgba(255,255,255,.22);border-radius:14px">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11.2l6.3 2.3L11.6 20l3.3-4.2L19.5 19z"></path><path d="m9.3 13.5 7.4-5.7"></path></svg>
+<span style="display:flex;flex-direction:column;line-height:1.15"><span style="font-size:10px;color:#AAB3C5">Chat with us on</span><span style="font-size:16px;font-weight:600">Telegram</span></span></a>
+<a class="btn badge" href="tel:+251900000000" style="height:58px;display:flex;align-items:center;gap:12px;padding:0 20px;background:#000000;border:1px solid rgba(255,255,255,.22);border-radius:14px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h3l1.6 4.2-2 1.4a11 11 0 0 0 5.7 5.7l1.4-2 4.2 1.6v3a2 2 0 0 1-2.1 2A16 16 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1z"></path></svg>
+<span style="display:flex;flex-direction:column;line-height:1.15"><span style="font-size:10px;color:#AAB3C5">Call us now</span><span style="font-size:16px;font-weight:600">[+251 9__ ___]</span></span></a>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08)">
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:28px;font-weight:700;color:#FFFFFF">6</span><span style="font-size:13px;color:#8A94A8">Gym &amp; spa services</span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:28px;font-weight:700;color:#FFFFFF">4–10<span style="font-size:16px;color:#C9A24A"> PM</span></span><span style="font-size:13px;color:#8A94A8">Student hours</span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:28px;font-weight:700;color:#FFFFFF">4<span style="font-size:16px;color:#C9A24A"> steps</span></span><span style="font-size:13px;color:#8A94A8">Moroccan ritual</span></div>
+</div>
+</div>
+
+<!-- hero visual -->
+<div style="position:relative;height:620px">
+<div aria-hidden="true" style="position:absolute;left:50%;top:50%;width:500px;height:500px;margin:-250px 0 0 -250px;border-radius:50%;background:radial-gradient(circle at 40% 35%, {{blue}} 0%, {{blueDeep}} 55%, #050A1A 100%);box-shadow:0 0 120px -10px {{blueGlow}}"></div>
+<svg class="spin" aria-hidden="true" width="580" height="580" viewBox="0 0 580 580" style="position:absolute;left:50%;top:50%;margin:-290px 0 0 -290px"><circle cx="290" cy="290" r="280" fill="none" stroke="#C9A24A" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="3 10"></circle><circle cx="290" cy="10" r="6" fill="#C9A24A"></circle><circle cx="570" cy="290" r="4" fill="#FFFFFF"></circle></svg>
+<div class="bob" style="position:absolute;left:50%;top:50%;width:300px;height:340px;margin:-185px 0 0 -150px">
+<svg width="300" height="340" viewBox="0 0 300 340" role="img" aria-label="Gold Jenboro kettlebell"><defs><radialGradient id="kbB" cx="34%" cy="32%" r="78%"><stop offset="0" stop-color="#FBEBB8"></stop><stop offset=".35" stop-color="#D9B45C"></stop><stop offset=".75" stop-color="#9C7A2A"></stop><stop offset="1" stop-color="#4F3B0E"></stop></radialGradient><linearGradient id="kbH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A5E1C"></stop><stop offset=".4" stop-color="#F1D78F"></stop><stop offset="1" stop-color="#8A6A22"></stop></linearGradient><radialGradient id="kbG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".7"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></radialGradient></defs><path d="M86 132 C 82 26, 218 26, 214 132" fill="none" stroke="url(#kbH)" stroke-width="40" stroke-linecap="round"></path><circle cx="150" cy="212" r="112" fill="url(#kbB)"></circle><ellipse cx="112" cy="170" rx="44" ry="30" fill="url(#kbG)"></ellipse><text x="150" y="238" text-anchor="middle" style="font-family:'Poppins',sans-serif;font-weight:800;font-size:30px;letter-spacing:6px" fill="#3E2E08" fill-opacity=".55">JENBORO</text></svg>
+</div>
+<div class="float hide-sm" aria-hidden="true" style="position:absolute;right:4%;top:6%;animation-delay:1.2s">
+<svg width="120" height="60" viewBox="0 0 120 60"><rect x="8" y="10" width="14" height="40" rx="4" fill="#E6EAF2"></rect><rect x="24" y="16" width="10" height="28" rx="3" fill="#AAB3C5"></rect><rect x="34" y="27" width="52" height="6" rx="3" fill="#C9A24A"></rect><rect x="86" y="16" width="10" height="28" rx="3" fill="#AAB3C5"></rect><rect x="98" y="10" width="14" height="40" rx="4" fill="#E6EAF2"></rect></svg>
+</div>
+
+<div class="float" style="position:absolute;left:0;top:70px;width:196px;padding:16px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)">
+<span style="font-size:11px;color:#AAB3C5">Student Pass · ages 16–20</span>
+<p style="font-size:26px;font-weight:700;color:#C9A24A;margin-top:4px">4–10 PM</p>
+<div aria-hidden="true" style="display:flex;align-items:flex-end;gap:6px;height:36px;margin-top:10px"><span style="flex:1;height:40%;border-radius:3px;background:rgba(255,255,255,.25)"></span><span style="flex:1;height:65%;border-radius:3px;background:rgba(255,255,255,.25)"></span><span style="flex:1;height:50%;border-radius:3px;background:rgba(255,255,255,.25)"></span><span style="flex:1;height:90%;border-radius:3px;background:#C9A24A"></span><span style="flex:1;height:70%;border-radius:3px;background:rgba(255,255,255,.25)"></span><span style="flex:1;height:100%;border-radius:3px;background:#C9A24A"></span></div>
+</div>
+<div class="float" style="position:absolute;right:0;top:150px;width:210px;padding:16px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);animation-delay:.8s">
+<div style="display:flex;align-items:center;gap:10px"><span style="width:38px;height:38px;border-radius:12px;background:{{blue}};display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5c-1.3 1.7 1.3 2.8 0 4.5M12 3.5c-1.3 1.7 1.3 2.8 0 4.5M16 3.5c-1.3 1.7 1.3 2.8 0 4.5"></path><path d="M3.5 12h17v1.5a6 6 0 0 1-6 6h-5a6 6 0 0 1-6-6z"></path></svg></span><span style="display:flex;flex-direction:column"><span style="font-size:14px;font-weight:600">Moroccan Bath</span><span style="font-size:11px;color:#AAB3C5">Steam · Scrub · Massage · Rest</span></span></div>
+<div aria-hidden="true" style="display:flex;gap:6px;margin-top:12px"><span style="flex:1;height:5px;border-radius:3px;background:#C9A24A"></span><span style="flex:1;height:5px;border-radius:3px;background:#C9A24A"></span><span style="flex:1;height:5px;border-radius:3px;background:#C9A24A"></span><span style="flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.25)"></span></div>
+</div>
+<div class="float" style="position:absolute;left:4%;bottom:70px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);animation-delay:1.6s">
+<span style="font-size:11px;color:#AAB3C5">Classes every week</span>
+<div style="display:flex;gap:6px;margin-top:8px"><span style="height:28px;display:flex;align-items:center;padding:0 12px;border-radius:999px;background:#C9A24A;color:#05070C;font-size:12px;font-weight:600">Boxing</span><span style="height:28px;display:flex;align-items:center;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.12);font-size:12px">Taekwondo</span><span style="height:28px;display:flex;align-items:center;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.12);font-size:12px">Dance</span></div>
+</div>
+<div class="float" style="position:absolute;right:6%;bottom:40px;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:999px;background:#FFFFFF;color:#05070C;box-shadow:0 20px 40px -20px rgba(0,0,0,.7);animation-delay:2.2s">
+<span style="width:10px;height:10px;border-radius:50%;background:{{blue}}"></span><span style="font-size:13px;font-weight:600">Book in 30 seconds</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- MARQUEE BANDS -->
+<div aria-hidden="true" style="position:relative;height:160px;overflow:hidden;background:#081022">
+<div style="position:absolute;left:-5%;right:-5%;top:58px;transform:rotate(2.2deg);background:{{blue}};padding:14px 0;overflow:hidden">
+<div class="mq mq-rev">
+<sc-for list="{{mq}}" as="w" hint-placeholder-count="12">
+<span style="display:flex;align-items:center;gap:26px;padding-right:26px;font-size:20px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;color:rgba(255,255,255,.75)">{{w}}<svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2C12 8 16 12 22 12C16 12 12 16 12 22C12 16 8 12 2 12C8 12 12 8 12 2Z" fill="rgba(255,255,255,.75)"></path></svg></span>
+</sc-for>
+</div>
+</div>
+<div style="position:absolute;left:-5%;right:-5%;top:50px;transform:rotate(-2deg);background:#C9A24A;padding:16px 0;overflow:hidden;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)">
+<div class="mq">
+<sc-for list="{{mq}}" as="w" hint-placeholder-count="12">
+<span style="display:flex;align-items:center;gap:26px;padding-right:26px;font-size:22px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;color:#05070C">{{w}}<svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 2C12 8 16 12 22 12C16 12 12 16 12 22C12 16 8 12 2 12C8 12 12 8 12 2Z" fill="#05070C"></path></svg></span>
+</sc-for>
+</div>
+</div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" style="background:radial-gradient(50% 60% at 15% 50%, {{blueSoft}} 0%, rgba(5,7,12,0) 70%), #05070C;padding:110px 0">
+<div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:72px;align-items:center">
+<div class="rv" style="position:relative;height:600px">
+<div class="ph" style="position:absolute;left:0;top:0;width:64%;height:76%;border-radius:28px;overflow:hidden">
+<div class="phi" aria-hidden="true" style="position:absolute;inset:0;background:repeating-linear-gradient(115deg, rgba(255,255,255,.04) 0 1px, rgba(0,0,0,0) 1px 26px), linear-gradient(160deg, #16295A 0%, #0A1430 55%, #05070C 100%)"></div>
+<span style="position:absolute;left:22px;bottom:22px;display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;color:rgba(255,255,255,.75)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h3l1.5-2h7l1.5 2h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>PHOTO · GYM FLOOR, WIDE</span>
+</div>
+<div class="ph" style="position:absolute;right:0;bottom:0;width:54%;height:58%;border-radius:28px;overflow:hidden;border:8px solid #05070C">
+<div class="phi" aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(80% 70% at 50% 85%, {{blue}} 0%, {{blueDeep}} 60%, #050A1A 100%)"></div>
+<span class="steam" style="width:200px;height:200px;left:30px;bottom:-70px"></span>
+<span style="position:absolute;left:20px;bottom:20px;display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;color:rgba(255,255,255,.8)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h3l1.5-2h7l1.5 2h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>PHOTO · HAMMAM</span>
+</div>
+<div style="position:absolute;left:58%;top:62%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:#C9A24A;color:#05070C;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 24px 50px -20px rgba(201,162,74,.75)">
+<svg class="spin" aria-hidden="true" width="150" height="150" viewBox="0 0 150 150" style="position:absolute;inset:0;animation-duration:18s"><defs><path id="aboutRing" d="M75 75 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0"></path></defs><text style="font-family:'Poppins',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:2.6px" fill="#05070C"><textPath href="#aboutRing">JENBORO · TRAIN HARD · RECOVER DEEP · </textPath></text></svg>
+<span style="position:relative;font-size:11px;font-weight:600">Since</span>
+<span style="position:relative;font-size:26px;font-weight:800;line-height:1.1">[20__]</span>
+</div>
+<div class="float" style="position:absolute;left:4%;bottom:6%;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)">
+<p style="font-size:26px;font-weight:700;color:#C9A24A">[1,200] m²</p>
+<span style="font-size:12px;color:#AAB3C5">of training &amp; spa space</span>
+</div>
+</div>
+<div class="rv" style="display:flex;flex-direction:column;gap:22px">
+<span style="font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#C9A24A">About Jenboro</span>
+<h2 style="font-size:clamp(34px,3.6vw,52px);font-weight:700;line-height:1.15">More than a gym —<br>a place to <span style="color:#C9A24A">reset</span></h2>
+<p style="font-size:16px;line-height:1.75;color:#AAB3C5;max-width:500px">Jenboro is built for people who want both: hard training and real recovery. Lift, box, kick or dance — then finish in a proper Moroccan bath, all under one roof in Addis Ababa.</p>
+<p style="font-size:14px;line-height:1.7;color:#6B7487;max-width:500px">[Add the short story: who started Jenboro, when, and why.]</p>
+<ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;font-size:15px;color:#E6EAF2">
+<sc-for list="{{aboutPoints}}" as="a" hint-placeholder-count="4">
+<li style="display:flex;align-items:center;gap:12px"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:rgba(201,162,74,.15);display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A24A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>{{a}}</li>
+</sc-for>
+</ul>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px">
+<a class="btn btn-gold" href="ContactDesktop.dc.html" style="height:54px;display:flex;align-items:center;padding:0 28px;background:#C9A24A;color:#05070C;border-radius:999px;font-size:15px;font-weight:700">Visit us</a>
+<a class="btn btn-line" href="#trainers" style="height:54px;display:flex;align-items:center;padding:0 26px;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;font-size:15px;font-weight:600">Meet the team</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section style="background:#081022;padding:90px 0 110px">
+<div style="max-width:1100px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px">
+<h2 class="rv" style="font-size:clamp(34px,3.6vw,52px);font-weight:700;line-height:1.15">How to start at <span style="color:#C9A24A">Jenboro</span></h2>
+<p style="font-size:16px;line-height:1.7;color:#AAB3C5;max-width:520px">Three simple steps. No long forms, no pressure — just come in and feel the place.</p>
+<ol style="position:relative;width:100%;margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:32px">
+<span class="hide-sm" aria-hidden="true" style="position:absolute;left:16%;right:16%;top:36px;border-top:2px dashed rgba(201,162,74,.35)"></span>
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="3">
+<li class="step rv" style="position:relative;display:flex;flex-direction:column;align-items:center;gap:16px">
+<span class="num" style="width:72px;height:72px;border-radius:50%;border:2px solid #C9A24A;background:#081022;color:#C9A24A;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700">{{st.n}}</span>
+<h3 style="font-size:20px;font-weight:600">{{st.title}}</h3>
+<p style="font-size:15px;line-height:1.65;color:#AAB3C5;max-width:280px">{{st.text}}</p>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+
+<!-- FEATURE A: schedule -->
+<section style="background:linear-gradient(180deg,#081022 0%,#05070C 100%);padding:100px 0">
+<div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:64px;align-items:center">
+<div style="position:relative;height:640px">
+<div aria-hidden="true" style="position:absolute;left:6%;top:9%;width:70%;height:78%;border-radius:34px;background:{{blue}};overflow:hidden"><div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 2px, rgba(0,0,0,0) 2px 22px)"></div></div>
+<span class="float" aria-hidden="true" style="position:absolute;right:8%;top:4%;width:70px;height:70px;border-radius:18px;background:#C9A24A"></span>
+<div class="rv" style="position:absolute;left:50%;top:50%;margin:-300px 0 0 -145px;width:290px;height:600px;box-sizing:border-box;padding:10px;border-radius:46px;background:#0B0F1A;box-shadow:0 50px 90px -30px rgba(0,0,0,.85), inset 0 0 0 2px #2A3142">
+<div style="position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#070A12">
+<span aria-hidden="true" style="position:absolute;top:10px;left:50%;width:90px;height:24px;margin-left:-45px;border-radius:999px;background:#000000"></span>
+<div style="padding:50px 16px 16px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;justify-content:space-between"><span style="display:flex;flex-direction:column"><span style="font-size:11px;color:#8A94A8">Hello, [Name]</span><span style="font-size:17px;font-weight:600">Today’s classes</span></span><span style="width:36px;height:36px;border-radius:50%;background:#C9A24A;color:#05070C;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">J</span></div>
+<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px">
+<sc-for list="{{miniDays}}" as="d" hint-placeholder-count="7">
+<span style="height:46px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;background:{{d.bg}};color:{{d.fg}}"><span>{{d.d}}</span><span style="font-size:13px;font-weight:600">{{d.n}}</span></span>
+</sc-for>
+</div>
+<div style="padding:12px 14px;border-radius:14px;background:{{blue}};display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px">Student hours</span><span style="font-size:14px;font-weight:700;color:#F3D58A">4–10 PM</span></div>
+<sc-for list="{{miniClasses}}" as="c" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07)">
+<span style="width:48px;font-size:14px;font-weight:700;color:#C9A24A">{{c.t}}</span>
+<span style="flex:1;display:flex;flex-direction:column"><span style="font-size:13px;font-weight:600">{{c.name}}</span><span style="font-size:10px;color:#8A94A8">{{c.meta}}</span></span>
+<span style="height:26px;display:flex;align-items:center;padding:0 10px;border-radius:999px;background:#C9A24A;color:#05070C;font-size:10px;font-weight:700">Book</span>
+</div>
+</sc-for>
+</div>
+<div aria-hidden="true" style="position:absolute;left:12px;right:12px;bottom:12px;height:56px;border-radius:20px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-around">
+<span style="width:20px;height:20px;border-radius:6px;background:#C9A24A"></span><span style="width:20px;height:20px;border-radius:6px;background:rgba(255,255,255,.2)"></span><span style="width:20px;height:20px;border-radius:6px;background:rgba(255,255,255,.2)"></span><span style="width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.2)"></span>
+</div>
+</div>
+</div>
+</div>
+<div class="rv" style="display:flex;flex-direction:column;gap:22px">
+<span style="font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#C9A24A">Classes</span>
+<h2 style="font-size:clamp(34px,3.6vw,52px);font-weight:700;line-height:1.15">Classes built around<br><span style="color:#C9A24A">your week</span></h2>
+<p style="font-size:16px;line-height:1.75;color:#AAB3C5;max-width:480px">Boxing, taekwondo, dance and coached strength sessions — morning and evening. Pick a class, tap book, and we hold your spot.</p>
+<ul style="display:flex;flex-direction:column;gap:12px;font-size:15px;color:#E6EAF2">
+<li style="display:flex;align-items:center;gap:12px"><span style="width:24px;height:24px;border-radius:50%;background:rgba(201,162,74,.15);display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A24A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>Coaches for every level</li>
+<li style="display:flex;align-items:center;gap:12px"><span style="width:24px;height:24px;border-radius:50%;background:rgba(201,162,74,.15);display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A24A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>Student hours every evening, 4–10 PM</li>
+<li style="display:flex;align-items:center;gap:12px"><span style="width:24px;height:24px;border-radius:50%;background:rgba(201,162,74,.15);display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A24A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>Book by phone, Telegram or the website</li>
+</ul>
+<a class="btn btn-gold" href="ScheduleDesktop.dc.html" style="align-self:flex-start;height:54px;display:flex;align-items:center;gap:10px;padding:0 28px;background:#C9A24A;color:#05070C;border-radius:999px;font-size:15px;font-weight:700">See the schedule</a>
+</div>
+</div>
+</section>
+
+<!-- FEATURE B: packages -->
+<section style="background:#05070C;padding:60px 0 110px">
+<div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:64px;align-items:center">
+<div class="rv" style="display:flex;flex-direction:column;gap:22px">
+<span style="font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#C9A24A">Packages</span>
+<h2 style="font-size:clamp(34px,3.6vw,52px);font-weight:700;line-height:1.15">Your goals,<br>with our <span style="color:#C9A24A">packages</span></h2>
+<p style="font-size:16px;line-height:1.75;color:#AAB3C5;max-width:480px">Monthly, 3-month, Student Pass, or the Gym + Spa combo. Train hard during the week, recover deep at the weekend — one simple price in ETB.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a class="btn btn-gold" href="PackagesDesktop.dc.html" style="height:54px;display:flex;align-items:center;padding:0 28px;background:#C9A24A;color:#05070C;border-radius:999px;font-size:15px;font-weight:700">See packages</a>
+<a class="btn btn-line" href="ContactDesktop.dc.html" style="height:54px;display:flex;align-items:center;padding:0 26px;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;font-size:15px;font-weight:600">Ask a question</a>
+</div>
+</div>
+<div style="position:relative;height:640px">
+<div aria-hidden="true" style="position:absolute;right:6%;top:9%;width:70%;height:78%;border-radius:34px;background:{{blue}};overflow:hidden"><div style="position:absolute;inset:0;background:repeating-linear-gradient(45deg, rgba(255,255,255,.07) 0 2px, rgba(0,0,0,0) 2px 22px)"></div></div>
+<span class="float" aria-hidden="true" style="position:absolute;left:6%;bottom:6%;width:84px;height:84px;border-radius:50%;border:2px solid #C9A24A"></span>
+<div class="rv" style="position:absolute;left:50%;top:50%;margin:-300px 0 0 -145px;width:290px;height:600px;box-sizing:border-box;padding:10px;border-radius:46px;background:#0B0F1A;box-shadow:0 50px 90px -30px rgba(0,0,0,.85), inset 0 0 0 2px #2A3142">
+<div style="position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#070A12">
+<span aria-hidden="true" style="position:absolute;top:10px;left:50%;width:90px;height:24px;margin-left:-45px;border-radius:999px;background:#000000"></span>
+<div style="padding:50px 16px 16px;display:flex;flex-direction:column;gap:14px">
+<span style="font-size:17px;font-weight:600">Packages</span>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;border-radius:999px;background:rgba(255,255,255,.07)"><span style="height:32px;border-radius:999px;background:#C9A24A;color:#05070C;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600">Gym</span><span style="height:32px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#AAB3C5">Spa</span><span style="height:32px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#AAB3C5">Combo</span></div>
+<div style="position:relative;padding:16px;border-radius:18px;background:{{blue}};display:flex;flex-direction:column;gap:8px">
+<span style="position:absolute;top:12px;right:12px;height:22px;display:flex;align-items:center;padding:0 8px;border-radius:999px;background:#C9A24A;color:#05070C;font-size:9px;font-weight:700">MOST POPULAR</span>
+<span style="font-size:11px;color:rgba(255,255,255,.75)">Gym</span>
+<span style="font-size:20px;font-weight:700">3 Months</span>
+<span style="font-size:22px;font-weight:700;color:#F3D58A">[ETB ____]</span>
+<span style="font-size:11px;color:rgba(255,255,255,.8)">Everything in Monthly · freeze [7] days</span>
+</div>
+<div style="padding:14px 16px;border-radius:18px;border:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;align-items:center"><span style="display:flex;flex-direction:column"><span style="font-size:14px;font-weight:600">Monthly</span><span style="font-size:10px;color:#8A94A8">Full gym · classes</span></span><span style="font-size:14px;font-weight:700">[ETB ___]</span></div>
+<div style="padding:14px 16px;border-radius:18px;border:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;align-items:center"><span style="display:flex;flex-direction:column"><span style="font-size:14px;font-weight:600">Student Pass</span><span style="font-size:10px;color:#8A94A8">Ages 16–20 · 4–10 PM</span></span><span style="font-size:14px;font-weight:700">[ETB ___]</span></div>
+<span style="height:46px;border-radius:999px;background:#C9A24A;color:#05070C;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">Choose plan</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FEATURE C: Moroccan bath -->
+<section style="background:radial-gradient(60% 60% at 20% 50%, {{blueSoft}} 0%, rgba(5,7,12,0) 70%), #05070C;padding:40px 0 110px">
+<div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:64px;align-items:center">
+<div style="position:relative;height:600px;display:flex;align-items:flex-end;justify-content:center">
+<div style="position:relative;width:380px;height:540px;border-radius:999px 999px 28px 28px;overflow:hidden;background:radial-gradient(80% 60% at 50% 85%, {{blue}} 0%, {{blueDeep}} 55%, #050A1A 100%);border:1px solid rgba(201,162,74,.5)">
+<div aria-hidden="true" style="position:absolute;inset:14px;border:1px solid rgba(201,162,74,.35);border-radius:999px 999px 18px 18px"></div>
+<span class="steam" style="width:260px;height:260px;left:0;bottom:-90px"></span>
+<span class="steam" style="width:220px;height:220px;left:160px;bottom:-70px;animation-delay:3.4s"></span>
+<span class="steam" style="width:240px;height:240px;left:70px;bottom:-110px;animation-delay:6.8s"></span>
+<span style="position:absolute;left:0;right:0;bottom:28px;text-align:center;font-size:11px;letter-spacing:.16em;color:rgba(255,255,255,.7)">PHOTO / VIDEO · HAMMAM STEAM</span>
+</div>
+<div class="float" style="position:absolute;right:2%;top:16%;display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)">
+<span style="font-size:11px;color:#AAB3C5">Ritual time</span><span style="font-size:26px;font-weight:700;color:#C9A24A">≈ [75] min</span>
+</div>
+</div>
+<div class="rv" style="display:flex;flex-direction:column;gap:22px">
+<span style="font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#C9A24A">Spa &amp; Moroccan Bath</span>
+<h2 style="font-size:clamp(34px,3.6vw,52px);font-weight:700;line-height:1.15">Recover deep in our<br><span style="color:#C9A24A">Moroccan bath</span></h2>
+<p style="font-size:16px;line-height:1.75;color:#AAB3C5;max-width:480px">Not a quick wash — a full ritual. Steam opens the skin, black soap and a kessa glove clear it, a massage loosens the week. Then you rest.</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:480px">
+<sc-for list="{{ritual}}" as="r" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)"><span style="width:36px;height:36px;border-radius:50%;background:{{r.bg}};color:{{r.fg}};display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">{{r.n}}</span><span style="display:flex;flex-direction:column"><span style="font-size:15px;font-weight:600">{{r.name}}</span><span style="font-size:11px;color:#8A94A8">{{r.time}}</span></span></div>
+</sc-for>
+</div>
+<a class="btn btn-gold" href="SpaDesktop.dc.html" style="align-self:flex-start;height:54px;display:flex;align-items:center;padding:0 28px;background:#C9A24A;color:#05070C;border-radius:999px;font-size:15px;font-weight:700">Book the ritual</a>
+</div>
+</div>
+</section>
+
+<!-- QUALITY -->
+<section id="quality" style="background:#081022;padding:110px 0">
+<div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center">
+<span style="font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#C9A24A">Our quality</span>
+<h2 class="rv" style="font-size:clamp(34px,3.6vw,52px);font-weight:700;line-height:1.15">Quality you can <span style="color:#C9A24A">feel</span></h2>
+<p style="font-size:16px;line-height:1.7;color:#AAB3C5;max-width:560px">From the first warm-up to the last cup of tea, we keep the standard high. <span style="color:#6B7487">[Confirm each point with Jenboro.]</span></p>
+<div style="width:100%;margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px;text-align:left">
+<sc-for list="{{quality}}" as="q" hint-placeholder-count="6">
+<article class="lift rv" style="display:flex;flex-direction:column;gap:16px;padding:30px;border-radius:24px;background:{{q.bg}};border:1px solid {{q.border}}">
+<span style="width:58px;height:58px;border-radius:18px;background:{{q.iconBg}};color:{{q.iconFg}};display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{q.icon}}"></path></svg></span>
+<h3 style="font-size:20px;font-weight:600">{{q.title}}</h3>
+<p style="font-size:15px;line-height:1.7;color:{{q.muted}}">{{q.text}}</p>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- TRAINERS -->
+<section id="trainers" style="background:#05070C;padding:110px 0">
+<div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px">
+<div class="rv" style="display:flex;flex-direction:column;gap:14px">
+<span style="font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#C9A24A">Our team</span>
+<h2 style="font-size:clamp(34px,3.6vw,52px);font-weight:700;line-height:1.15">Meet our <span style="color:#C9A24A">trainers</span></h2>
+<p style="font-size:16px;line-height:1.7;color:#AAB3C5;max-width:480px">Coaches who learn your name, your goal and your weak side — then push you the right way.</p>
+</div>
+<a class="btn btn-line" href="GymDesktop.dc.html" style="height:52px;display:flex;align-items:center;padding:0 24px;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;font-size:15px;font-weight:600">See all coaches</a>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px">
+<sc-for list="{{trainers}}" as="t" hint-placeholder-count="4">
+<article class="tcard rv" style="position:relative;height:440px;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#081022">
+<div class="tphoto" aria-hidden="true" style="position:absolute;inset:0;background:{{t.bg}}">
+<span style="position:absolute;left:50%;top:70px;width:170px;height:170px;margin-left:-85px;border-radius:50%;border:2px solid rgba(201,162,74,.45)"></span>
+<svg width="260" height="286" viewBox="0 0 200 220" style="position:absolute;left:50%;bottom:0;margin-left:-130px"><circle cx="100" cy="78" r="44" fill="rgba(255,255,255,.12)"></circle><path d="M10 220 C 10 150, 55 128, 100 128 S 190 150, 190 220 Z" fill="rgba(255,255,255,.12)"></path></svg>
+</div>
+<span style="position:absolute;left:18px;top:18px;font-size:10px;letter-spacing:.16em;color:rgba(255,255,255,.65)">TRAINER PHOTO</span>
+<span style="position:absolute;right:18px;top:12px;font-size:28px;font-weight:800;color:#C9A24A">{{t.n}}</span>
+<div style="position:absolute;left:12px;right:12px;bottom:12px;padding:16px;border-radius:18px;background:rgba(5,7,12,.72);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="display:flex;flex-direction:column"><span style="font-size:17px;font-weight:600">{{t.name}}</span><span style="font-size:13px;color:#C9A24A">{{t.role}}</span></span>
+<a href="ContactDesktop.dc.html" aria-label="Train with {{t.role}}" style="flex:none;width:44px;height:44px;border-radius:50%;background:#C9A24A;color:#05070C;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span style="height:24px;display:flex;align-items:center;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.08);font-size:11px;color:#C7CEDB">{{t.tag1}}</span><span style="height:24px;display:flex;align-items:center;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.08);font-size:11px;color:#C7CEDB">{{t.tag2}}</span></div>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- HAPPY MEMBERS -->
+<section style="background:#081022;padding:100px 0">
+<div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:flex;flex-direction:column;align-items:center;gap:18px">
+<h2 class="rv" style="font-size:clamp(34px,3.6vw,52px);font-weight:700;text-align:center">Our happy <span style="color:#C9A24A">members</span></h2>
+<p style="font-size:16px;line-height:1.7;color:#AAB3C5;text-align:center;max-width:520px">Real words from real members. [Replace each card with a real review before launch.]</p>
+<div style="width:100%;margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:22px">
+<sc-for list="{{reviews}}" as="r" hint-placeholder-count="3">
+<figure class="lift rv" style="display:flex;flex-direction:column;gap:20px;padding:30px;border-radius:24px;background:{{r.bg}};border:1px solid {{r.border}}">
+<svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M0 26V15C0 6 5 1 13 0l1 4C9 5 7 8 7 12h6v14zm20 0V15c0-9 5-14 13-15l1 4c-5 1-7 4-7 8h6v14z" fill="#C9A24A"></path></svg>
+<blockquote style="font-size:17px;line-height:1.7;color:#E6EAF2">{{r.text}}</blockquote>
+<figcaption style="display:flex;align-items:center;gap:12px;margin-top:auto"><span style="width:46px;height:46px;border-radius:50%;background:#C9A24A;color:#05070C;display:flex;align-items:center;justify-content:center;font-weight:700">{{r.init}}</span><span style="display:flex;flex-direction:column"><span style="font-size:15px;font-weight:600">{{r.name}}</span><span style="font-size:12px;color:#8A94A8">{{r.meta}}</span></span></figcaption>
+</figure>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- WE WORK WITH -->
+<section style="background:#05070C;padding:100px 0 20px">
+<div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+<span style="font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#C9A24A">We work with</span>
+<h2 class="rv" style="font-size:clamp(30px,3vw,44px);font-weight:700;line-height:1.2">Brands &amp; partners we <span style="color:#C9A24A">trust</span></h2>
+<p style="font-size:15px;line-height:1.7;color:#6B7487;max-width:560px">[Add real partner logos — equipment brands, payment partners, companies with team memberships.]</p>
+</div>
+<div aria-label="Partner logos" style="margin-top:40px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg, rgba(0,0,0,0) 0%, #000 12%, #000 88%, rgba(0,0,0,0) 100%);mask-image:linear-gradient(90deg, rgba(0,0,0,0) 0%, #000 12%, #000 88%, rgba(0,0,0,0) 100%)">
+<div class="mq" style="animation-duration:36s">
+<sc-for list="{{partners}}" as="p" hint-placeholder-count="12">
+<span style="flex:none;width:210px;height:88px;margin-right:16px;box-sizing:border-box;border-radius:20px;border:1px dashed rgba(255,255,255,.2);background:rgba(255,255,255,.02);display:flex;align-items:center;justify-content:center;gap:10px;color:#8A94A8;font-size:14px;font-weight:600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A24A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"></rect><path d="m3.5 15 5-4 4 3 3-2 5 4"></path></svg>{{p}}</span>
+</sc-for>
+</div>
+</div>
+<p style="margin-top:32px;text-align:center"><a class="nl" href="ContactDesktop.dc.html" style="font-size:15px;font-weight:600;color:#C9A24A">Want to partner with Jenboro? Talk to us →</a></p>
+</section>
+
+<!-- CTA BAND -->
+<section style="background:#05070C;padding:110px 0 120px">
+<div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
+<div style="position:relative;overflow:hidden;border-radius:36px;background:{{blue}};padding:72px clamp(28px,5vw,72px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:40px;align-items:center;min-height:420px;box-sizing:border-box">
+<div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(50% 80% at 90% 20%, rgba(201,162,74,.35) 0%, rgba(0,0,0,0) 60%), repeating-linear-gradient(135deg, rgba(255,255,255,.06) 0 2px, rgba(0,0,0,0) 2px 26px)"></div>
+<div style="position:relative;display:flex;flex-direction:column;gap:20px">
+<h2 style="font-size:clamp(36px,4vw,58px);font-weight:800;line-height:1.08;text-transform:uppercase">Ready to start?<br><span style="color:#F3D58A">Book your first visit.</span></h2>
+<p style="font-size:16px;line-height:1.7;color:rgba(255,255,255,.85);max-width:440px">One message is enough. We reply within [1 hour] during opening hours.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a class="btn btn-gold" href="ContactDesktop.dc.html" style="height:56px;display:flex;align-items:center;padding:0 30px;background:#C9A24A;color:#05070C;border-radius:999px;font-size:15px;font-weight:700">Book a visit</a>
+<a class="btn" href="https://t.me/" style="height:56px;display:flex;align-items:center;gap:10px;padding:0 24px;border:1.5px solid rgba(255,255,255,.6);border-radius:999px;font-size:15px;font-weight:600">Telegram</a>
+<a class="btn" href="https://wa.me/" style="height:56px;display:flex;align-items:center;gap:10px;padding:0 24px;border:1.5px solid rgba(255,255,255,.6);border-radius:999px;font-size:15px;font-weight:600">WhatsApp</a>
+</div>
+</div>
+<div class="hide-sm" style="position:relative;height:340px">
+<div style="position:absolute;left:50%;top:0;margin-left:-125px;width:250px;height:500px;box-sizing:border-box;padding:9px;border-radius:40px;background:#0B0F1A;transform:rotate(8deg);box-shadow:0 40px 80px -30px rgba(0,0,0,.8), inset 0 0 0 2px #2A3142">
+<div style="position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden;background:#070A12;display:flex;flex-direction:column;align-items:center;gap:14px;padding:60px 18px;box-sizing:border-box;text-align:center">
+<span aria-hidden="true" style="position:absolute;top:9px;left:50%;width:80px;height:22px;margin-left:-40px;border-radius:999px;background:#000000"></span>
+<span style="width:72px;height:72px;border-radius:50%;background:#C9A24A;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#05070C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>
+<span style="font-size:18px;font-weight:700">Booking sent!</span>
+<span style="font-size:11px;color:#8A94A8">We will call you within [1 hour]</span>
+<div style="width:100%;display:flex;flex-direction:column;gap:8px;margin-top:6px;text-align:left">
+<div style="display:flex;justify-content:space-between;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);font-size:11px"><span style="color:#8A94A8">Service</span><span>Moroccan bath</span></div>
+<div style="display:flex;justify-content:space-between;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);font-size:11px"><span style="color:#8A94A8">When</span><span>Tomorrow · Evening</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#03050A;border-top:1px solid rgba(255,255,255,.06);padding:72px 0 28px;color:#AAB3C5">
+<div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:flex;flex-direction:column;gap:48px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:40px;font-size:15px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<span style="display:flex;align-items:center;gap:10px"><svg width="30" height="34" viewBox="0 0 300 340" aria-hidden="true"><path d="M88 128 C 88 30, 212 30, 212 128" fill="none" stroke="#C9A24A" stroke-width="38" stroke-linecap="round"></path><circle cx="150" cy="215" r="110" fill="#C9A24A"></circle></svg><span style="font-size:18px;font-weight:800;letter-spacing:.14em;color:#FFFFFF">JENBORO</span></span>
+<p style="line-height:1.7">Train hard. Recover deep. Gym, classes, spa and Moroccan bath under one roof.</p>
+<div style="display:flex;gap:10px">
+<a href="#top" aria-label="TikTok" style="width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.5v11a3.75 3.75 0 1 1-3.75-3.75"></path><path d="M14.5 3.5c.4 2.6 2.4 4.6 5 5"></path></svg></a>
+<a href="#top" aria-label="Instagram" style="width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"></circle></svg></a>
+<a href="https://t.me/" aria-label="Telegram" style="width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11.2l6.3 2.3L11.6 20l3.3-4.2L19.5 19z"></path><path d="m9.3 13.5 7.4-5.7"></path></svg></a>
+</div>
+</div>
+<nav aria-label="Footer" style="display:flex;flex-direction:column;gap:12px"><span style="font-size:15px;font-weight:600;color:#FFFFFF">Explore</span><a class="nl" href="GymDesktop.dc.html">Gym &amp; Classes</a><a class="nl" href="SpaDesktop.dc.html">Spa &amp; Moroccan Bath</a><a class="nl" href="PackagesDesktop.dc.html">Packages</a><a class="nl" href="ScheduleDesktop.dc.html">Schedule</a></nav>
+<div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:15px;font-weight:600;color:#FFFFFF">Hours</span><span>Gym · Mon–Sat [6 AM – 10 PM]</span><span>Spa · Daily [9 AM – 9 PM]</span><span>Students · 4 PM – 10 PM</span></div>
+<div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:15px;font-weight:600;color:#FFFFFF">Visit</span><span>[Street, building, floor]</span><span>[Neighbourhood], Addis Ababa</span><a class="nl" href="tel:+251900000000" style="color:#C9A24A">[+251 9__ ___ ___]</a></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:24px;border-top:1px solid rgba(255,255,255,.06);font-size:13px;color:#6B7487"><span>© 2026 Jenboro Gym &amp; Spa</span><span>Website by Sefed Studio</span></div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"blue":{"editor":"color","default":"#1E50E6","options":["#1E50E6","#2563EB","#0F3BB5","#0A2A6B"],"section":"Brand"},"motion":{"editor":"boolean","default":true,"section":"Preview"},"$preview":{"width":1440,"height":8700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var s = this.state || {};
+    var self = this;
+    var am = s.lang === 'am';
+    var blue = this.props.blue || '#1E50E6';
+    var rgba = function (hex, a) {
+      var h = String(hex).replace('#', '');
+      if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+      var n = parseInt(h.slice(0, 6), 16);
+      if (isNaN(n)) n = 0x1E50E6;
+      return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+    };
+    var shade = function (hex, f) {
+      var h = String(hex).replace('#', '');
+      if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+      var n = parseInt(h.slice(0, 6), 16);
+      if (isNaN(n)) n = 0x1E50E6;
+      var c = function (v) { return Math.max(0, Math.min(255, Math.round(v * f))); };
+      return 'rgb(' + c((n >> 16) & 255) + ',' + c((n >> 8) & 255) + ',' + c(n & 255) + ')';
+    };
+    var days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+    return {
+      rootClass: this.props.motion === false ? 'still' : '',
+      blue: blue,
+      blueDeep: shade(blue, 0.42),
+      blueGlow: rgba(blue, 0.42),
+      blueSoft: rgba(blue, 0.18),
+      isEn: !am, isAm: am,
+      setEn: function () { self.setState({ lang: 'en' }); },
+      setAm: function () { self.setState({ lang: 'am' }); },
+      enBg: am ? 'transparent' : '#C9A24A', enFg: am ? '#FFFFFF' : '#05070C',
+      amBg: am ? '#C9A24A' : 'transparent', amFg: am ? '#05070C' : '#FFFFFF',
+      navBook: am ? 'ቀጠሮ ያዙ' : 'Book Now',
+      ctaBook: am ? 'ቀጠሮ ይያዙ' : 'Book a Visit',
+      mq: ['Gym', 'Boxing', 'Taekwondo', 'Dance', 'Spa', 'Moroccan Bath', 'Gym', 'Boxing', 'Taekwondo', 'Dance', 'Spa', 'Moroccan Bath'],
+      steps: [
+        { n: '1', title: 'Book a visit', text: 'Send a message or fill the 30-second form. Pick a day and a time that works.' },
+        { n: '2', title: 'Meet your coach', text: 'We show you around, ask about your goal and plan your first week with you.' },
+        { n: '3', title: 'Train & recover', text: 'Hit the floor or a class — then finish in the steam room. Repeat.' }
+      ],
+      miniDays: days.map(function (d, i) { var on = i === 1; return { d: d, n: String(8 + i), bg: on ? '#C9A24A' : 'rgba(255,255,255,.06)', fg: on ? '#05070C' : '#AAB3C5' }; }),
+      miniClasses: [
+        { t: '07:00', name: 'Strength', meta: 'Strength floor · 60 min' },
+        { t: '17:00', name: 'Taekwondo', meta: 'Studio · 75 min' },
+        { t: '19:00', name: 'Dance', meta: 'Studio · 50 min' }
+      ],
+      ritual: [
+        { n: '1', name: 'Steam', time: '[15 min]', bg: '#C9A24A', fg: '#05070C' },
+        { n: '2', name: 'Scrub', time: '[20 min]', bg: blue, fg: '#FFFFFF' },
+        { n: '3', name: 'Massage', time: '[25 min]', bg: blue, fg: '#FFFFFF' },
+        { n: '4', name: 'Rest', time: '[15 min]', bg: '#C9A24A', fg: '#05070C' }
+      ],
+      aboutPoints: ['Gym, classes & spa in one place', 'Coaches for every level', 'Open early, open late', 'A calm, respectful space'],
+      quality: [
+        { title: 'Certified coaches', text: 'Every coach is trained and checked before they coach you. [Add certifications.]', icon: 'M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.5 13.5 7 21l5-3 5 3-1.5-7.5' },
+        { title: 'Pro-grade equipment', text: 'Racks, free weights, heavy bags and cardio machines — kept in top shape.', icon: 'M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11', hi: true },
+        { title: 'Clean every day', text: 'Floors, mats and showers cleaned daily. Fresh towels in the spa.', icon: 'M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6' },
+        { title: 'A real Moroccan ritual', text: 'Black soap, kessa glove and steam — done the traditional way.', icon: 'M8 3.5c-1.3 1.7 1.3 2.8 0 4.5M12 3.5c-1.3 1.7 1.3 2.8 0 4.5M16 3.5c-1.3 1.7 1.3 2.8 0 4.5M3.5 12h17v1.5a6 6 0 0 1-6 6h-5a6 6 0 0 1-6-6z' },
+        { title: 'Safe & respectful', text: 'Private changing rooms and a calm, respectful space for everyone.', icon: 'M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6zM9 12l2 2 4-4' },
+        { title: 'Easy booking', text: 'Book by phone, Telegram or the website. We confirm fast.', icon: 'M3.5 5h17v15.5h-17zM3.5 10h17M8 3v4M16 3v4' }
+      ].map(function (q) {
+        var h = !!q.hi;
+        return { title: q.title, text: q.text, icon: q.icon,
+          bg: h ? blue : 'rgba(255,255,255,.04)', border: h ? blue : 'rgba(255,255,255,.08)',
+          iconBg: h ? '#C9A24A' : 'rgba(201,162,74,.12)', iconFg: h ? '#05070C' : '#C9A24A', muted: h ? 'rgba(255,255,255,.85)' : '#AAB3C5' };
+      }),
+      trainers: [
+        { n: '01', name: '[Coach name]', role: 'Head boxing coach', tag1: 'Pads & bags', tag2: '[8] yrs' },
+        { n: '02', name: '[Coach name]', role: 'Taekwondo instructor', tag1: 'Kids & adults', tag2: '[Black belt]' },
+        { n: '03', name: '[Coach name]', role: 'Dance instructor', tag1: 'Cardio dance', tag2: 'Afrobeat' },
+        { n: '04', name: '[Coach name]', role: 'Strength coach', tag1: 'Lifting', tag2: 'Fat loss' }
+      ].map(function (t, i) {
+        return { n: t.n, name: t.name, role: t.role, tag1: t.tag1, tag2: t.tag2,
+          bg: i % 2 === 0 ? 'linear-gradient(180deg, ' + rgba(blue, 0.6) + ' 0%, #081022 72%)' : 'linear-gradient(180deg, #1B2440 0%, #081022 72%)' };
+      }),
+      partners: ['[Equipment brand]', '[Payment partner]', '[Company partner]', '[Supplement brand]', '[Media partner]', '[Company partner]', '[Equipment brand]', '[Payment partner]', '[Company partner]', '[Supplement brand]', '[Media partner]', '[Company partner]'],
+      reviews: [
+        { init: '[A]', name: '[Member name]', meta: '[Spa member since 2025]', text: '“[Real member review about the Moroccan bath — one or two short lines.]”', bg: 'rgba(255,255,255,.04)', border: 'rgba(255,255,255,.08)' },
+        { init: '[B]', name: '[Member name]', meta: '[Boxing · 6 months]', text: '“[Real member review about a coach or a class — what changed for them.]”', bg: rgba(blue, 0.22), border: rgba(blue, 0.6) },
+        { init: '[C]', name: '[Student name]', meta: '[Student Pass · age 18]', text: '“[Real student review about training in the evening after class.]”', bg: 'rgba(255,255,255,.04)', border: 'rgba(255,255,255,.08)' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

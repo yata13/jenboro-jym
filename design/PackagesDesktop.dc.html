@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jenboro — Packages &amp; Prices (desktop)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&amp;family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#0A0A0A}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+.d{font-family:'Archivo','Noto Sans Ethiopic',system-ui,sans-serif;font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:.88}
+.s{font-family:'Instrument Serif','Noto Sans Ethiopic',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.015em;line-height:.95}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+.btn{transition:background .35s,color .35s,border-color .35s}
+.btn-gold:hover{background:#FFFFFF!important;color:#0A0A0A!important}
+.btn-line:hover{background:#FFFFFF!important;color:#0A0A0A!important;border-color:#FFFFFF!important}
+.btn-ink:hover{background:#C9A24A!important;color:#0A0A0A!important;border-color:#C9A24A!important}
+.knob{transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.lift{transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s}
+.lift:hover{transform:translateY(-10px);border-color:#C9A24A!important}
+@keyframes cardIn{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:none}}
+.cin{animation:cardIn .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{transform:translateY(108%)}to{transform:none}}
+.mask{display:block;overflow:hidden;padding-bottom:.05em}
+.mask>span{display:block;animation:up 1s cubic-bezier(.7,0,.2,1) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="background:#0A0A0A;color:#FFFFFF;font-family:'Inter','Noto Sans Ethiopic',system-ui,sans-serif;-webkit-font-smoothing:antialiased">
+<dc-import name="DesktopNav" active="packages" hint-size="100%,88px"></dc-import>
+<div aria-hidden="true" style="height:88px"></div>
+
+<section style="max-width:1280px;margin:0 auto;padding:90px clamp(20px,4vw,48px) 64px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:40px">
+<div style="display:flex;flex-direction:column;gap:24px">
+<span class="lbl" style="color:#C9A24A">Packages &amp; Prices</span>
+<h1 style="display:flex;flex-direction:column;gap:6px">
+<span class="mask d" style="font-size:clamp(64px,7.6vw,120px)"><span>Pick</span></span>
+<span class="mask s" style="font-size:clamp(76px,9vw,142px)"><span style="animation-delay:.12s">your pace.</span></span>
+</h1>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px;max-width:420px">
+<p style="font-size:17px;line-height:1.6;color:#BDBDBD">All prices in ETB. No joining fee [confirm]. Pay at reception or by mobile money.</p>
+<div role="group" aria-label="Package type" style="position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;border:1px solid rgba(255,255,255,.24);border-radius:999px;width:380px;max-width:100%">
+<span class="knob" aria-hidden="true" style="position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / 3);border-radius:999px;background:#C9A24A;transform:{{knob}}"></span>
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="position:relative;height:50px;border:0;background:transparent;cursor:pointer;font-family:'Inter',sans-serif;font-size:15px;font-weight:600;transition:color .4s;color:{{t.fg}}">{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;padding:24px clamp(20px,4vw,48px) 100px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:20px;align-items:stretch">
+<sc-for list="{{plans}}" as="p" hint-placeholder-count="3">
+<article class="lift cin" style="position:relative;display:flex;flex-direction:column;gap:26px;min-height:560px;box-sizing:border-box;padding:40px;background:{{p.bg}};color:{{p.fg}};border:1px solid {{p.border}};animation-delay:{{p.delay}}">
+<sc-if value="{{p.featured}}" hint-placeholder-val="{{false}}"><span class="lbl" style="position:absolute;top:0;right:28px;transform:translateY(-50%);height:30px;display:inline-flex;align-items:center;padding:0 14px;background:#C9A24A;color:#0A0A0A;font-size:11px;font-weight:700">Most popular</span></sc-if>
+<div style="display:flex;align-items:baseline;justify-content:space-between"><span class="lbl" style="font-size:11px;color:{{p.muted}}">{{p.kind}}</span><span class="s" style="font-size:44px;color:{{p.dash}}">{{p.n}}</span></div>
+<h2 class="d" style="font-size:36px;line-height:.95">{{p.name}}</h2>
+<p style="display:flex;align-items:baseline;gap:10px;padding-bottom:26px;border-bottom:1px solid {{p.line}}"><span style="font-family:'Archivo',sans-serif;font-stretch:110%;font-size:46px;font-weight:700;letter-spacing:-.03em">[ETB ____]</span><span style="font-size:15px;color:{{p.muted}}">{{p.per}}</span></p>
+<ul style="display:flex;flex-direction:column;gap:14px;font-size:16px;flex:1">
+<sc-for list="{{p.items}}" as="it" hint-placeholder-count="4">
+<li style="display:flex;align-items:center;gap:14px"><span style="flex:none;width:16px;height:1px;background:{{p.dash}}"></span>{{it}}</li>
+</sc-for>
+</ul>
+<a class="btn {{p.btnClass}}" href="ContactDesktop.dc.html" style="height:56px;display:flex;align-items:center;justify-content:center;background:{{p.btnBg}};color:#FFFFFF;border:1px solid {{p.btnBorder}};font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Choose this</a>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px) 100px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:28px 0;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)">
+<span class="lbl" style="color:#8A8A8A">How to pay</span>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<span style="height:40px;display:flex;align-items:center;padding:0 18px;border:1px solid rgba(255,255,255,.24);border-radius:999px;font-size:14px">Cash</span>
+<span style="height:40px;display:flex;align-items:center;padding:0 18px;border:1px solid rgba(255,255,255,.24);border-radius:999px;font-size:14px">telebirr</span>
+<span style="height:40px;display:flex;align-items:center;padding:0 18px;border:1px solid rgba(255,255,255,.24);border-radius:999px;font-size:14px">CBE Birr</span>
+<span style="height:40px;display:flex;align-items:center;padding:0 18px;border:1px solid rgba(255,255,255,.24);border-radius:999px;font-size:14px">Bank transfer</span>
+<span style="height:40px;display:flex;align-items:center;font-size:13px;color:#8A8A8A">[confirm]</span>
+</div>
+</div>
+</section>
+
+<section style="background:#FFFFFF;color:#0A0A0A;padding:110px 0">
+<div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:40px">
+<div style="display:flex;flex-direction:column;gap:18px;max-width:640px"><h2 class="s" style="font-size:clamp(56px,6vw,96px)">Not sure which one?</h2><p style="font-size:17px;line-height:1.6;color:#4A4A4A">Send us your goal on Telegram. We will suggest the right package in a few minutes.</p></div>
+<a class="btn btn-ink" href="https://t.me/" style="height:60px;display:flex;align-items:center;gap:12px;padding:0 32px;background:#0A0A0A;color:#FFFFFF;border:1px solid #0A0A0A;border-radius:999px;font-size:16px;font-weight:600">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11.2l6.3 2.3L11.6 20l3.3-4.2L19.5 19z"></path><path d="m9.3 13.5 7.4-5.7"></path></svg>Ask on Telegram</a>
+</div>
+</section>
+
+<dc-import name="DesktopFooter" hint-size="100%,600px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","options":["gym","spa","combo"],"default":"gym","section":"Preview"},"$preview":{"width":1440,"height":2460}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var s = this.state || {};
+    var self = this;
+    var tab = s.tab || this.props.start || 'gym';
+    var data = {
+      gym: [
+        { kind: 'Gym', name: 'Monthly', per: '/ month', items: ['Full gym floor, every day', 'Group classes [confirm]', 'Lockers and hot showers', 'Starter plan with a coach'] },
+        { kind: 'Gym', name: '3 Months', per: '/ 3 months', featured: true, items: ['Everything in Monthly', 'Better price per month', 'Body check every 4 weeks', 'Freeze up to [7] days'] },
+        { kind: 'Gym · ages 16–20', name: 'Student Pass', per: '/ month', items: ['Evenings, 4 PM – 10 PM', 'Full gym floor access', 'Bring your student ID', 'Ages 16 to 20'] }
+      ],
+      spa: [
+        { kind: 'Spa', name: 'Moroccan Bath', per: '/ visit', items: ['Steam, scrub, massage, rest', 'About [75] minutes', 'Robe, towel and tea', 'Book same day'] },
+        { kind: 'Spa', name: 'Bath + Massage', per: '/ visit', featured: true, items: ['Full Moroccan ritual', 'Extra [30] min massage', 'Private room [confirm]', 'Best after training'] },
+        { kind: 'Spa', name: '4-Visit Card', per: '/ 4 visits', items: ['4 Moroccan bath rituals', 'Use within [2] months', 'Share with family [confirm]', 'Lower price per visit'] }
+      ],
+      combo: [
+        { kind: 'Gym + Spa', name: 'Train & Recover', per: '/ month', featured: true, items: ['Full gym and classes', '[2] Moroccan bath rituals', '[1] massage a month', 'Priority spa booking'] },
+        { kind: 'Gym + Spa', name: 'Combo · 3 Months', per: '/ 3 months', items: ['Everything in the combo', '[6] rituals over 3 months', 'Best price per month', 'Freeze up to [14] days'] }
+      ]
+    };
+    var keys = ['gym', 'spa', 'combo'];
+    return {
+      knob: 'translateX(' + (keys.indexOf(tab) * 100) + '%)',
+      tabs: [['gym', 'Gym'], ['spa', 'Spa'], ['combo', 'Combo']].map(function (t) {
+        var on = t[0] === tab;
+        return { label: t[1], on: on, fg: on ? '#0A0A0A' : '#FFFFFF', pick: function () { self.setState({ tab: t[0] }); } };
+      }),
+      plans: data[tab].map(function (p, i) {
+        var f = !!p.featured;
+        return { kind: p.kind, name: p.name, per: p.per, items: p.items, featured: f, n: '0' + (i + 1), delay: (i * 0.1).toFixed(2) + 's',
+          bg: f ? '#FFFFFF' : 'transparent', fg: f ? '#0A0A0A' : '#FFFFFF', border: f ? '#FFFFFF' : 'rgba(255,255,255,.16)',
+          muted: f ? '#4A4A4A' : '#8A8A8A', line: f ? '#E2E2DF' : 'rgba(255,255,255,.14)', dash: f ? '#8A6D22' : '#C9A24A',
+          btnBg: f ? '#0A0A0A' : 'transparent', btnBorder: f ? '#0A0A0A' : 'rgba(255,255,255,.35)', btnClass: f ? 'btn-ink' : 'btn-line' };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>
