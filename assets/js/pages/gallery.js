@@ -8,21 +8,20 @@ class Component extends DCLogic {
     var s = this.state || {};
     var self = this;
     var filter = s.filter || 'all';
-    var dk = function (x, y) { return 'radial-gradient(85% 70% at ' + x + '% ' + y + '%, #4A4A4A 0%, #1C1C1C 65%, #0F0F0F 100%)'; };
-    var lt = function (x, y) { return 'radial-gradient(85% 70% at ' + x + '% ' + y + '%, #E6E6E3 0%, #B5B5B1 65%, #8E8E8A 100%)'; };
+    var pic = function (n) { return 'url(assets/img/sample/' + n + '-bw.webp) center/cover no-repeat'; };
     var all = [
-      { type: 'gym', title: 'Heavy bag, late session', video: true, dur: '0:12', h: 420, bg: dk(40, 30) },
-      { type: 'spa', title: 'The hammam, first light', video: false, h: 360, bg: lt(50, 70), arch: true },
-      { type: 'gym', title: 'Squat rack', video: false, h: 300, bg: dk(60, 40) },
-      { type: 'spa', title: 'Black soap and kessa glove', video: false, h: 380, bg: lt(30, 40) },
-      { type: 'gym', title: 'Taekwondo, high kick', video: true, dur: '0:08', h: 340, bg: dk(50, 60) },
-      { type: 'spa', title: 'Steam rising', video: true, dur: '0:10', h: 420, bg: lt(60, 30), arch: true },
-      { type: 'gym', title: 'Dance class, Friday', video: true, dur: '0:15', h: 300, bg: dk(30, 50) },
-      { type: 'spa', title: 'Massage room', video: false, h: 320, bg: lt(50, 50) },
-      { type: 'gym', title: 'Strength floor, wide', video: false, h: 280, bg: dk(70, 30) },
-      { type: 'spa', title: 'Tea and rest', video: false, h: 340, bg: lt(40, 60), arch: true },
-      { type: 'gym', title: 'Boxing pads', video: false, h: 360, bg: dk(45, 45) },
-      { type: 'gym', title: 'Cardio zone', video: false, h: 300, bg: dk(55, 35) }
+      { type: 'gym', title: 'Heavy bag, late session', video: true, dur: '0:12', h: 420, bg: pic('heavy-bag') },
+      { type: 'spa', title: 'The hammam, first light', video: false, h: 360, bg: pic('hammam'), arch: true },
+      { type: 'gym', title: 'Squat rack', video: false, h: 300, bg: pic('squat-rack') },
+      { type: 'spa', title: 'Black soap and kessa glove', video: false, h: 380, bg: pic('soap') },
+      { type: 'gym', title: 'Taekwondo, high kick', video: true, dur: '0:08', h: 340, bg: pic('class-taekwondo') },
+      { type: 'spa', title: 'Steam rising', video: true, dur: '0:10', h: 420, bg: pic('steam'), arch: true },
+      { type: 'gym', title: 'Dance class, Friday', video: true, dur: '0:15', h: 300, bg: pic('dance-class') },
+      { type: 'spa', title: 'Massage room', video: false, h: 320, bg: pic('massage-room') },
+      { type: 'gym', title: 'Strength floor, wide', video: false, h: 280, bg: pic('strength-wide') },
+      { type: 'spa', title: 'Tea and rest', video: false, h: 340, bg: pic('tea'), arch: true },
+      { type: 'gym', title: 'Boxing pads', video: false, h: 360, bg: pic('boxing-pads') },
+      { type: 'gym', title: 'Cardio zone', video: false, h: 300, bg: pic('bikes') }
     ];
     var list = all.filter(function (t) { return filter === 'all' || t.type === filter; });
     var openIdx = typeof s.open === 'number' ? s.open : -1;
@@ -90,7 +89,7 @@ return Component;
 }
 },
 "DesktopFooter": {
-tpl: ["\n","\n",["footer",{"style":"background:#0A0A0A;color:#BDBDBD;border-top:1px solid rgba(255,255,255,.14);padding:72px 0 0;overflow:hidden;font-family:'Inter','Noto Sans Ethiopic',system-ui,sans-serif"},"\n",["div",{"style":"max-width:1824px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:40px;font-size:15px"},"\n",["div",{"style":"display:flex;flex-direction:column;gap:12px"},["span",{"class":"lbl","style":"color:#C9A24A"},"Visit"],["span",0,"[Street, building, floor]"],["span",0,"[Neighbourhood], Addis Ababa"],["a",{"class":"ul","href":"tel:+251900000000","style":"color:#FFFFFF"},"[+251 9__ ___ ___]"]],"\n",["div",{"style":"display:flex;flex-direction:column;gap:12px"},["span",{"class":"lbl","style":"color:#C9A24A"},"Hours"],["span",0,"Gym · Mon–Sat [6 AM – 10 PM]"],["span",0,"Spa · Daily [9 AM – 9 PM]"],["span",0,"Students · 4 PM – 10 PM"]],"\n",["nav",{"aria-label":"Footer","style":"display:flex;flex-direction:column;gap:12px"},["span",{"class":"lbl","style":"color:#C9A24A"},"Explore"],["a",{"class":"ul","href":"gym.html"},"Gym & Classes"],["a",{"class":"ul","href":"spa.html"},"Spa & Moroccan Bath"],["a",{"class":"ul","href":"packages.html"},"Packages"],["a",{"class":"ul","href":"schedule.html"},"Schedule"]],"\n",["div",{"style":"display:flex;flex-direction:column;gap:12px"},["span",{"class":"lbl","style":"color:#C9A24A"},"Follow"],["a",{"class":"ul","href":"gallery.html"},"TikTok"],["a",{"class":"ul","href":"gallery.html"},"Instagram"],["a",{"class":"ul","href":"https://t.me/"},"Telegram"]],"\n"],"\n",["div",{"aria-hidden":"true","class":"d","style":"margin-top:72px;font-size:15vw;text-align:center;color:#FFFFFF;white-space:nowrap"},"Jenboro"],"\n",["div",{"style":"max-width:1824px;margin:0 auto;padding:22px clamp(20px,4vw,48px) 28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:#8A8A8A;border-top:1px solid rgba(255,255,255,.14)"},"\n",["span",0,"© 2026 Jenboro Gym & Spa"],["span",0,"Train hard. Recover deep."],["span",0,"Website by Sefed Studio"],"\n"],"\n"],"\n"],
+tpl: ["\n","\n",["footer",{"style":"background:#0A0A0A;color:#BDBDBD;border-top:1px solid rgba(255,255,255,.14);padding:72px 0 0;overflow:hidden;font-family:'Inter','Noto Sans Ethiopic',system-ui,sans-serif"},"\n",["div",{"style":"max-width:1824px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:40px;font-size:15px"},"\n",["div",{"style":"display:flex;flex-direction:column;gap:12px"},["span",{"class":"lbl","style":"color:#C9A24A"},"Visit"],["span",0,"[Street, building, floor]"],["span",0,"[Neighbourhood], Addis Ababa"],["a",{"class":"ul","href":"tel:+251900000000","style":"color:#FFFFFF"},"[+251 9__ ___ ___]"]],"\n",["div",{"style":"display:flex;flex-direction:column;gap:12px"},["span",{"class":"lbl","style":"color:#C9A24A"},"Hours"],["span",0,"Gym · Mon–Sat [6 AM – 10 PM]"],["span",0,"Spa · Daily [9 AM – 9 PM]"],["span",0,"Students · 4 PM – 10 PM"]],"\n",["nav",{"aria-label":"Footer","style":"display:flex;flex-direction:column;gap:12px"},["span",{"class":"lbl","style":"color:#C9A24A"},"Explore"],["a",{"class":"ul","href":"gym.html"},"Gym & Classes"],["a",{"class":"ul","href":"spa.html"},"Spa & Moroccan Bath"],["a",{"class":"ul","href":"packages.html"},"Packages"],["a",{"class":"ul","href":"schedule.html"},"Schedule"]],"\n",["div",{"style":"display:flex;flex-direction:column;gap:12px"},["span",{"class":"lbl","style":"color:#C9A24A"},"Follow"],["a",{"class":"ul","href":"gallery.html"},"TikTok"],["a",{"class":"ul","href":"gallery.html"},"Instagram"],["a",{"class":"ul","href":"https://t.me/"},"Telegram"]],"\n"],"\n",["div",{"aria-hidden":"true","class":"d","style":"margin-top:72px;font-size:15vw;text-align:center;color:#FFFFFF;white-space:nowrap"},"Jenboro"],"\n",["div",{"style":"max-width:1824px;margin:0 auto;padding:22px clamp(20px,4vw,48px) 28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:#8A8A8A;border-top:1px solid rgba(255,255,255,.14)"},"\n",["span",0,"© 2026 Jenboro Gym & Spa · ",["a",{"href":"photo-credits.html","style":"text-decoration:underline;text-underline-offset:3px"},"Photo credits"]],["span",0,"Train hard. Recover deep."],["span",0,"Website by Sefed Studio"],"\n"],"\n"],"\n"],
 logic: function (DCLogic) {
 class Component extends DCLogic {
   renderVals() {
@@ -108,19 +107,18 @@ class Component extends DCLogic {
     var s = this.state || {};
     var self = this;
     var filter = s.filter || 'all';
-    var dk = function (x, y) { return 'radial-gradient(85% 70% at ' + x + '% ' + y + '%, #4A4A4A 0%, #1C1C1C 65%, #0F0F0F 100%)'; };
-    var lt = function (x, y) { return 'radial-gradient(85% 70% at ' + x + '% ' + y + '%, #E6E6E3 0%, #B5B5B1 65%, #8E8E8A 100%)'; };
+    var pic = function (n) { return 'url(assets/img/sample/' + n + '-bw.webp) center/cover no-repeat'; };
     var all = [
-      { type: 'gym', title: 'Heavy bag, late session', video: true, dur: '0:12', h: 300, bg: dk(40, 30) },
-      { type: 'spa', title: 'The hammam, first light', video: false, h: 240, bg: lt(50, 70), arch: true },
-      { type: 'gym', title: 'Squat rack', video: false, h: 200, bg: dk(60, 40) },
-      { type: 'spa', title: 'Black soap and kessa glove', video: false, h: 180, bg: lt(30, 40) },
-      { type: 'gym', title: 'Taekwondo, high kick', video: true, dur: '0:08', h: 260, bg: dk(50, 60) },
-      { type: 'spa', title: 'Steam rising', video: true, dur: '0:10', h: 300, bg: lt(60, 30), arch: true },
-      { type: 'gym', title: 'Dance class, Friday', video: true, dur: '0:15', h: 220, bg: dk(30, 50) },
-      { type: 'spa', title: 'Massage room', video: false, h: 220, bg: lt(50, 50) },
-      { type: 'gym', title: 'Strength floor, wide', video: false, h: 180, bg: dk(70, 30) },
-      { type: 'spa', title: 'Tea and rest', video: false, h: 260, bg: lt(40, 60), arch: true }
+      { type: 'gym', title: 'Heavy bag, late session', video: true, dur: '0:12', h: 300, bg: pic('heavy-bag') },
+      { type: 'spa', title: 'The hammam, first light', video: false, h: 240, bg: pic('hammam'), arch: true },
+      { type: 'gym', title: 'Squat rack', video: false, h: 200, bg: pic('squat-rack') },
+      { type: 'spa', title: 'Black soap and kessa glove', video: false, h: 180, bg: pic('soap') },
+      { type: 'gym', title: 'Taekwondo, high kick', video: true, dur: '0:08', h: 260, bg: pic('class-taekwondo') },
+      { type: 'spa', title: 'Steam rising', video: true, dur: '0:10', h: 300, bg: pic('steam'), arch: true },
+      { type: 'gym', title: 'Dance class, Friday', video: true, dur: '0:15', h: 220, bg: pic('dance-class') },
+      { type: 'spa', title: 'Massage room', video: false, h: 220, bg: pic('massage-room') },
+      { type: 'gym', title: 'Strength floor, wide', video: false, h: 180, bg: pic('strength-wide') },
+      { type: 'spa', title: 'Tea and rest', video: false, h: 260, bg: pic('tea'), arch: true }
     ];
     var list = all.filter(function (t) { return filter === 'all' || t.type === filter; });
     var openIdx = typeof s.open === 'number' ? s.open : -1;
@@ -198,7 +196,7 @@ return Component;
 }
 },
 "MobileFooter": {
-tpl: ["\n","\n",["footer",{"style":"width:100%;box-sizing:border-box;padding:48px 0 0;background:#0A0A0A;color:#BDBDBD;font-family:'Inter','Noto Sans Ethiopic',system-ui,sans-serif;border-top:1px solid rgba(255,255,255,.14);overflow:hidden"},"\n",["div",{"style":"padding:0 20px;display:flex;flex-direction:column;gap:28px"},"\n",["p",{"style":"margin:0;font-size:22px;line-height:1.3;font-weight:500;letter-spacing:-.02em;color:#FFFFFF"},"Train hard. Recover deep.",["br",0],["span",{"style":"color:#8A8A8A"},"Gym, classes, spa and Moroccan bath under one roof."]],"\n",["div",{"style":"display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;font-size:14px;line-height:1.5"},"\n",["div",{"style":"display:flex;flex-direction:column;gap:6px"},["span",{"class":"lbl","style":"color:#C9A24A"},"Visit"],["span",0,"[Street, building]"],["span",0,"[Neighbourhood], Addis"],["a",{"href":"tel:+251900000000","style":"color:#FFFFFF"},"[+251 9__ ___ ___]"]],"\n",["div",{"style":"display:flex;flex-direction:column;gap:6px"},["span",{"class":"lbl","style":"color:#C9A24A"},"Hours"],["span",0,"Gym · [6 AM – 10 PM]"],["span",0,"Spa · [9 AM – 9 PM]"],["span",0,"Students · 4 – 10 PM"]],"\n"],"\n",["nav",{"aria-label":"Footer","style":"display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;font-size:15px;font-weight:500;color:#FFFFFF;border-top:1px solid rgba(255,255,255,.14)"},"\n",["a",{"href":"gym.html","style":"min-height:44px;display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.08)"},"Gym & Classes"],"\n",["a",{"href":"spa.html","style":"min-height:44px;display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.08)"},"Spa & Bath"],"\n",["a",{"href":"packages.html","style":"min-height:44px;display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.08)"},"Packages"],"\n",["a",{"href":"schedule.html","style":"min-height:44px;display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.08)"},"Schedule"],"\n",["a",{"href":"index.html","style":"min-height:44px;display:flex;align-items:center"},"TikTok"],"\n",["a",{"href":"index.html","style":"min-height:44px;display:flex;align-items:center"},"Instagram · Telegram"],"\n"],"\n"],"\n",["div",{"aria-hidden":"true","class":"d","style":"margin-top:36px;font-size:70px;text-align:center;color:#FFFFFF;white-space:nowrap"},"Jenboro"],"\n",["div",{"style":"margin-top:14px;padding:16px 20px 20px;display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#8A8A8A"},"\n",["span",0,"© 2026 Jenboro Gym & Spa"],["span",0,"by Sefed Studio"],"\n"],"\n"],"\n"],
+tpl: ["\n","\n",["footer",{"style":"width:100%;box-sizing:border-box;padding:48px 0 0;background:#0A0A0A;color:#BDBDBD;font-family:'Inter','Noto Sans Ethiopic',system-ui,sans-serif;border-top:1px solid rgba(255,255,255,.14);overflow:hidden"},"\n",["div",{"style":"padding:0 20px;display:flex;flex-direction:column;gap:28px"},"\n",["p",{"style":"margin:0;font-size:22px;line-height:1.3;font-weight:500;letter-spacing:-.02em;color:#FFFFFF"},"Train hard. Recover deep.",["br",0],["span",{"style":"color:#8A8A8A"},"Gym, classes, spa and Moroccan bath under one roof."]],"\n",["div",{"style":"display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;font-size:14px;line-height:1.5"},"\n",["div",{"style":"display:flex;flex-direction:column;gap:6px"},["span",{"class":"lbl","style":"color:#C9A24A"},"Visit"],["span",0,"[Street, building]"],["span",0,"[Neighbourhood], Addis"],["a",{"href":"tel:+251900000000","style":"color:#FFFFFF"},"[+251 9__ ___ ___]"]],"\n",["div",{"style":"display:flex;flex-direction:column;gap:6px"},["span",{"class":"lbl","style":"color:#C9A24A"},"Hours"],["span",0,"Gym · [6 AM – 10 PM]"],["span",0,"Spa · [9 AM – 9 PM]"],["span",0,"Students · 4 – 10 PM"]],"\n"],"\n",["nav",{"aria-label":"Footer","style":"display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;font-size:15px;font-weight:500;color:#FFFFFF;border-top:1px solid rgba(255,255,255,.14)"},"\n",["a",{"href":"gym.html","style":"min-height:44px;display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.08)"},"Gym & Classes"],"\n",["a",{"href":"spa.html","style":"min-height:44px;display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.08)"},"Spa & Bath"],"\n",["a",{"href":"packages.html","style":"min-height:44px;display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.08)"},"Packages"],"\n",["a",{"href":"schedule.html","style":"min-height:44px;display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.08)"},"Schedule"],"\n",["a",{"href":"index.html","style":"min-height:44px;display:flex;align-items:center"},"TikTok"],"\n",["a",{"href":"index.html","style":"min-height:44px;display:flex;align-items:center"},"Instagram · Telegram"],"\n"],"\n"],"\n",["div",{"aria-hidden":"true","class":"d","style":"margin-top:36px;font-size:15vw;text-align:center;color:#FFFFFF;white-space:nowrap"},"Jenboro"],"\n",["div",{"style":"margin-top:14px;padding:16px 20px 20px;display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#8A8A8A"},"\n",["span",0,"© 2026 Jenboro Gym & Spa · ",["a",{"href":"photo-credits.html","style":"text-decoration:underline;text-underline-offset:3px"},"Photo credits"]],["span",0,"by Sefed Studio"],"\n"],"\n"],"\n"],
 logic: function (DCLogic) {
 class Component extends DCLogic {
   renderVals() {

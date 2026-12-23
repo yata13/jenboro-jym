@@ -41,8 +41,7 @@ ul,ol{padding:0;list-style:none}
 
 <!-- HERO -->
 <section style="position:relative;height:560px;overflow:hidden;box-sizing:border-box;padding:24px 20px 28px;display:flex;flex-direction:column;justify-content:flex-end;gap:18px">
-<div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(70% 45% at 60% 30%, #3E3E3E 0%, #171717 60%, #0A0A0A 100%), repeating-linear-gradient(115deg, rgba(255,255,255,.035) 0 1px, rgba(0,0,0,0) 1px 26px)"></div>
-<span class="lbl" style="position:absolute;top:22px;left:20px;font-size:9px;color:#8A8A8A">Video loop · squat rack, slow motion · B&amp;W</span>
+<div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(10,10,10,.15) 0%, rgba(10,10,10,.45) 45%, #0A0A0A 100%), url(assets/img/sample/gym-hero-bw.webp) 88% center/cover no-repeat"></div>
 <span aria-hidden="true" style="position:absolute;top:22px;right:20px;width:1px;height:140px;background:#C9A24A"></span>
 <span class="lbl" style="position:relative;color:#C9A24A">Gym &amp; Classes</span>
 <h1 style="position:relative;display:flex;flex-direction:column;gap:4px">
@@ -72,7 +71,7 @@ ul,ol{padding:0;list-style:none}
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px">
 <sc-for list="{{facilities}}" as="f" hint-placeholder-count="4">
 <div style="display:flex;flex-direction:column;gap:8px">
-<div style="position:relative;height:180px;background:{{f.img}}"><span class="lbl" style="position:absolute;left:8px;bottom:8px;font-size:8px;color:#FFFFFF">Photo</span></div>
+<div style="position:relative;height:180px;background:{{f.img}}"></div>
 <h3 class="d" style="font-size:16px;letter-spacing:0">{{f.name}}</h3>
 <p style="font-size:13px;line-height:1.45;color:#4A4A4A">{{f.text}}</p>
 </div>
@@ -110,7 +109,6 @@ ul,ol{padding:0;list-style:none}
 <div style="position:relative;height:200px;background:{{c.img}}">
 <span class="lbl" style="position:absolute;left:14px;top:14px;height:26px;display:inline-flex;align-items:center;padding:0 10px;background:#C9A24A;color:#0A0A0A;font-size:9px;font-weight:700">{{c.level}}</span>
 <span class="s" style="position:absolute;right:16px;bottom:6px;font-size:72px;color:rgba(255,255,255,.9)">{{c.n}}</span>
-<span class="lbl" style="position:absolute;left:14px;bottom:14px;font-size:8px;color:#BDBDBD">{{c.photo}}</span>
 </div>
 <div style="display:flex;flex-direction:column;gap:12px;padding:20px">
 <div style="display:flex;align-items:baseline;justify-content:space-between"><h3 class="d" style="font-size:32px">{{c.name}}</h3><span lang="am" style="font-size:13px;color:#8A8A8A">{{c.am}}</span></div>
@@ -136,10 +134,8 @@ ul,ol{padding:0;list-style:none}
 <div class="row-x" style="display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px;scroll-padding-left:20px">
 <sc-for list="{{trainers}}" as="t" hint-placeholder-count="4">
 <article style="flex:0 0 220px;scroll-snap-align:start;display:flex;flex-direction:column;gap:12px">
-<div style="position:relative;height:280px;overflow:hidden;background:linear-gradient(180deg, #E8E8E5 0%, #CFCFCB 100%)">
-<svg width="150" height="170" viewBox="0 0 120 140" aria-hidden="true" style="position:absolute;left:35px;bottom:0"><circle cx="60" cy="44" r="27" fill="#B5B5B1"></circle><path d="M8 140c0-34 23-58 52-58s52 24 52 58z" fill="#B5B5B1"></path></svg>
-<span class="lbl" style="position:absolute;left:10px;top:10px;font-size:8px;color:#4A4A4A">Portrait · B&amp;W</span>
-<span class="s" style="position:absolute;right:10px;top:4px;font-size:40px;color:#8A6D22">{{t.n}}</span>
+<div style="position:relative;height:280px;overflow:hidden;background:{{t.img}}">
+<span class="s" style="position:absolute;right:10px;top:4px;font-size:40px;color:#C9A24A;text-shadow:0 1px 10px rgba(0,0,0,.65)">{{t.n}}</span>
 </div>
 <h3 class="d" style="font-size:18px;letter-spacing:0">{{t.name}}</h3>
 <span style="font-size:14px;font-weight:600;margin-top:-6px">{{t.role}}</span>
@@ -166,28 +162,28 @@ ul,ol{padding:0;list-style:none}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":5750}}'>
 class Component extends DCLogic {
   renderVals() {
-    var dk = function (x, y) { return 'radial-gradient(80% 70% at ' + x + '% ' + y + '%, #4A4A4A 0%, #1C1C1C 62%, #0F0F0F 100%)'; };
-    var lt = function (x, y) { return 'radial-gradient(80% 70% at ' + x + '% ' + y + '%, #5A5A5A 0%, #2A2A2A 70%, #161616 100%)'; };
+    var scrim = 'radial-gradient(circle at 100% 0%, rgba(5,7,12,.8) 0%, rgba(5,7,12,.45) 22%, rgba(5,7,12,0) 45%), ';
+    var pic = function (n, a) { return 'linear-gradient(180deg, rgba(10,10,10,.2) 0%, rgba(10,10,10,.05) 45%, rgba(10,10,10,' + a + ') 100%), url(assets/img/sample/' + n + '-bw.webp) center/cover no-repeat'; };
     return {
       mq: ['Strength', 'Boxing', 'Taekwondo', 'Dance', 'Strength', 'Boxing', 'Taekwondo', 'Dance'],
       facilities: [
-        { name: 'Strength floor', text: 'Racks, benches and free weights', img: lt(30, 30) },
-        { name: 'Cardio zone', text: 'Treadmills, bikes and rowers', img: lt(70, 40) },
-        { name: 'Boxing corner', text: 'Heavy bags and pad-work space', img: lt(40, 70) },
-        { name: 'Studio', text: 'Mats and mirrors for taekwondo and dance', img: lt(60, 30) }
+        { name: 'Strength floor', text: 'Racks, benches and free weights', img: pic('strength-floor', .45) },
+        { name: 'Cardio zone', text: 'Treadmills, bikes and rowers', img: pic('cardio', .45) },
+        { name: 'Boxing corner', text: 'Heavy bags and pad-work space', img: pic('boxing-corner', .45) },
+        { name: 'Studio', text: 'Mats and mirrors for taekwondo and dance', img: pic('studio', .45) }
       ],
       equipment: ['Squat racks', 'Bench press', 'Dumbbells', 'Barbells & plates', 'Cable machines', 'Leg press', 'Treadmills', 'Bikes', 'Rowers', 'Heavy bags', 'Kick shields', 'Floor mats'],
       classes: [
-        { n: '01', name: 'Boxing', am: 'ቦክስ', level: 'All levels', text: 'Pads, bags and footwork. Burns hard and builds real confidence.', when: 'Mon · Wed · Fri · 6 PM', len: '60 min', photo: 'Photo · pad work', img: dk(30, 40) },
-        { n: '02', name: 'Taekwondo', am: 'ቴኳንዶ', level: 'Beginner to advanced', text: 'Kicks, forms and discipline — taught step by step, belt by belt.', when: 'Tue · Thu · Sat · 5 PM', len: '75 min', photo: 'Photo · high kick', img: dk(70, 40) },
-        { n: '03', name: 'Dance', am: 'ዳንስ', level: 'No experience needed', text: 'High-energy cardio to music you know. Sweat, laugh, repeat.', when: 'Tue · Fri · 7 PM', len: '50 min', photo: 'Video · dance class', img: dk(50, 50) },
-        { n: '04', name: 'Strength', am: 'ጂም', level: 'Coached', text: 'Learn the big lifts safely, then follow a plan that grows with you.', when: 'Open floor, all day', len: 'Coach on the floor', photo: 'Photo · squat rack', img: dk(40, 30) }
+        { n: '01', name: 'Boxing', am: 'ቦክስ', level: 'All levels', text: 'Pads, bags and footwork. Burns hard and builds real confidence.', when: 'Mon · Wed · Fri · 6 PM', len: '60 min', img: pic('class-boxing', .75) },
+        { n: '02', name: 'Taekwondo', am: 'ቴኳንዶ', level: 'Beginner to advanced', text: 'Kicks, forms and discipline — taught step by step, belt by belt.', when: 'Tue · Thu · Sat · 5 PM', len: '75 min', img: pic('class-taekwondo', .75) },
+        { n: '03', name: 'Dance', am: 'ዳንስ', level: 'No experience needed', text: 'High-energy cardio to music you know. Sweat, laugh, repeat.', when: 'Tue · Fri · 7 PM', len: '50 min', img: pic('class-dance', .75) },
+        { n: '04', name: 'Strength', am: 'ጂም', level: 'Coached', text: 'Learn the big lifts safely, then follow a plan that grows with you.', when: 'Open floor, all day', len: 'Coach on the floor', img: pic('class-strength', .75) }
       ],
       trainers: [
-        { n: '01', name: '[Coach name]', role: 'Head boxing coach', meta: '[8] years coaching' },
-        { n: '02', name: '[Coach name]', role: 'Taekwondo instructor', meta: '[Black belt, 3rd dan]' },
-        { n: '03', name: '[Coach name]', role: 'Dance instructor', meta: '[Afrobeat · Ethiopian · cardio]' },
-        { n: '04', name: '[Coach name]', role: 'Strength coach', meta: '[Lifting technique · fat loss]' }
+        { n: '01', img: scrim + 'url(assets/img/sample/trainer-boxing-bw.webp) center top/cover no-repeat', name: '[Coach name]', role: 'Head boxing coach', meta: '[8] years coaching' },
+        { n: '02', img: scrim + 'url(assets/img/sample/trainer-taekwondo-bw.webp) center top/cover no-repeat', name: '[Coach name]', role: 'Taekwondo instructor', meta: '[Black belt, 3rd dan]' },
+        { n: '03', img: scrim + 'url(assets/img/sample/trainer-dance-bw.webp) center top/cover no-repeat', name: '[Coach name]', role: 'Dance instructor', meta: '[Afrobeat · Ethiopian · cardio]' },
+        { n: '04', img: scrim + 'url(assets/img/sample/trainer-strength-bw.webp) center top/cover no-repeat', name: '[Coach name]', role: 'Strength coach', meta: '[Lifting technique · fat loss]' }
       ]
     };
   }
