@@ -107,19 +107,18 @@ class Component extends DCLogic {
     var s = this.state || {};
     var self = this;
     var filter = s.filter || 'all';
-    var dk = function (x, y) { return 'radial-gradient(85% 70% at ' + x + '% ' + y + '%, #4A4A4A 0%, #1C1C1C 65%, #0F0F0F 100%)'; };
-    var lt = function (x, y) { return 'radial-gradient(85% 70% at ' + x + '% ' + y + '%, #E6E6E3 0%, #B5B5B1 65%, #8E8E8A 100%)'; };
+    var pic = function (n) { return 'url(assets/img/sample/' + n + '-bw.webp) center/cover no-repeat'; };
     var all = [
-      { type: 'gym', title: 'Heavy bag, late session', video: true, dur: '0:12', h: 300, bg: dk(40, 30) },
-      { type: 'spa', title: 'The hammam, first light', video: false, h: 240, bg: lt(50, 70), arch: true },
-      { type: 'gym', title: 'Squat rack', video: false, h: 200, bg: dk(60, 40) },
-      { type: 'spa', title: 'Black soap and kessa glove', video: false, h: 180, bg: lt(30, 40) },
-      { type: 'gym', title: 'Taekwondo, high kick', video: true, dur: '0:08', h: 260, bg: dk(50, 60) },
-      { type: 'spa', title: 'Steam rising', video: true, dur: '0:10', h: 300, bg: lt(60, 30), arch: true },
-      { type: 'gym', title: 'Dance class, Friday', video: true, dur: '0:15', h: 220, bg: dk(30, 50) },
-      { type: 'spa', title: 'Massage room', video: false, h: 220, bg: lt(50, 50) },
-      { type: 'gym', title: 'Strength floor, wide', video: false, h: 180, bg: dk(70, 30) },
-      { type: 'spa', title: 'Tea and rest', video: false, h: 260, bg: lt(40, 60), arch: true }
+      { type: 'gym', title: 'Heavy bag, late session', video: true, dur: '0:12', h: 300, bg: pic('heavy-bag') },
+      { type: 'spa', title: 'The hammam, first light', video: false, h: 240, bg: pic('hammam'), arch: true },
+      { type: 'gym', title: 'Squat rack', video: false, h: 200, bg: pic('squat-rack') },
+      { type: 'spa', title: 'Black soap and kessa glove', video: false, h: 180, bg: pic('soap') },
+      { type: 'gym', title: 'Taekwondo, high kick', video: true, dur: '0:08', h: 260, bg: pic('class-taekwondo') },
+      { type: 'spa', title: 'Steam rising', video: true, dur: '0:10', h: 300, bg: pic('steam'), arch: true },
+      { type: 'gym', title: 'Dance class, Friday', video: true, dur: '0:15', h: 220, bg: pic('dance-class') },
+      { type: 'spa', title: 'Massage room', video: false, h: 220, bg: pic('massage-room') },
+      { type: 'gym', title: 'Strength floor, wide', video: false, h: 180, bg: pic('strength-wide') },
+      { type: 'spa', title: 'Tea and rest', video: false, h: 260, bg: pic('tea'), arch: true }
     ];
     var list = all.filter(function (t) { return filter === 'all' || t.type === filter; });
     var openIdx = typeof s.open === 'number' ? s.open : -1;

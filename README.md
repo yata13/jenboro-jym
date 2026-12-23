@@ -90,3 +90,10 @@ point people to the phone and Telegram buttons.
 HTML, so the content shows up straight away and search engines can read it.
 `assets/js/dc.js` (with the small Preact library) then makes the buttons,
 tabs, filters and forms work in the browser.
+
+## Sample photos
+
+The photos in `assets/img/sample/` are stand-ins (CC BY 2.0, credited in
+`photo-credits.html`), not real Jenboro coaches or rooms. Before launch, replace
+them with Jenboro's own photos — keep the same file names and nothing else needs
+to change — then remove `photo-credits.html` and the "Photo credits" footer links.
