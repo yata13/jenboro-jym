@@ -91,16 +91,18 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0}
 </sc-for>
 </div>
 </fieldset>
-<button type="submit" class="btn btn-gold" style="height:60px;display:flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;background:#C9A24A;color:#0A0A0A;font-family:'Inter',sans-serif;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Request booking
+<sc-if value="{{error}}" hint-placeholder-val="{{false}}"><p role="alert" style="font-size:14px;line-height:1.5;color:#F3D58A">{{error}}</p></sc-if>
+<button type="submit" class="btn btn-gold" style="height:60px;display:flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;background:#C9A24A;color:#0A0A0A;font-family:'Inter',sans-serif;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Book on WhatsApp
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></button>
-<p style="font-size:13px;color:#8A8A8A;text-align:center">No payment now. We only use your number to confirm.</p>
+<p style="font-size:13px;color:#8A8A8A;text-align:center">This opens WhatsApp with your booking already written — just press send. No payment now.</p>
 </form>
 </sc-if>
 <sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
 <div role="status" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding:72px 36px;background:#FFFFFF;color:#0A0A0A">
 <span class="pop" aria-hidden="true" style="width:84px;height:84px;border-radius:50%;background:#0A0A0A;display:flex;align-items:center;justify-content:center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C9A24A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="draw" d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>
-<h2 class="s" style="font-size:60px">Request sent.</h2>
-<p style="font-size:16px;line-height:1.6;color:#4A4A4A">{{summary}} We will call or message you within [1 hour].</p>
+<h2 class="s" style="font-size:60px">Almost done.</h2>
+<p style="font-size:16px;line-height:1.6;color:#4A4A4A">{{summary}} Your booking is written in WhatsApp. Press send there and we will confirm it.</p>
+<a href="{{waUrl}}" target="_blank" rel="noopener" style="height:50px;display:flex;align-items:center;padding:0 24px;border-radius:999px;background:#0A0A0A;color:#FFFFFF;font-size:14px;font-weight:600">Open WhatsApp again</a>
 <button type="button" onClick="{{reset}}" style="height:50px;padding:0 24px;border:1px solid #0A0A0A;border-radius:999px;background:transparent;cursor:pointer;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;color:#0A0A0A">Book something else</button>
 </div>
 </sc-if>
@@ -156,6 +158,23 @@ class Component extends DCLogic {
         return { label: o.l, sub: o.s || '', on: on, bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#0A0A0A' : '#FFFFFF', border: on ? '#FFFFFF' : 'rgba(255,255,255,.24)', pick: pick(key, o.v) };
       };
     };
+    // Bookings open a WhatsApp chat with this number (country code first, digits only).
+    var WHATSAPP = '251947999933';
+    var phone = (s.phone || '').replace(/\D/g, '').replace(/^(00)?251/, '').replace(/^0/, '');
+    var waUrl = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent([
+      'Hello Jenboro, I would like to book a visit.',
+      '',
+      'Name: ' + (s.name || ''),
+      'Phone: +251 ' + phone,
+      'Service: ' + svc,
+      'When: ' + day + ', ' + time
+    ].join('\n'));
+    var missing = [];
+    if (!s.name) missing.push('your name');
+    if (!/^[79]\d{8}$/.test(phone)) missing.push('a correct phone number (9 digits after +251)');
+    if (!svc) missing.push('a service');
+    if (!day) missing.push('a day');
+    if (!time) missing.push('a time');
     return {
       done: filled,
       pct: (filled * 25) + '%',
@@ -167,8 +186,17 @@ class Component extends DCLogic {
       ].map(mk('svc', svc)),
       days: [{ v: 'Today', l: 'Today' }, { v: 'Tomorrow', l: 'Tomorrow' }, { v: 'This week', l: 'This week' }].map(mk('day', day)),
       times: [{ v: 'morning', l: 'Morning', s: '6 – 12' }, { v: 'afternoon', l: 'Afternoon', s: '12 – 4' }, { v: 'evening', l: 'Evening', s: '4 – 10' }].map(mk('time', time)),
-      submit: function (e) { if (e && e.preventDefault) e.preventDefault(); self.setState({ sent: true }); },
-      reset: function () { self.setState({ sent: false, svc: '', day: '', time: '', name: '', phone: '' }); },
+      submit: function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        if (missing.length) { self.setState({ tried: true }); return; }
+        self.setState({ sent: true });
+        // Some in-app browsers (TikTok, Facebook) block new tabs: open it in this one instead.
+        var w = window.open(waUrl, '_blank');
+        if (w) w.opener = null; else window.location.href = waUrl;
+      },
+      waUrl: waUrl,
+      error: s.tried && missing.length ? 'Please add ' + missing.join(', ') + '.' : '',
+      reset: function () { self.setState({ sent: false, tried: false, svc: '', day: '', time: '', name: '', phone: '' }); },
       sent: !!s.sent,
       notSent: !s.sent,
       summary: (svc || 'Your visit') + (day ? ', ' + day.toLowerCase() : '') + (time ? ' ' + time : '') + '.'
