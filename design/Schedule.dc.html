@@ -72,7 +72,7 @@ ul,ol{padding:0;list-style:none}
 <div style="display:flex;flex-direction:column;gap:6px"><span class="d" style="font-size:24px;letter-spacing:-.02em">{{x.time}}</span><span class="lbl" style="font-size:9px;color:#8A8A8A">{{x.len}}</span></div>
 <div style="display:flex;flex-direction:column;gap:5px;min-width:0">
 <span class="d" style="font-size:18px;letter-spacing:0">{{x.name}}</span>
-<span style="font-size:13px;color:#BDBDBD">{{x.coach}} · {{x.room}}</span>
+<span style="font-size:13px;color:#BDBDBD">{{x.room}}</span>
 <sc-if value="{{x.student}}" hint-placeholder-val="{{false}}"><span class="lbl" style="font-size:9px;color:#C9A24A">Student Pass OK</span></sc-if>
 </div>
 <a class="btn btn-line" href="Contact.dc.html" style="height:44px;display:flex;align-items:center;padding:0 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;font-size:13px;font-weight:600">Book</a>
@@ -98,7 +98,7 @@ ul,ol{padding:0;list-style:none}
 
 <section style="background:#FFFFFF;color:#0A0A0A;padding:44px 20px;display:flex;flex-direction:column;gap:14px">
 <h2 class="s" style="font-size:44px">Can’t find a time?</h2>
-<p style="font-size:15px;line-height:1.6;color:#4A4A4A">The gym floor is open all day. Message us for a private session with a coach.</p>
+<p style="font-size:15px;line-height:1.6;color:#4A4A4A">The gym is open 24/7. Message us for a private session with a coach.</p>
 <a class="btn" href="Contact.dc.html" style="height:56px;display:flex;align-items:center;justify-content:center;background:#0A0A0A;color:#FFFFFF;border-radius:999px;font-size:15px;font-weight:600">Book a visit</a>
 </section>
 
@@ -117,23 +117,23 @@ class Component extends DCLogic {
     var shorts = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
     var S = function (time, h, type, name, len, room) { return { time: time, h: h, type: type, name: name, len: len, room: room }; };
     var week = [
-      [S('07:00', 7, 'gym', 'Strength', '60 min', 'Strength floor'), S('18:00', 18, 'boxing', 'Boxing', '60 min', 'Boxing corner'), S('19:15', 19, 'gym', 'Strength', '60 min', 'Strength floor')],
-      [S('07:00', 7, 'gym', 'Strength', '60 min', 'Strength floor'), S('17:00', 17, 'taekwondo', 'Taekwondo', '75 min', 'Studio'), S('19:00', 19, 'dance', 'Dance', '50 min', 'Studio')],
-      [S('07:00', 7, 'gym', 'Strength', '60 min', 'Strength floor'), S('18:00', 18, 'boxing', 'Boxing', '60 min', 'Boxing corner'), S('19:15', 19, 'gym', 'Strength', '60 min', 'Strength floor')],
-      [S('07:00', 7, 'gym', 'Strength', '60 min', 'Strength floor'), S('17:00', 17, 'taekwondo', 'Taekwondo', '75 min', 'Studio')],
-      [S('07:00', 7, 'gym', 'Strength', '60 min', 'Strength floor'), S('18:00', 18, 'boxing', 'Boxing', '60 min', 'Boxing corner'), S('19:00', 19, 'dance', 'Dance', '50 min', 'Studio')],
-      [S('09:00', 9, 'gym', 'Strength', '60 min', 'Strength floor'), S('17:00', 17, 'taekwondo', 'Taekwondo', '75 min', 'Studio')],
+      [S('07:00', 7, 'bicycle', 'Team Bicycle', '60 min', 'Studio'), S('18:00', 18, 'boxing', 'Boxing', '60 min', 'Boxing corner'), S('19:00', 19, 'aerobics', 'Aerobics', '60 min', 'Studio')],
+      [S('07:00', 7, 'aerobics', 'Aerobics', '60 min', 'Studio'), S('17:00', 17, 'taekwondo', 'Taekwondo', '75 min', 'Studio'), S('19:00', 19, 'dance', 'Dance', '50 min', 'Studio')],
+      [S('07:00', 7, 'bicycle', 'Team Bicycle', '60 min', 'Studio'), S('18:00', 18, 'boxing', 'Boxing', '60 min', 'Boxing corner'), S('19:00', 19, 'aerobics', 'Aerobics', '60 min', 'Studio')],
+      [S('07:00', 7, 'aerobics', 'Aerobics', '60 min', 'Studio'), S('17:00', 17, 'taekwondo', 'Taekwondo', '75 min', 'Studio')],
+      [S('07:00', 7, 'bicycle', 'Team Bicycle', '60 min', 'Studio'), S('18:00', 18, 'boxing', 'Boxing', '60 min', 'Boxing corner'), S('19:00', 19, 'dance', 'Dance', '50 min', 'Studio')],
+      [S('09:00', 9, 'aerobics', 'Aerobics', '60 min', 'Studio'), S('17:00', 17, 'taekwondo', 'Taekwondo', '75 min', 'Studio')],
       []
     ];
     var list = week[day].filter(function (x) { return filter === 'all' || x.type === filter; });
-    var label = { all: 'All', gym: 'Gym', boxing: 'Boxing', taekwondo: 'Taekwondo', dance: 'Dance' };
+    var label = { all: 'All', bicycle: 'Team Bicycle', aerobics: 'Aerobics', boxing: 'Boxing', taekwondo: 'Taekwondo', dance: 'Dance' };
     return {
       days: shorts.map(function (d, i) {
         var on = i === day;
         return { short: d, on: on, bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#0A0A0A' : '#FFFFFF', border: on ? '#FFFFFF' : 'rgba(255,255,255,.18)',
           dot: week[i].length ? (on ? '#8A6D22' : '#C9A24A') : 'transparent', pick: function () { self.setState({ day: i }); } };
       }),
-      filters: ['all', 'gym', 'boxing', 'taekwondo', 'dance'].map(function (k) {
+      filters: ['all', 'bicycle', 'aerobics', 'boxing', 'taekwondo', 'dance'].map(function (k) {
         var on = k === filter;
         return { label: label[k], on: on, bg: on ? '#C9A24A' : 'transparent', fg: on ? '#0A0A0A' : '#FFFFFF', border: on ? '#C9A24A' : 'rgba(255,255,255,.28)', pick: function () { self.setState({ filter: k }); } };
       }),
@@ -142,9 +142,9 @@ class Component extends DCLogic {
       hasSlots: list.length > 0,
       noSlots: list.length === 0,
       emptyTitle: week[day].length ? 'No ' + label[filter] + ' today.' : 'Rest day.',
-      emptyText: week[day].length ? 'Try another day, or switch the filter to All.' : 'No classes on Sunday. The gym floor is open [8 AM – 2 PM].',
+      emptyText: week[day].length ? 'Try another day, or switch the filter to All.' : 'No classes on Sunday. The gym is open 24/7.',
       slots: list.map(function (x, i) {
-        return { time: x.time, len: x.len, name: x.name, room: x.room, coach: 'Coach [name]', student: x.h >= 16, delay: (i * 0.07).toFixed(2) + 's' };
+        return { time: x.time, len: x.len, name: x.name, room: x.room, student: x.h >= 16, delay: (i * 0.07).toFixed(2) + 's' };
       })
     };
   }
