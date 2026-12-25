@@ -30,6 +30,8 @@ ul,ol{padding:0;list-style:none}
 .mask{display:block;overflow:hidden;padding-bottom:.05em}
 .mask>span{display:block;animation:up 1s cubic-bezier(.7,0,.2,1) both}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.plans{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1279px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </helmet>
 <div style="background:#0A0A0A;color:#FFFFFF;font-family:'Inter','Noto Sans Ethiopic',system-ui,sans-serif;-webkit-font-smoothing:antialiased">
@@ -45,33 +47,46 @@ ul,ol{padding:0;list-style:none}
 </h1>
 </div>
 <div style="display:flex;flex-direction:column;gap:20px;max-width:390px">
-<p style="font-size:17px;line-height:1.6;color:#BDBDBD">All prices in ETB. No joining fee [confirm]. Pay at reception or by mobile money.</p>
+<p style="font-size:17px;line-height:1.6;color:#BDBDBD">All prices in ETB, VAT included. Valid from January 1, 2027.</p>
 <div role="group" aria-label="Package type" style="position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;border:1px solid rgba(255,255,255,.24);border-radius:999px;width:380px;max-width:100%">
 <span class="knob" aria-hidden="true" style="position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / 3);border-radius:999px;background:#C9A24A;transform:{{knob}}"></span>
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
-<button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="position:relative;height:50px;border:0;background:transparent;cursor:pointer;font-family:'Inter',sans-serif;font-size:15px;font-weight:600;transition:color .4s;color:{{t.fg}}">{{t.label}}</button>
+<button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="position:relative;height:50px;border:0;background:transparent;cursor:pointer;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;white-space:nowrap;padding:0;transition:color .4s;color:{{t.fg}}">{{t.label}}</button>
 </sc-for>
 </div>
 </div>
 </section>
 
 <section style="max-width:1824px;margin:0 auto;padding:24px clamp(20px,4vw,48px) 100px">
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:20px;align-items:stretch">
+<sc-if value="{{isPlans}}" hint-placeholder-val="{{true}}">
+<div class="plans" style="display:grid;gap:20px;align-items:stretch">
 <sc-for list="{{plans}}" as="p" hint-placeholder-count="3">
-<article class="lift cin" style="position:relative;display:flex;flex-direction:column;gap:26px;min-height:560px;box-sizing:border-box;padding:40px;background:{{p.bg}};color:{{p.fg}};border:1px solid {{p.border}};animation-delay:{{p.delay}}">
-<sc-if value="{{p.featured}}" hint-placeholder-val="{{false}}"><span class="lbl" style="position:absolute;top:0;right:28px;transform:translateY(-50%);height:30px;display:inline-flex;align-items:center;padding:0 14px;background:#C9A24A;color:#0A0A0A;font-size:11px;font-weight:700">Most popular</span></sc-if>
+<article class="lift cin" style="position:relative;display:flex;flex-direction:column;gap:22px;box-sizing:border-box;padding:clamp(24px,2vw,40px);background:{{p.bg}};color:{{p.fg}};border:1px solid {{p.border}};animation-delay:{{p.delay}}">
+<sc-if value="{{p.featured}}" hint-placeholder-val="{{false}}"><span class="lbl" style="position:absolute;top:0;right:28px;transform:translateY(-50%);height:30px;display:inline-flex;align-items:center;padding:0 14px;background:#C9A24A;color:#0A0A0A;font-size:11px;font-weight:700">Full access</span></sc-if>
 <div style="display:flex;align-items:baseline;justify-content:space-between"><span class="lbl" style="font-size:11px;color:{{p.muted}}">{{p.kind}}</span><span class="s" style="font-size:44px;color:{{p.dash}}">{{p.n}}</span></div>
-<h2 class="d" style="font-size:36px;line-height:.95">{{p.name}}</h2>
-<p style="display:flex;align-items:baseline;gap:10px;padding-bottom:26px;border-bottom:1px solid {{p.line}}"><span style="font-family:'Archivo',sans-serif;font-stretch:110%;font-size:46px;font-weight:700;letter-spacing:-.03em">[ETB ____]</span><span style="font-size:15px;color:{{p.muted}}">{{p.per}}</span></p>
-<ul style="display:flex;flex-direction:column;gap:14px;font-size:16px;flex:1">
-<sc-for list="{{p.items}}" as="it" hint-placeholder-count="4">
-<li style="display:flex;align-items:center;gap:14px"><span style="flex:none;width:16px;height:1px;background:{{p.dash}}"></span>{{it}}</li>
+<h2 class="d" style="font-size:clamp(24px,1.8vw,34px);line-height:1;min-height:2em">{{p.name}}</h2>
+<p style="font-size:15px;line-height:1.5;color:{{p.muted}}">{{p.incl}}</p>
+<ul style="display:flex;flex-direction:column;flex:1">
+<sc-for list="{{p.rows}}" as="r" hint-placeholder-count="4">
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 0;border-top:1px solid {{p.line}}"><span style="font-size:14px;font-weight:600;white-space:nowrap">{{r.term}}</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:24px;font-weight:700;letter-spacing:-.02em">{{r.price}} <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:{{p.muted}}">ETB</span></span></li>
 </sc-for>
 </ul>
 <a class="btn {{p.btnClass}}" href="ContactDesktop.dc.html" style="height:56px;display:flex;align-items:center;justify-content:center;background:{{p.btnBg}};color:#FFFFFF;border:1px solid {{p.btnBorder}};font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Choose this</a>
 </article>
 </sc-for>
 </div>
+</sc-if>
+<sc-if value="{{isDay}}" hint-placeholder-val="{{false}}">
+<ul style="border-top:1px solid rgba(255,255,255,.14)">
+<sc-for list="{{dayUse}}" as="d" hint-placeholder-count="5">
+<li style="display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:16px 40px;align-items:center;padding:28px 0;border-bottom:1px solid rgba(255,255,255,.14)">
+<div style="display:flex;flex-direction:column;gap:8px"><h2 class="d" style="font-size:26px;letter-spacing:0;line-height:1.1">{{d.name}}</h2><span style="font-size:15px;color:#BDBDBD">{{d.note}}</span></div>
+<span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:32px;font-weight:700;letter-spacing:-.02em">{{d.price}} <span style="font-family:'Inter',sans-serif;font-size:12px;font-weight:600;letter-spacing:0;color:#8A8A8A">ETB</span></span>
+<a class="btn btn-line" href="ContactDesktop.dc.html" style="height:48px;display:flex;align-items:center;padding:0 24px;border:1px solid rgba(255,255,255,.35);border-radius:999px;font-size:14px;font-weight:600">Book</a>
+</li>
+</sc-for>
+</ul>
+</sc-if>
 </section>
 
 <section style="max-width:1824px;margin:0 auto;padding:0 clamp(20px,4vw,48px) 100px">
@@ -103,33 +118,46 @@ class Component extends DCLogic {
   renderVals() {
     var s = this.state || {};
     var self = this;
-    var tab = s.tab || this.props.start || 'gym';
+    var tab = s.tab || this.props.start || 'new';
+    // Jenboro price list, valid from January 1, 2027. ETB, VAT included. Prices: 1 month, 3 months, 6 months, 1 year.
+    var full = 'Gym + Spa · Team Bicycle, Aerobics';
+    var offPeak = 'Hours 4–10 · Gym + Steam & Sauna';
     var data = {
-      gym: [
-        { kind: 'Gym', name: 'Monthly', per: '/ month', items: ['Full gym floor, every day', 'Group classes [confirm]', 'Lockers and hot showers', 'Starter plan with a coach'] },
-        { kind: 'Gym', name: '3 Months', per: '/ 3 months', featured: true, items: ['Everything in Monthly', 'Better price per month', 'Body check every 4 weeks', 'Freeze up to [7] days'] },
-        { kind: 'Gym · ages 16–20', name: 'Student Pass', per: '/ month', items: ['Evenings, 4 PM – 10 PM', 'Full gym floor access', 'Bring your student ID', 'Ages 16 to 20'] }
+      new: [
+        { name: 'Full Package', incl: full, featured: true, prices: ['16,900', '46,800', '67,600', '115,700'] },
+        { name: 'Off-Peak Hours', incl: offPeak, prices: ['13,000', '36,000', '52,000', '89,000'] },
+        { name: 'Ladies & Residence', incl: full, prices: ['15,210', '42,120', '60,840', '104,130'] },
+        { name: 'Couple Package', incl: full, prices: ['30,420', '84,240', '121,680', '208,260'] }
       ],
-      spa: [
-        { kind: 'Spa', name: 'Moroccan Bath', per: '/ visit', items: ['Steam, scrub, massage, rest', 'About [75] minutes', 'Robe, towel and tea', 'Book same day'] },
-        { kind: 'Spa', name: 'Bath + Massage', per: '/ visit', featured: true, items: ['Full Moroccan ritual', 'Extra [30] min massage', 'Private room [confirm]', 'Best after training'] },
-        { kind: 'Spa', name: '4-Visit Card', per: '/ 4 visits', items: ['4 Moroccan bath rituals', 'Use within [2] months', 'Share with family [confirm]', 'Lower price per visit'] }
+      loyalty: [
+        { name: 'Full Package', incl: full, featured: true, prices: ['14,950', '41,400', '59,800', '102,350'] },
+        { name: 'Off-Peak Hours', incl: offPeak, prices: ['13,000', '36,000', '52,000', '89,000'] },
+        { name: 'Ladies & Residence', incl: full, prices: ['13,455', '37,260', '53,820', '92,115'] },
+        { name: 'Couple Package', incl: full, prices: ['26,910', '74,520', '107,640', '184,230'] }
       ],
-      combo: [
-        { kind: 'Gym + Spa', name: 'Train & Recover', per: '/ month', featured: true, items: ['Full gym and classes', '[2] Moroccan bath rituals', '[1] massage a month', 'Priority spa booking'] },
-        { kind: 'Gym + Spa', name: 'Combo · 3 Months', per: '/ 3 months', items: ['Everything in the combo', '[6] rituals over 3 months', 'Best price per month', 'Freeze up to [14] days'] }
-      ]
+      day: []
     };
-    var keys = ['gym', 'spa', 'combo'];
+    var dayUse = [
+      { name: 'Gym Day Use with Spa', note: '2 hours', price: '2,500' },
+      { name: 'Member Guest', note: '2 hours', price: '1,120' },
+      { name: 'Walk-in Personal Trainer', note: '1 hour', price: '700' },
+      { name: 'Steam & Sauna · Weekday', note: 'Monday – Thursday · 2 hours', price: '1,800' },
+      { name: 'Steam & Sauna · Weekend & Holiday', note: '2 hours', price: '2,200' }
+    ];
+    var terms = ['1 month', '3 months', '6 months', '1 year'];
+    var keys = ['new', 'loyalty', 'day'];
     return {
       knob: 'translateX(' + (keys.indexOf(tab) * 100) + '%)',
-      tabs: [['gym', 'Gym'], ['spa', 'Spa'], ['combo', 'Combo']].map(function (t) {
+      tabs: [['new', 'New member'], ['loyalty', 'Loyalty'], ['day', 'Day use']].map(function (t) {
         var on = t[0] === tab;
         return { label: t[1], on: on, fg: on ? '#0A0A0A' : '#FFFFFF', pick: function () { self.setState({ tab: t[0] }); } };
       }),
+      isDay: tab === 'day',
+      isPlans: tab !== 'day',
+      dayUse: dayUse,
       plans: data[tab].map(function (p, i) {
         var f = !!p.featured;
-        return { kind: p.kind, name: p.name, per: p.per, items: p.items, featured: f, n: '0' + (i + 1), delay: (i * 0.1).toFixed(2) + 's',
+        return { kind: tab === 'loyalty' ? 'Loyalty rate' : 'New member', name: p.name, incl: p.incl, rows: p.prices.map(function (v, k) { return { term: terms[k], price: v }; }), featured: f, n: '0' + (i + 1), delay: (i * 0.1).toFixed(2) + 's',
           bg: f ? '#FFFFFF' : 'transparent', fg: f ? '#0A0A0A' : '#FFFFFF', border: f ? '#FFFFFF' : 'rgba(255,255,255,.16)',
           muted: f ? '#4A4A4A' : '#8A8A8A', line: f ? '#E2E2DF' : 'rgba(255,255,255,.14)', dash: f ? '#8A6D22' : '#C9A24A',
           btnBg: f ? '#0A0A0A' : 'transparent', btnBorder: f ? '#0A0A0A' : 'rgba(255,255,255,.35)', btnClass: f ? 'btn-ink' : 'btn-line' };

@@ -44,12 +44,12 @@ const SITE = {
   packages: {
     desktop: 'PackagesDesktop', mobile: 'Packages',
     title: 'Packages & Prices — Jenboro Gym & Spa',
-    description: 'Monthly, 3-month, Student Pass and Gym + Spa combo packages at Jenboro Gym & Spa, Addis Ababa.'
+    description: 'Full, Off-Peak, Ladies & Residence and Couple packages, loyalty rates and day use prices at Jenboro Gym & Spa, Addis Ababa.'
   },
   schedule: {
     desktop: 'ScheduleDesktop', mobile: 'Schedule',
     title: 'Weekly Schedule — Jenboro Gym & Spa',
-    description: 'The weekly class schedule at Jenboro: strength, boxing, taekwondo and dance, morning and evening.'
+    description: 'The weekly class schedule at Jenboro: team bicycle, aerobics, boxing, taekwondo and dance. The gym is open 24/7.'
   },
   gallery: {
     desktop: 'GalleryDesktop', mobile: 'Gallery',

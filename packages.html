@@ -5,12 +5,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Packages &amp; Prices — Jenboro Gym &amp; Spa</title>
-<meta name="description" content="Monthly, 3-month, Student Pass and Gym + Spa combo packages at Jenboro Gym &amp; Spa, Addis Ababa.">
+<meta name="description" content="Full, Off-Peak, Ladies &amp; Residence and Couple packages, loyalty rates and day use prices at Jenboro Gym &amp; Spa, Addis Ababa.">
 <meta name="theme-color" content="#05070C">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jenboro Gym &amp; Spa">
 <meta property="og:title" content="Packages &amp; Prices — Jenboro Gym &amp; Spa">
-<meta property="og:description" content="Monthly, 3-month, Student Pass and Gym + Spa combo packages at Jenboro Gym &amp; Spa, Addis Ababa.">
+<meta property="og:description" content="Full, Off-Peak, Ladies &amp; Residence and Couple packages, loyalty rates and day use prices at Jenboro Gym &amp; Spa, Addis Ababa.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,6 +54,8 @@ ul:where([data-dc="PackagesDesktop"],[data-dc="PackagesDesktop"] *),ol:where([da
 .mask:where([data-dc="PackagesDesktop"],[data-dc="PackagesDesktop"] *){display:block;overflow:hidden;padding-bottom:.05em}
 .mask:where([data-dc="PackagesDesktop"],[data-dc="PackagesDesktop"] *)>span{display:block;animation:PackagesDesktop__up 1s cubic-bezier(.7,0,.2,1) both}
 @media (prefers-reduced-motion:reduce){*:where([data-dc="PackagesDesktop"],[data-dc="PackagesDesktop"] *){animation:none!important;transition:none!important}}
+.plans:where([data-dc="PackagesDesktop"],[data-dc="PackagesDesktop"] *){grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1279px){.plans:where([data-dc="PackagesDesktop"],[data-dc="PackagesDesktop"] *){grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* DesktopNav */
 a:where([data-dc="DesktopNav"],[data-dc="DesktopNav"] *){color:inherit;text-decoration:none}
 .d:where([data-dc="DesktopNav"],[data-dc="DesktopNav"] *){font-family:'Archivo','Noto Sans Ethiopic',system-ui,sans-serif;font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:.02em;line-height:.9}
@@ -156,81 +158,103 @@ a:where([data-dc="StickyBar"],[data-dc="StickyBar"] *){color:inherit;text-decora
 </h1>
 </div>
 <div style="display:flex;flex-direction:column;gap:20px;max-width:390px">
-<p style="font-size:17px;line-height:1.6;color:#BDBDBD">All prices in ETB. No joining fee [confirm]. Pay at reception or by mobile money.</p>
+<p style="font-size:17px;line-height:1.6;color:#BDBDBD">All prices in ETB, VAT included. Valid from January 1, 2027.</p>
 <div role="group" aria-label="Package type" style="position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;border:1px solid rgba(255,255,255,.24);border-radius:999px;width:380px;max-width:100%">
 <span class="knob" aria-hidden="true" style="position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / 3);border-radius:999px;background:#C9A24A;transform:translateX(0%)"></span>
 
-<button type="button" aria-pressed="true" style="position:relative;height:50px;border:0;background:transparent;cursor:pointer;font-family:'Inter',sans-serif;font-size:15px;font-weight:600;transition:color .4s;color:#0A0A0A">Gym</button>
+<button type="button" aria-pressed="true" style="position:relative;height:50px;border:0;background:transparent;cursor:pointer;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;white-space:nowrap;padding:0;transition:color .4s;color:#0A0A0A">New member</button>
 
-<button type="button" aria-pressed="false" style="position:relative;height:50px;border:0;background:transparent;cursor:pointer;font-family:'Inter',sans-serif;font-size:15px;font-weight:600;transition:color .4s;color:#FFFFFF">Spa</button>
+<button type="button" aria-pressed="false" style="position:relative;height:50px;border:0;background:transparent;cursor:pointer;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;white-space:nowrap;padding:0;transition:color .4s;color:#FFFFFF">Loyalty</button>
 
-<button type="button" aria-pressed="false" style="position:relative;height:50px;border:0;background:transparent;cursor:pointer;font-family:'Inter',sans-serif;font-size:15px;font-weight:600;transition:color .4s;color:#FFFFFF">Combo</button>
+<button type="button" aria-pressed="false" style="position:relative;height:50px;border:0;background:transparent;cursor:pointer;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;white-space:nowrap;padding:0;transition:color .4s;color:#FFFFFF">Day use</button>
 
 </div>
 </div>
 </section>
 
 <section style="max-width:1824px;margin:0 auto;padding:24px clamp(20px,4vw,48px) 100px">
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:20px;align-items:stretch">
 
-<article class="lift cin" style="position:relative;display:flex;flex-direction:column;gap:26px;min-height:560px;box-sizing:border-box;padding:40px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,.16);animation-delay:0.00s">
+<div class="plans" style="display:grid;gap:20px;align-items:stretch">
 
-<div style="display:flex;align-items:baseline;justify-content:space-between"><span class="lbl" style="font-size:11px;color:#8A8A8A">Gym</span><span class="s" style="font-size:44px;color:#C9A24A">01</span></div>
-<h2 class="d" style="font-size:36px;line-height:.95">Monthly</h2>
-<p style="display:flex;align-items:baseline;gap:10px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.14)"><span style="font-family:'Archivo',sans-serif;font-stretch:110%;font-size:46px;font-weight:700;letter-spacing:-.03em">[ETB ____]</span><span style="font-size:15px;color:#8A8A8A">/ month</span></p>
-<ul style="display:flex;flex-direction:column;gap:14px;font-size:16px;flex:1">
+<article class="lift cin" style="position:relative;display:flex;flex-direction:column;gap:22px;box-sizing:border-box;padding:clamp(24px,2vw,40px);background:#FFFFFF;color:#0A0A0A;border:1px solid #FFFFFF;animation-delay:0.00s">
+<span class="lbl" style="position:absolute;top:0;right:28px;transform:translateY(-50%);height:30px;display:inline-flex;align-items:center;padding:0 14px;background:#C9A24A;color:#0A0A0A;font-size:11px;font-weight:700">Full access</span>
+<div style="display:flex;align-items:baseline;justify-content:space-between"><span class="lbl" style="font-size:11px;color:#4A4A4A">New member</span><span class="s" style="font-size:44px;color:#8A6D22">01</span></div>
+<h2 class="d" style="font-size:clamp(24px,1.8vw,34px);line-height:1;min-height:2em">Full Package</h2>
+<p style="font-size:15px;line-height:1.5;color:#4A4A4A">Gym + Spa · Team Bicycle, Aerobics</p>
+<ul style="display:flex;flex-direction:column;flex:1">
 
-<li style="display:flex;align-items:center;gap:14px"><span style="flex:none;width:16px;height:1px;background:#C9A24A"></span>Full gym floor, every day</li>
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 0;border-top:1px solid #E2E2DF"><span style="font-size:14px;font-weight:600;white-space:nowrap">1 month</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:24px;font-weight:700;letter-spacing:-.02em">16,900 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#4A4A4A">ETB</span></span></li>
 
-<li style="display:flex;align-items:center;gap:14px"><span style="flex:none;width:16px;height:1px;background:#C9A24A"></span>Group classes [confirm]</li>
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 0;border-top:1px solid #E2E2DF"><span style="font-size:14px;font-weight:600;white-space:nowrap">3 months</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:24px;font-weight:700;letter-spacing:-.02em">46,800 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#4A4A4A">ETB</span></span></li>
 
-<li style="display:flex;align-items:center;gap:14px"><span style="flex:none;width:16px;height:1px;background:#C9A24A"></span>Lockers and hot showers</li>
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 0;border-top:1px solid #E2E2DF"><span style="font-size:14px;font-weight:600;white-space:nowrap">6 months</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:24px;font-weight:700;letter-spacing:-.02em">67,600 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#4A4A4A">ETB</span></span></li>
 
-<li style="display:flex;align-items:center;gap:14px"><span style="flex:none;width:16px;height:1px;background:#C9A24A"></span>Starter plan with a coach</li>
-
-</ul>
-<a class="btn btn-line" href="contact.html" style="height:56px;display:flex;align-items:center;justify-content:center;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,.35);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Choose this</a>
-</article>
-
-<article class="lift cin" style="position:relative;display:flex;flex-direction:column;gap:26px;min-height:560px;box-sizing:border-box;padding:40px;background:#FFFFFF;color:#0A0A0A;border:1px solid #FFFFFF;animation-delay:0.10s">
-<span class="lbl" style="position:absolute;top:0;right:28px;transform:translateY(-50%);height:30px;display:inline-flex;align-items:center;padding:0 14px;background:#C9A24A;color:#0A0A0A;font-size:11px;font-weight:700">Most popular</span>
-<div style="display:flex;align-items:baseline;justify-content:space-between"><span class="lbl" style="font-size:11px;color:#4A4A4A">Gym</span><span class="s" style="font-size:44px;color:#8A6D22">02</span></div>
-<h2 class="d" style="font-size:36px;line-height:.95">3 Months</h2>
-<p style="display:flex;align-items:baseline;gap:10px;padding-bottom:26px;border-bottom:1px solid #E2E2DF"><span style="font-family:'Archivo',sans-serif;font-stretch:110%;font-size:46px;font-weight:700;letter-spacing:-.03em">[ETB ____]</span><span style="font-size:15px;color:#4A4A4A">/ 3 months</span></p>
-<ul style="display:flex;flex-direction:column;gap:14px;font-size:16px;flex:1">
-
-<li style="display:flex;align-items:center;gap:14px"><span style="flex:none;width:16px;height:1px;background:#8A6D22"></span>Everything in Monthly</li>
-
-<li style="display:flex;align-items:center;gap:14px"><span style="flex:none;width:16px;height:1px;background:#8A6D22"></span>Better price per month</li>
-
-<li style="display:flex;align-items:center;gap:14px"><span style="flex:none;width:16px;height:1px;background:#8A6D22"></span>Body check every 4 weeks</li>
-
-<li style="display:flex;align-items:center;gap:14px"><span style="flex:none;width:16px;height:1px;background:#8A6D22"></span>Freeze up to [7] days</li>
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 0;border-top:1px solid #E2E2DF"><span style="font-size:14px;font-weight:600;white-space:nowrap">1 year</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:24px;font-weight:700;letter-spacing:-.02em">115,700 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#4A4A4A">ETB</span></span></li>
 
 </ul>
 <a class="btn btn-ink" href="contact.html" style="height:56px;display:flex;align-items:center;justify-content:center;background:#0A0A0A;color:#FFFFFF;border:1px solid #0A0A0A;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Choose this</a>
 </article>
 
-<article class="lift cin" style="position:relative;display:flex;flex-direction:column;gap:26px;min-height:560px;box-sizing:border-box;padding:40px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,.16);animation-delay:0.20s">
+<article class="lift cin" style="position:relative;display:flex;flex-direction:column;gap:22px;box-sizing:border-box;padding:clamp(24px,2vw,40px);background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,.16);animation-delay:0.10s">
 
-<div style="display:flex;align-items:baseline;justify-content:space-between"><span class="lbl" style="font-size:11px;color:#8A8A8A">Gym · ages 16–20</span><span class="s" style="font-size:44px;color:#C9A24A">03</span></div>
-<h2 class="d" style="font-size:36px;line-height:.95">Student Pass</h2>
-<p style="display:flex;align-items:baseline;gap:10px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.14)"><span style="font-family:'Archivo',sans-serif;font-stretch:110%;font-size:46px;font-weight:700;letter-spacing:-.03em">[ETB ____]</span><span style="font-size:15px;color:#8A8A8A">/ month</span></p>
-<ul style="display:flex;flex-direction:column;gap:14px;font-size:16px;flex:1">
+<div style="display:flex;align-items:baseline;justify-content:space-between"><span class="lbl" style="font-size:11px;color:#8A8A8A">New member</span><span class="s" style="font-size:44px;color:#C9A24A">02</span></div>
+<h2 class="d" style="font-size:clamp(24px,1.8vw,34px);line-height:1;min-height:2em">Off-Peak Hours</h2>
+<p style="font-size:15px;line-height:1.5;color:#8A8A8A">Hours 4–10 · Gym + Steam &amp; Sauna</p>
+<ul style="display:flex;flex-direction:column;flex:1">
 
-<li style="display:flex;align-items:center;gap:14px"><span style="flex:none;width:16px;height:1px;background:#C9A24A"></span>Evenings, 4 PM – 10 PM</li>
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 0;border-top:1px solid rgba(255,255,255,.14)"><span style="font-size:14px;font-weight:600;white-space:nowrap">1 month</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:24px;font-weight:700;letter-spacing:-.02em">13,000 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#8A8A8A">ETB</span></span></li>
 
-<li style="display:flex;align-items:center;gap:14px"><span style="flex:none;width:16px;height:1px;background:#C9A24A"></span>Full gym floor access</li>
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 0;border-top:1px solid rgba(255,255,255,.14)"><span style="font-size:14px;font-weight:600;white-space:nowrap">3 months</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:24px;font-weight:700;letter-spacing:-.02em">36,000 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#8A8A8A">ETB</span></span></li>
 
-<li style="display:flex;align-items:center;gap:14px"><span style="flex:none;width:16px;height:1px;background:#C9A24A"></span>Bring your student ID</li>
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 0;border-top:1px solid rgba(255,255,255,.14)"><span style="font-size:14px;font-weight:600;white-space:nowrap">6 months</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:24px;font-weight:700;letter-spacing:-.02em">52,000 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#8A8A8A">ETB</span></span></li>
 
-<li style="display:flex;align-items:center;gap:14px"><span style="flex:none;width:16px;height:1px;background:#C9A24A"></span>Ages 16 to 20</li>
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 0;border-top:1px solid rgba(255,255,255,.14)"><span style="font-size:14px;font-weight:600;white-space:nowrap">1 year</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:24px;font-weight:700;letter-spacing:-.02em">89,000 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#8A8A8A">ETB</span></span></li>
+
+</ul>
+<a class="btn btn-line" href="contact.html" style="height:56px;display:flex;align-items:center;justify-content:center;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,.35);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Choose this</a>
+</article>
+
+<article class="lift cin" style="position:relative;display:flex;flex-direction:column;gap:22px;box-sizing:border-box;padding:clamp(24px,2vw,40px);background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,.16);animation-delay:0.20s">
+
+<div style="display:flex;align-items:baseline;justify-content:space-between"><span class="lbl" style="font-size:11px;color:#8A8A8A">New member</span><span class="s" style="font-size:44px;color:#C9A24A">03</span></div>
+<h2 class="d" style="font-size:clamp(24px,1.8vw,34px);line-height:1;min-height:2em">Ladies &amp; Residence</h2>
+<p style="font-size:15px;line-height:1.5;color:#8A8A8A">Gym + Spa · Team Bicycle, Aerobics</p>
+<ul style="display:flex;flex-direction:column;flex:1">
+
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 0;border-top:1px solid rgba(255,255,255,.14)"><span style="font-size:14px;font-weight:600;white-space:nowrap">1 month</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:24px;font-weight:700;letter-spacing:-.02em">15,210 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#8A8A8A">ETB</span></span></li>
+
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 0;border-top:1px solid rgba(255,255,255,.14)"><span style="font-size:14px;font-weight:600;white-space:nowrap">3 months</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:24px;font-weight:700;letter-spacing:-.02em">42,120 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#8A8A8A">ETB</span></span></li>
+
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 0;border-top:1px solid rgba(255,255,255,.14)"><span style="font-size:14px;font-weight:600;white-space:nowrap">6 months</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:24px;font-weight:700;letter-spacing:-.02em">60,840 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#8A8A8A">ETB</span></span></li>
+
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 0;border-top:1px solid rgba(255,255,255,.14)"><span style="font-size:14px;font-weight:600;white-space:nowrap">1 year</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:24px;font-weight:700;letter-spacing:-.02em">104,130 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#8A8A8A">ETB</span></span></li>
+
+</ul>
+<a class="btn btn-line" href="contact.html" style="height:56px;display:flex;align-items:center;justify-content:center;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,.35);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Choose this</a>
+</article>
+
+<article class="lift cin" style="position:relative;display:flex;flex-direction:column;gap:22px;box-sizing:border-box;padding:clamp(24px,2vw,40px);background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,.16);animation-delay:0.30s">
+
+<div style="display:flex;align-items:baseline;justify-content:space-between"><span class="lbl" style="font-size:11px;color:#8A8A8A">New member</span><span class="s" style="font-size:44px;color:#C9A24A">04</span></div>
+<h2 class="d" style="font-size:clamp(24px,1.8vw,34px);line-height:1;min-height:2em">Couple Package</h2>
+<p style="font-size:15px;line-height:1.5;color:#8A8A8A">Gym + Spa · Team Bicycle, Aerobics</p>
+<ul style="display:flex;flex-direction:column;flex:1">
+
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 0;border-top:1px solid rgba(255,255,255,.14)"><span style="font-size:14px;font-weight:600;white-space:nowrap">1 month</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:24px;font-weight:700;letter-spacing:-.02em">30,420 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#8A8A8A">ETB</span></span></li>
+
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 0;border-top:1px solid rgba(255,255,255,.14)"><span style="font-size:14px;font-weight:600;white-space:nowrap">3 months</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:24px;font-weight:700;letter-spacing:-.02em">84,240 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#8A8A8A">ETB</span></span></li>
+
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 0;border-top:1px solid rgba(255,255,255,.14)"><span style="font-size:14px;font-weight:600;white-space:nowrap">6 months</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:24px;font-weight:700;letter-spacing:-.02em">121,680 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#8A8A8A">ETB</span></span></li>
+
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 0;border-top:1px solid rgba(255,255,255,.14)"><span style="font-size:14px;font-weight:600;white-space:nowrap">1 year</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:24px;font-weight:700;letter-spacing:-.02em">208,260 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#8A8A8A">ETB</span></span></li>
 
 </ul>
 <a class="btn btn-line" href="contact.html" style="height:56px;display:flex;align-items:center;justify-content:center;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,.35);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Choose this</a>
 </article>
 
 </div>
+
+
 </section>
 
 <section style="max-width:1824px;margin:0 auto;padding:0 clamp(20px,4vw,48px) 100px">
@@ -257,7 +281,7 @@ a:where([data-dc="StickyBar"],[data-dc="StickyBar"] *){color:inherit;text-decora
 <footer style="background:#0A0A0A;color:#BDBDBD;border-top:1px solid rgba(255,255,255,.14);padding:72px 0 0;overflow:hidden;font-family:'Inter','Noto Sans Ethiopic',system-ui,sans-serif" data-dc="DesktopFooter">
 <div style="max-width:1824px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:40px;font-size:15px">
 <div style="display:flex;flex-direction:column;gap:12px"><span class="lbl" style="color:#C9A24A">Visit</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Jenboro+Real+Estate+93+Mazoria+Bole+Bulbula+Addis+Ababa">Jenboro Real Estate, 1st Floor<br/>93 Mazoria, Bole Bulbula, Addis Ababa</a><a class="ul" href="tel:+251947999933" style="color:#FFFFFF">+251 947 999 933</a><a class="ul" href="tel:+251947999955" style="color:#FFFFFF">+251 947 999 955</a></div>
-<div style="display:flex;flex-direction:column;gap:12px"><span class="lbl" style="color:#C9A24A">Hours</span><span>Gym · Mon–Sat [6 AM – 10 PM]</span><span>Spa · Daily [9 AM – 9 PM]</span><span>Students · 4 PM – 10 PM</span></div>
+<div style="display:flex;flex-direction:column;gap:12px"><span class="lbl" style="color:#C9A24A">Hours</span><span>Gym · Open 24/7</span><span>Spa · Daily [9 AM – 9 PM]</span><span>Students · 4 PM – 10 PM</span></div>
 <nav aria-label="Footer" style="display:flex;flex-direction:column;gap:12px"><span class="lbl" style="color:#C9A24A">Explore</span><a class="ul" href="gym.html">Gym &amp; Classes</a><a class="ul" href="spa.html">Spa &amp; Moroccan Bath</a><a class="ul" href="packages.html">Packages</a><a class="ul" href="schedule.html">Schedule</a></nav>
 <div style="display:flex;flex-direction:column;gap:12px"><span class="lbl" style="color:#C9A24A">Follow</span><a class="ul" href="https://www.tiktok.com/@jenborogymandspa">TikTok</a><a class="ul" href="https://www.facebook.com/61575104155504">Facebook</a><a class="ul" href="https://t.me/+251947999933">Telegram</a></div>
 </div>
@@ -294,80 +318,100 @@ a:where([data-dc="StickyBar"],[data-dc="StickyBar"] *){color:inherit;text-decora
 <span class="mask d" style="font-size:72px"><span>Pick</span></span>
 <span class="mask s" style="font-size:72px"><span style="animation-delay:.1s">your pace.</span></span>
 </h1>
-<p style="font-size:15px;line-height:1.6;color:#BDBDBD">All prices in ETB. No joining fee [confirm]. Pay at reception or by mobile money.</p>
+<p style="font-size:15px;line-height:1.6;color:#BDBDBD">All prices in ETB, VAT included. Valid from January 1, 2027.</p>
 </section>
 
 <div style="position:sticky;top:64px;z-index:5;padding:10px 20px 14px;background:#0A0A0A">
 <div role="group" aria-label="Package type" style="position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;border:1px solid rgba(255,255,255,.24);border-radius:999px">
 <span class="knob" aria-hidden="true" style="position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / 3);border-radius:999px;background:#C9A24A;transform:translateX(0%)"></span>
 
-<button type="button" aria-pressed="true" style="position:relative;height:48px;border:0;background:transparent;cursor:pointer;font-family:'Inter',sans-serif;font-size:15px;font-weight:600;transition:color .4s;color:#0A0A0A">Gym</button>
+<button type="button" aria-pressed="true" style="position:relative;height:48px;border:0;background:transparent;cursor:pointer;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;white-space:nowrap;padding:0;transition:color .4s;color:#0A0A0A">New member</button>
 
-<button type="button" aria-pressed="false" style="position:relative;height:48px;border:0;background:transparent;cursor:pointer;font-family:'Inter',sans-serif;font-size:15px;font-weight:600;transition:color .4s;color:#FFFFFF">Spa</button>
+<button type="button" aria-pressed="false" style="position:relative;height:48px;border:0;background:transparent;cursor:pointer;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;white-space:nowrap;padding:0;transition:color .4s;color:#FFFFFF">Loyalty</button>
 
-<button type="button" aria-pressed="false" style="position:relative;height:48px;border:0;background:transparent;cursor:pointer;font-family:'Inter',sans-serif;font-size:15px;font-weight:600;transition:color .4s;color:#FFFFFF">Combo</button>
+<button type="button" aria-pressed="false" style="position:relative;height:48px;border:0;background:transparent;cursor:pointer;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;white-space:nowrap;padding:0;transition:color .4s;color:#FFFFFF">Day use</button>
 
 </div>
 </div>
 
 <section style="padding:20px 20px 40px;display:flex;flex-direction:column;gap:18px">
 
-<article class="card" style="position:relative;display:flex;flex-direction:column;gap:18px;padding:26px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,.16);animation-delay:0.00s">
+<article class="card" style="position:relative;display:flex;flex-direction:column;gap:18px;padding:26px;background:#FFFFFF;color:#0A0A0A;border:1px solid #FFFFFF;animation-delay:0.00s">
+<span class="lbl" style="position:absolute;top:0;right:20px;transform:translateY(-50%);height:28px;display:inline-flex;align-items:center;padding:0 12px;background:#C9A24A;color:#0A0A0A;font-size:10px;font-weight:700">Full access</span>
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px"><span class="lbl" style="font-size:10px;color:#4A4A4A">New member</span><span class="s" style="font-size:34px;color:#8A6D22">01</span></div>
+<h2 class="d" style="font-size:32px;line-height:.95">Full Package</h2>
+<p style="font-size:14px;line-height:1.5;color:#4A4A4A">Gym + Spa · Team Bicycle, Aerobics</p>
+<ul style="display:flex;flex-direction:column;flex:1">
 
-<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px"><span class="lbl" style="font-size:10px;color:#8A8A8A">Gym</span><span class="s" style="font-size:34px;color:#C9A24A">01</span></div>
-<h2 class="d" style="font-size:32px;line-height:.95">Monthly</h2>
-<p style="display:flex;align-items:baseline;gap:8px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.14)"><span style="font-family:'Archivo',sans-serif;font-stretch:110%;font-size:40px;font-weight:700;letter-spacing:-.03em">[ETB ____]</span><span style="font-size:14px;color:#8A8A8A">/ month</span></p>
-<ul style="display:flex;flex-direction:column;gap:12px;font-size:15px">
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid #E2E2DF"><span style="font-size:13px;font-weight:600;white-space:nowrap">1 month</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:21px;font-weight:700;letter-spacing:-.02em">16,900 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#4A4A4A">ETB</span></span></li>
 
-<li style="display:flex;align-items:center;gap:12px"><span style="flex:none;width:14px;height:1px;background:#C9A24A"></span>Full gym floor, every day</li>
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid #E2E2DF"><span style="font-size:13px;font-weight:600;white-space:nowrap">3 months</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:21px;font-weight:700;letter-spacing:-.02em">46,800 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#4A4A4A">ETB</span></span></li>
 
-<li style="display:flex;align-items:center;gap:12px"><span style="flex:none;width:14px;height:1px;background:#C9A24A"></span>Group classes [confirm]</li>
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid #E2E2DF"><span style="font-size:13px;font-weight:600;white-space:nowrap">6 months</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:21px;font-weight:700;letter-spacing:-.02em">67,600 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#4A4A4A">ETB</span></span></li>
 
-<li style="display:flex;align-items:center;gap:12px"><span style="flex:none;width:14px;height:1px;background:#C9A24A"></span>Lockers and hot showers</li>
-
-<li style="display:flex;align-items:center;gap:12px"><span style="flex:none;width:14px;height:1px;background:#C9A24A"></span>Starter plan with a coach</li>
-
-</ul>
-<a class="btn btn-line" href="contact.html" style="height:54px;display:flex;align-items:center;justify-content:center;gap:10px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,.35);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Choose this</a>
-</article>
-
-<article class="card" style="position:relative;display:flex;flex-direction:column;gap:18px;padding:26px;background:#FFFFFF;color:#0A0A0A;border:1px solid #FFFFFF;animation-delay:0.08s">
-<span class="lbl" style="position:absolute;top:0;right:20px;transform:translateY(-50%);height:28px;display:inline-flex;align-items:center;padding:0 12px;background:#C9A24A;color:#0A0A0A;font-size:10px;font-weight:700">Most popular</span>
-<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px"><span class="lbl" style="font-size:10px;color:#4A4A4A">Gym</span><span class="s" style="font-size:34px;color:#8A6D22">02</span></div>
-<h2 class="d" style="font-size:32px;line-height:.95">3 Months</h2>
-<p style="display:flex;align-items:baseline;gap:8px;padding-bottom:18px;border-bottom:1px solid #E2E2DF"><span style="font-family:'Archivo',sans-serif;font-stretch:110%;font-size:40px;font-weight:700;letter-spacing:-.03em">[ETB ____]</span><span style="font-size:14px;color:#4A4A4A">/ 3 months</span></p>
-<ul style="display:flex;flex-direction:column;gap:12px;font-size:15px">
-
-<li style="display:flex;align-items:center;gap:12px"><span style="flex:none;width:14px;height:1px;background:#8A6D22"></span>Everything in Monthly</li>
-
-<li style="display:flex;align-items:center;gap:12px"><span style="flex:none;width:14px;height:1px;background:#8A6D22"></span>Better price per month</li>
-
-<li style="display:flex;align-items:center;gap:12px"><span style="flex:none;width:14px;height:1px;background:#8A6D22"></span>Body check every 4 weeks</li>
-
-<li style="display:flex;align-items:center;gap:12px"><span style="flex:none;width:14px;height:1px;background:#8A6D22"></span>Freeze up to [7] days</li>
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid #E2E2DF"><span style="font-size:13px;font-weight:600;white-space:nowrap">1 year</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:21px;font-weight:700;letter-spacing:-.02em">115,700 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#4A4A4A">ETB</span></span></li>
 
 </ul>
 <a class="btn btn-ink" href="contact.html" style="height:54px;display:flex;align-items:center;justify-content:center;gap:10px;background:#0A0A0A;color:#FFFFFF;border:1px solid #0A0A0A;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Choose this</a>
 </article>
 
-<article class="card" style="position:relative;display:flex;flex-direction:column;gap:18px;padding:26px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,.16);animation-delay:0.16s">
+<article class="card" style="position:relative;display:flex;flex-direction:column;gap:18px;padding:26px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,.16);animation-delay:0.08s">
 
-<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px"><span class="lbl" style="font-size:10px;color:#8A8A8A">Gym · ages 16–20</span><span class="s" style="font-size:34px;color:#C9A24A">03</span></div>
-<h2 class="d" style="font-size:32px;line-height:.95">Student Pass</h2>
-<p style="display:flex;align-items:baseline;gap:8px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.14)"><span style="font-family:'Archivo',sans-serif;font-stretch:110%;font-size:40px;font-weight:700;letter-spacing:-.03em">[ETB ____]</span><span style="font-size:14px;color:#8A8A8A">/ month</span></p>
-<ul style="display:flex;flex-direction:column;gap:12px;font-size:15px">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px"><span class="lbl" style="font-size:10px;color:#8A8A8A">New member</span><span class="s" style="font-size:34px;color:#C9A24A">02</span></div>
+<h2 class="d" style="font-size:32px;line-height:.95">Off-Peak Hours</h2>
+<p style="font-size:14px;line-height:1.5;color:#8A8A8A">Hours 4–10 · Gym + Steam &amp; Sauna</p>
+<ul style="display:flex;flex-direction:column;flex:1">
 
-<li style="display:flex;align-items:center;gap:12px"><span style="flex:none;width:14px;height:1px;background:#C9A24A"></span>Evenings, 4 PM – 10 PM</li>
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid rgba(255,255,255,.14)"><span style="font-size:13px;font-weight:600;white-space:nowrap">1 month</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:21px;font-weight:700;letter-spacing:-.02em">13,000 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#8A8A8A">ETB</span></span></li>
 
-<li style="display:flex;align-items:center;gap:12px"><span style="flex:none;width:14px;height:1px;background:#C9A24A"></span>Full gym floor access</li>
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid rgba(255,255,255,.14)"><span style="font-size:13px;font-weight:600;white-space:nowrap">3 months</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:21px;font-weight:700;letter-spacing:-.02em">36,000 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#8A8A8A">ETB</span></span></li>
 
-<li style="display:flex;align-items:center;gap:12px"><span style="flex:none;width:14px;height:1px;background:#C9A24A"></span>Bring your student ID</li>
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid rgba(255,255,255,.14)"><span style="font-size:13px;font-weight:600;white-space:nowrap">6 months</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:21px;font-weight:700;letter-spacing:-.02em">52,000 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#8A8A8A">ETB</span></span></li>
 
-<li style="display:flex;align-items:center;gap:12px"><span style="flex:none;width:14px;height:1px;background:#C9A24A"></span>Ages 16 to 20</li>
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid rgba(255,255,255,.14)"><span style="font-size:13px;font-weight:600;white-space:nowrap">1 year</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:21px;font-weight:700;letter-spacing:-.02em">89,000 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#8A8A8A">ETB</span></span></li>
 
 </ul>
 <a class="btn btn-line" href="contact.html" style="height:54px;display:flex;align-items:center;justify-content:center;gap:10px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,.35);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Choose this</a>
 </article>
+
+<article class="card" style="position:relative;display:flex;flex-direction:column;gap:18px;padding:26px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,.16);animation-delay:0.16s">
+
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px"><span class="lbl" style="font-size:10px;color:#8A8A8A">New member</span><span class="s" style="font-size:34px;color:#C9A24A">03</span></div>
+<h2 class="d" style="font-size:32px;line-height:.95">Ladies &amp; Residence</h2>
+<p style="font-size:14px;line-height:1.5;color:#8A8A8A">Gym + Spa · Team Bicycle, Aerobics</p>
+<ul style="display:flex;flex-direction:column;flex:1">
+
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid rgba(255,255,255,.14)"><span style="font-size:13px;font-weight:600;white-space:nowrap">1 month</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:21px;font-weight:700;letter-spacing:-.02em">15,210 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#8A8A8A">ETB</span></span></li>
+
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid rgba(255,255,255,.14)"><span style="font-size:13px;font-weight:600;white-space:nowrap">3 months</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:21px;font-weight:700;letter-spacing:-.02em">42,120 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#8A8A8A">ETB</span></span></li>
+
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid rgba(255,255,255,.14)"><span style="font-size:13px;font-weight:600;white-space:nowrap">6 months</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:21px;font-weight:700;letter-spacing:-.02em">60,840 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#8A8A8A">ETB</span></span></li>
+
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid rgba(255,255,255,.14)"><span style="font-size:13px;font-weight:600;white-space:nowrap">1 year</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:21px;font-weight:700;letter-spacing:-.02em">104,130 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#8A8A8A">ETB</span></span></li>
+
+</ul>
+<a class="btn btn-line" href="contact.html" style="height:54px;display:flex;align-items:center;justify-content:center;gap:10px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,.35);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Choose this</a>
+</article>
+
+<article class="card" style="position:relative;display:flex;flex-direction:column;gap:18px;padding:26px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,.16);animation-delay:0.24s">
+
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px"><span class="lbl" style="font-size:10px;color:#8A8A8A">New member</span><span class="s" style="font-size:34px;color:#C9A24A">04</span></div>
+<h2 class="d" style="font-size:32px;line-height:.95">Couple Package</h2>
+<p style="font-size:14px;line-height:1.5;color:#8A8A8A">Gym + Spa · Team Bicycle, Aerobics</p>
+<ul style="display:flex;flex-direction:column;flex:1">
+
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid rgba(255,255,255,.14)"><span style="font-size:13px;font-weight:600;white-space:nowrap">1 month</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:21px;font-weight:700;letter-spacing:-.02em">30,420 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#8A8A8A">ETB</span></span></li>
+
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid rgba(255,255,255,.14)"><span style="font-size:13px;font-weight:600;white-space:nowrap">3 months</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:21px;font-weight:700;letter-spacing:-.02em">84,240 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#8A8A8A">ETB</span></span></li>
+
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid rgba(255,255,255,.14)"><span style="font-size:13px;font-weight:600;white-space:nowrap">6 months</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:21px;font-weight:700;letter-spacing:-.02em">121,680 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#8A8A8A">ETB</span></span></li>
+
+<li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid rgba(255,255,255,.14)"><span style="font-size:13px;font-weight:600;white-space:nowrap">1 year</span><span style="white-space:nowrap;font-family:'Archivo',sans-serif;font-stretch:110%;font-size:21px;font-weight:700;letter-spacing:-.02em">208,260 <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#8A8A8A">ETB</span></span></li>
+
+</ul>
+<a class="btn btn-line" href="contact.html" style="height:54px;display:flex;align-items:center;justify-content:center;gap:10px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,.35);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Choose this</a>
+</article>
+
 
 </section>
 
@@ -390,7 +434,7 @@ a:where([data-dc="StickyBar"],[data-dc="StickyBar"] *){color:inherit;text-decora
 <p style="margin:0;font-size:22px;line-height:1.3;font-weight:500;letter-spacing:-.02em;color:#FFFFFF">Train hard. Recover deep.<br/><span style="color:#8A8A8A">Gym, classes, spa and Moroccan bath under one roof.</span></p>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;font-size:14px;line-height:1.5">
 <div style="display:flex;flex-direction:column;gap:6px"><span class="lbl" style="color:#C9A24A">Visit</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Jenboro+Real+Estate+93+Mazoria+Bole+Bulbula+Addis+Ababa">Jenboro Real Estate, 1st Floor, 93 Mazoria, Bole Bulbula</a><a href="tel:+251947999933" style="color:#FFFFFF">+251 947 999 933</a><a href="tel:+251947999955" style="color:#FFFFFF">+251 947 999 955</a></div>
-<div style="display:flex;flex-direction:column;gap:6px"><span class="lbl" style="color:#C9A24A">Hours</span><span>Gym · [6 AM – 10 PM]</span><span>Spa · [9 AM – 9 PM]</span><span>Students · 4 – 10 PM</span></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span class="lbl" style="color:#C9A24A">Hours</span><span>Gym · Open 24/7</span><span>Spa · [9 AM – 9 PM]</span><span>Students · 4 – 10 PM</span></div>
 </div>
 <nav aria-label="Footer" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;font-size:15px;font-weight:500;color:#FFFFFF;border-top:1px solid rgba(255,255,255,.14)">
 <a href="gym.html" style="min-height:44px;display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.08)">Gym &amp; Classes</a>

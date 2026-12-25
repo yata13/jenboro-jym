@@ -131,7 +131,7 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0}
 <span class="lbl" style="position:absolute;left:16px;bottom:16px;font-size:9px;color:#6B6B6B">Map embed · B&amp;W style</span>
 </div>
 <dl style="display:flex;flex-direction:column;border-top:1px solid #0A0A0A">
-<div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #E2E2DF;font-size:14px"><dt style="font-weight:600">Gym</dt><dd style="color:#4A4A4A">Mon–Sat [6 AM – 10 PM] · Sun [8 AM – 2 PM]</dd></div>
+<div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #E2E2DF;font-size:14px"><dt style="font-weight:600">Gym</dt><dd style="color:#4A4A4A">Open 24/7</dd></div>
 <div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #E2E2DF;font-size:14px"><dt style="font-weight:600">Spa &amp; Bath</dt><dd style="color:#4A4A4A">Daily [9 AM – 9 PM]</dd></div>
 <div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0;font-size:14px"><dt style="font-weight:600">Students</dt><dd style="color:#4A4A4A">4 PM – 10 PM</dd></div>
 </dl>
@@ -181,8 +181,8 @@ class Component extends DCLogic {
       setName: function (e) { self.setState({ name: (e.target.value || '').trim() }); },
       setPhone: function (e) { self.setState({ phone: (e.target.value || '').trim() }); },
       services: [
-        { v: 'Gym tour', l: 'Gym tour' }, { v: 'Boxing', l: 'Boxing' }, { v: 'Taekwondo', l: 'Taekwondo' },
-        { v: 'Dance', l: 'Dance' }, { v: 'Moroccan bath', l: 'Moroccan bath' }, { v: 'Massage', l: 'Massage' }
+        { v: 'Gym tour', l: 'Gym tour' }, { v: 'Team Bicycle', l: 'Team Bicycle' }, { v: 'Aerobics', l: 'Aerobics' }, { v: 'Boxing', l: 'Boxing' }, { v: 'Taekwondo', l: 'Taekwondo' },
+        { v: 'Dance', l: 'Dance' }, { v: 'Moroccan bath', l: 'Moroccan bath' }, { v: 'Steam & Sauna', l: 'Steam & Sauna' }, { v: 'Massage', l: 'Massage' }
       ].map(mk('svc', svc)),
       days: [{ v: 'Today', l: 'Today' }, { v: 'Tomorrow', l: 'Tomorrow' }, { v: 'This week', l: 'This week' }].map(mk('day', day)),
       times: [{ v: 'morning', l: 'Morning', s: '6 – 12' }, { v: 'afternoon', l: 'Afternoon', s: '12 – 4' }, { v: 'evening', l: 'Evening', s: '4 – 10' }].map(mk('time', time)),
